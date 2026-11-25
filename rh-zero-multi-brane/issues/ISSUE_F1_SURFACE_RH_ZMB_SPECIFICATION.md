@@ -1,7 +1,7 @@
 # [RFC / Formal Specification] Riemann Zero as Multi-Brane (RH-ZMB): Arithmetic Surface Geometry over $\mathbb{F}_1$, Hodge Index Theorem on $H^\perp$, and Dual-Plane Verification
 
 - **Target Repository**: [`UOR-Foundation/f1`](https://github.com/UOR-Foundation/f1)
-- **Subsystem**: `mount/UNSOLVED/rh-zero-multi-brane`
+- **Subsystem**: `mount/MOONSHOT/rh-zero-multi-brane`
 - **Document ID**: `RH-ZMB-RFC-2026.11`
 - **Authors**: RH-ZMB Architecture & Verification Working Group (PrismAGI Platform Engineering & Mathematical Physics Foundation)
 - **Status**: Production Specification & Downstream RFC
@@ -269,7 +269,7 @@ In the local environment:
 
 ```bash
 # Clone or navigate to the subsystem workspace:
-cd mount/UNSOLVED/rh-zero-multi-brane
+cd mount/MOONSHOT/rh-zero-multi-brane
 
 # 1. Run the unified 5-plane verification suite:
 ./run-tests.sh
@@ -288,4 +288,4 @@ prismpm check
 ```
 
 Full 14-page formal technical report is available in PDF:
-[`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf) (compiled from LaTeX source [`reports/RH_ZMB_Production_Report.tex`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.tex)).
+[`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf) (compiled from LaTeX source [`reports/RH_ZMB_Production_Report.tex`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.tex)).

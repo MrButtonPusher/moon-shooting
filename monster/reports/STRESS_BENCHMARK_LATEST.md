@@ -1,8 +1,8 @@
 # Monster Moonshine (MM-CONWAY) High-Performance Stress-Test & Scaling Benchmark Report
 
-- **Execution Timestamp**: `2026-11-25T10:31:45.227712`
+- **Execution Timestamp**: `2026-11-25T15:17:05.501261`
 - **Overall Verdict**: **PASS (ALL SUITES GREEN)**
-- **Total Duration**: `0.007s`
+- **Total Duration**: `0.008s`
 - **Governing ADR**: [`ADR-0008`](docs/adr/ADR-0008-production-test-harness-benchmarks-ci-cd.md)
 - **Prism Project**: `Monster` (`prismpm.toml`)
 
@@ -36,10 +36,10 @@ Under batch tensor contraction across $W_{\text{class}} = V_{24} \otimes \Sigma_
 
 | Batch Size | Elements Processed | Duration (ms) | Verdict |
 |:---:|:---:|:---:|:---:|
-| 24 | 2,359,296 | `0.77ms` | **PASS** |
-| 100 | 9,830,400 | `0.56ms` | **PASS** |
-| 500 | 49,152,000 | `0.71ms` | **PASS** |
-| 1000 | 98,304,000 | `0.77ms` | **PASS** |
+| 24 | 2,359,296 | `1.43ms` | **PASS** |
+| 100 | 9,830,400 | `0.57ms` | **PASS** |
+| 500 | 49,152,000 | `0.83ms` | **PASS** |
+| 1000 | 98,304,000 | `0.61ms` | **PASS** |
 
 ### 2. Griess Space Idempotent Trace Invariance (INV-008b)
 Testing 4-channel decomposition $\operatorname{Tr}(\Pi_1) + \operatorname{Tr}(\Pi_{98304}) + \operatorname{Tr}(\Pi_{98280}) + \operatorname{Tr}(\Pi_{299}) = 196,884$:
@@ -57,7 +57,7 @@ Tracking deterministic non-linear entropy injections across depth $T$:
 | Depth Steps $T$ | Quadratic Carries $b \land c$ | Duration (ms) | Verdict |
 |:---:|:---:|:---:|:---:|
 | 500 | 499 | `0.21ms` | **PASS** |
-| 1,000 | 999 | `0.50ms` | **PASS** |
-| 2,000 | 1,999 | `0.86ms` | **PASS** |
-| 5,000 | 4,999 | `2.27ms` | **PASS** |
+| 1,000 | 999 | `0.44ms` | **PASS** |
+| 2,000 | 1,999 | `0.82ms` | **PASS** |
+| 5,000 | 4,999 | `2.12ms` | **PASS** |
 

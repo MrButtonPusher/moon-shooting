@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 
-ROOT = Path("/run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane")
+ROOT = Path("/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane")
 
 MODULES = [
     {

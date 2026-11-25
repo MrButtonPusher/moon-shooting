@@ -1,7 +1,7 @@
 {
-  "timestamp": "20261125T103145",
-  "iso_time": "2026-11-25T10:31:45.227712",
-  "total_duration_seconds": 0.007410535996314138,
+  "timestamp": "20261125T151705",
+  "iso_time": "2026-11-25T15:17:05.501261",
+  "total_duration_seconds": 0.008021799003472552,
   "all_suites_passed": true,
   "suites": [
     {
@@ -10,30 +10,30 @@
       "invariant": "INV-008a",
       "status": true,
       "errors": [],
-      "duration": 0.00281318899942562,
+      "duration": 0.003443294990574941,
       "evaluations": [
         {
           "batch_size": 24,
           "elements_processed": 2359296,
-          "duration_ms": 0.7708210032433271,
+          "duration_ms": 1.4294880093075335,
           "status": true
         },
         {
           "batch_size": 100,
           "elements_processed": 9830400,
-          "duration_ms": 0.5566820036619902,
+          "duration_ms": 0.5657769797835499,
           "status": true
         },
         {
           "batch_size": 500,
           "elements_processed": 49152000,
-          "duration_ms": 0.7115619955584407,
+          "duration_ms": 0.833242986118421,
           "status": true
         },
         {
           "batch_size": 1000,
           "elements_processed": 98304000,
-          "duration_ms": 0.7675169908907264,
+          "duration_ms": 0.6073740078136325,
           "status": true
         }
       ]
@@ -44,34 +44,34 @@
       "invariant": "INV-008b",
       "status": true,
       "errors": [],
-      "duration": 7.624010322615504e-06,
+      "duration": 2.1232001017779112e-05,
       "evaluations": [
         {
           "trial": 1,
           "trace_sum": 196884,
           "expected_trace": 196884,
-          "duration_ms": 0.0010929943528026342,
+          "duration_ms": 0.0011200027074664831,
           "status": true
         },
         {
           "trial": 2,
           "trace_sum": 196884,
           "expected_trace": 196884,
-          "duration_ms": 0.0013799872249364853,
+          "duration_ms": 0.0010880175977945328,
           "status": true
         },
         {
           "trial": 3,
           "trace_sum": 196884,
           "expected_trace": 196884,
-          "duration_ms": 0.0004739849828183651,
+          "duration_ms": 0.00039598671719431877,
           "status": true
         },
         {
           "trial": 4,
           "trace_sum": 196884,
           "expected_trace": 196884,
-          "duration_ms": 0.0002709857653826475,
+          "duration_ms": 0.000480009475722909,
           "status": true
         }
       ]
@@ -82,27 +82,27 @@
       "invariant": "INV-008c",
       "status": true,
       "errors": [],
-      "duration": 3.982975613325834e-06,
+      "duration": 4.21699951402843e-06,
       "evaluations": [
         {
           "iterations": 100,
           "reflections_computed": 24000,
           "total_flos": 192000,
-          "duration_ms": 0.00026499037630856037,
+          "duration_ms": 0.00034700497053563595,
           "status": true
         },
         {
           "iterations": 250,
           "reflections_computed": 60000,
           "total_flos": 480000,
-          "duration_ms": 0.0003650202415883541,
+          "duration_ms": 0.00040899612940847874,
           "status": true
         },
         {
           "iterations": 500,
           "reflections_computed": 120000,
           "total_flos": 960000,
-          "duration_ms": 0.00016301055438816547,
+          "duration_ms": 0.00016100239008665085,
           "status": true
         },
         {
@@ -120,30 +120,30 @@
       "invariant": "INV-008d",
       "status": true,
       "errors": [],
-      "duration": 0.003843656013486907,
+      "duration": 0.0035954680060967803,
       "evaluations": [
         {
           "depth_steps": 500,
           "quadratic_carries": 499,
-          "duration_ms": 0.21025899332016706,
+          "duration_ms": 0.21307202405296266,
           "status": true
         },
         {
           "depth_steps": 1000,
           "quadratic_carries": 999,
-          "duration_ms": 0.49874698743224144,
+          "duration_ms": 0.439939001807943,
           "status": true
         },
         {
           "depth_steps": 2000,
           "quadratic_carries": 1999,
-          "duration_ms": 0.8579500135965645,
+          "duration_ms": 0.8180310251191258,
           "status": true
         },
         {
           "depth_steps": 5000,
           "quadratic_carries": 4999,
-          "duration_ms": 2.2715289960615337,
+          "duration_ms": 2.11864901939407,
           "status": true
         }
       ]
@@ -154,48 +154,48 @@
       "invariant": "BENCH-008",
       "status": true,
       "errors": [],
-      "duration": 0.0006614599842578173,
+      "duration": 0.0008524169970769435,
       "benchmarks": [
         {
           "dimension": 24,
           "steps": 500,
-          "wall_seconds": 2.2640160750597715e-06,
-          "ops_per_second": 5300315723.104215,
+          "wall_seconds": 2.5070039555430412e-06,
+          "ops_per_second": 4786589974.6459255,
           "memory_kb": 0.1875
         },
         {
           "dimension": 96,
           "steps": 500,
-          "wall_seconds": 5.76098682358861e-06,
-          "ops_per_second": 8331905881.725319,
+          "wall_seconds": 5.153007805347443e-06,
+          "ops_per_second": 9314948048.436653,
           "memory_kb": 0.75
         },
         {
           "dimension": 299,
           "steps": 500,
-          "wall_seconds": 2.015198697336018e-05,
-          "ops_per_second": 7418623294.945098,
+          "wall_seconds": 7.504975656047463e-06,
+          "ops_per_second": 19920117912.64557,
           "memory_kb": 2.3359375
         },
         {
           "dimension": 4096,
           "steps": 500,
-          "wall_seconds": 0.00017510401085019112,
-          "ops_per_second": 11695905708.020308,
+          "wall_seconds": 0.0002140039869118482,
+          "ops_per_second": 9569915166.316996,
           "memory_kb": 32.0
         },
         {
           "dimension": 98304,
           "steps": 500,
-          "wall_seconds": 0.0002180099836550653,
-          "ops_per_second": 225457564722.2108,
+          "wall_seconds": 0.000297952996334061,
+          "ops_per_second": 164965617411.98743,
           "memory_kb": 768.0
         },
         {
           "dimension": 196884,
           "steps": 500,
-          "wall_seconds": 0.00023180499556474388,
-          "ops_per_second": 424675921069.63385,
+          "wall_seconds": 0.00031705701258033514,
+          "ops_per_second": 310486745581.93854,
           "memory_kb": 1538.15625
         }
       ]

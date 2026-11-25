@@ -1,9 +1,9 @@
 # Master Implementation Plan: Test Readiness Review (TRR) Milestones & Platform Integration
 
 - **Project:** Riemann Zero as Multi-Brane (RH-ZMB)
-- **Target Subsystem:** [`/run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane)
-- **Governing ADRs:** [ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md) through [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md)
-- **Subsequent ADR:** [ADR-0008](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0008-trr-milestones-production-implementation.md)
+- **Target Subsystem:** [`/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane)
+- **Governing ADRs:** [ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md) through [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md)
+- **Subsequent ADR:** [ADR-0008](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0008-trr-milestones-production-implementation.md)
 - **Document ID:** `PLAN-RH-ZMB-TRR-2026.11`
 - **Current Lifecycle Gate:** Test Readiness Review (TRR) — Active
 
@@ -15,7 +15,7 @@ The **Riemann Zero as Multi-Brane (RH-ZMB)** subsystem has successfully passed P
 1. Formal specifications in LexLean and Lean 4 verifying the $\mathbb{F}_1$-square Hodge index theorem on $H^\perp$, Stirling asymptotic sieve bounds, and coupled regularizer monotonicity (attestation `blake3:316f8ca7...`).
 2. An immutable platform crate release compiled through PrismPM 0.5.0 (`8f461e23...`).
 3. A 12-assertion empirical test harness executing in $14\,\mathrm{ms}$ with zero failures.
-4. An authoritative, 14-page publication report in LaTeX and compiled PDF ([`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf)).
+4. An authoritative, 14-page publication report in LaTeX and compiled PDF ([`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf)).
 
 To complete the active **Test Readiness Review (TRR)** phase and prepare for downstream platform production, this master plan operationalizes the three core milestones defined in the engineering roadmap:
 - **Milestone 1:** High-scale numerical stress benchmark suite (`benchmark_rh_scaling.py`) spanning `BENCH-01` through `BENCH-04`.
@@ -163,7 +163,7 @@ jobs:
 ## 4. Milestone 3: Downstream Platform Integration
 
 ### Integration with $Z\text{-MOD}$ Optimization Pipelines
-- **Artifact:** [`artifacts/prism/rh-zero-multi-brane-0.1.0.crate`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/rh-zero-multi-brane-0.1.0.crate)
+- **Artifact:** [`artifacts/prism/rh-zero-multi-brane-0.1.0.crate`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/rh-zero-multi-brane-0.1.0.crate)
 - **Downstream Consumer:** `/run/media/multiplic/AGI/prismagi/mount/CRATES/z-mod`
 - **Interface Contract:**
   1. Add dependency to `crates/z-mod/Cargo.toml`:
@@ -182,8 +182,8 @@ jobs:
 - **Engine Path:** `/run/media/multiplic/AGI/prismagi/mount/PHASE MIRROR`
 - **Interface Contract:**
   1. The Phase Mirror cross-domain attestation tool (`attest_cross_domain_mission`) ingests:
-     - Lean 4 kernel formal attestation: [`artifacts/adr/0004/verify.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/adr/0004/verify.json)
-     - PrismPM platform manifest: [`artifacts/prism/manifest.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/manifest.json)
+     - Lean 4 kernel formal attestation: [`artifacts/adr/0004/verify.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/adr/0004/verify.json)
+     - PrismPM platform manifest: [`artifacts/prism/manifest.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/manifest.json)
   2. Binds the verified negative-definiteness theorem `hodge_index_perp` into Phase Mirror's governance gate evaluation, proving that the multi-brane bundle cannot admit off-line zeros.
 
 ---

@@ -1,6 +1,6 @@
 # AGENTS — Riemann Zero as Multi-Brane (RH-ZMB) Production System
 
-Standing instructions, operating invariants, and mechanical execution protocol for any agent, CLI tool, or automated pipeline operating in the **RH-ZMB** subsystem (`mount/UNSOLVED/rh-zero-multi-brane`).
+Standing instructions, operating invariants, and mechanical execution protocol for any agent, CLI tool, or automated pipeline operating in the **RH-ZMB** subsystem (`mount/MOONSHOT/rh-zero-multi-brane`).
 
 ---
 
@@ -47,7 +47,7 @@ Any agent, tool, or automated pipeline performing a LexLean formalization alongs
 
 ## 3. Dual-Plane System Architecture
 
-The RH-ZMB repository operates strictly under the **Dual-Plane Architecture** codified in [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md):
+The RH-ZMB repository operates strictly under the **Dual-Plane Architecture** codified in [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md):
 
 1. **The Formal Specification Plane (`spec/adr/`)**:
    - Written in LexLean and checked against the official Lean 4 kernel (`v4.32.2`).
@@ -65,7 +65,7 @@ The RH-ZMB repository operates strictly under the **Dual-Plane Architecture** co
 
 ## 4. Verification & Validation Commands
 
-All verification must be run from `/run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane`:
+All verification must be run from `/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane`:
 
 ```bash
 # 1. Run the entire 5-plane production test suite (ADR, tests, benchmarks, build, report):
@@ -94,6 +94,6 @@ prismpm check
 
 ## 5. Downstream & Inter-Repository Links
 
-- **GitHub Issue RFC**: [`issues/ISSUE_F1_SURFACE_RH_ZMB_SPECIFICATION.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/issues/ISSUE_F1_SURFACE_RH_ZMB_SPECIFICATION.md) for [`UOR-Foundation/f1`](https://github.com/UOR-Foundation/f1).
-- **Formal Publication Report**: [`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf) compiled from [`reports/RH_ZMB_Production_Report.tex`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.tex).
+- **GitHub Issue RFC**: [`issues/ISSUE_F1_SURFACE_RH_ZMB_SPECIFICATION.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/issues/ISSUE_F1_SURFACE_RH_ZMB_SPECIFICATION.md) for [`UOR-Foundation/f1`](https://github.com/UOR-Foundation/f1).
+- **Formal Publication Report**: [`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf) compiled from [`reports/RH_ZMB_Production_Report.tex`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.tex).
 - **PrismPM Platform Crate**: `.prism/build/8f461e23.../rh-zero-multi-brane-0.1.0.crate`.

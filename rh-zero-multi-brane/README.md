@@ -1,6 +1,6 @@
 # Riemann Zero as Multi-Brane (RH-ZMB)
 
-This repository is the production-grade engineering and mathematical development environment for the **Riemann Zero as Multi-Brane (RH-ZMB)** subsystem. It formalizes and implements the research framework originated in [`Riemann-zero-as-multi-brane.txt`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/Riemann-zero-as-multi-brane.txt) according to the architectural roadmap in [`ADR Plan Production Grade.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/ADR%20Plan%20Production%20Grade.md) and the test/benchmark plan in [`docs/PLAN-production-test-harness-benchmarks-ci-cd.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/PLAN-production-test-harness-benchmarks-ci-cd.md).
+This repository is the production-grade engineering and mathematical development environment for the **Riemann Zero as Multi-Brane (RH-ZMB)** subsystem. It formalizes and implements the research framework originated in [`Riemann-zero-as-multi-brane.txt`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/Riemann-zero-as-multi-brane.txt) according to the architectural roadmap in [`ADR Plan Production Grade.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/ADR%20Plan%20Production%20Grade.md) and the test/benchmark plan in [`docs/PLAN-production-test-harness-benchmarks-ci-cd.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/PLAN-production-test-harness-benchmarks-ci-cd.md).
 
 All development, decision registers, verification suites, empirical test harnesses, and platform build artifacts are contained strictly within this directory.
 
@@ -18,12 +18,12 @@ The architecture establishes a constructive bridge between two classical domains
 
 2. **The Combinatorial Channel (Arithmetic Sieve Theory & $\mathbb{F}_1$ Geometry)**:
    - Realizes the arithmetic surface $X_0 = \mathrm{Spec}\,\mathbb{Z} \times_{\mathbb{F}_1} \mathrm{Spec}\,\mathbb{Z}$ via the Deitmar monoid product $\mathbb{N} \times \mathbb{N}$, constructing the $\mathbb{F}_1$-square program ($T_1$ through $T_5$ ladder).
-   - Replaces loose exponential bounds ($4^n$) with exact Stirling asymptotics $B_{\text{bin}}(n) = \frac{4^n}{\sqrt{\pi n}}\left(1 + \frac{1}{8n}\right)$ and prime-gated P2C sieve distributions ([ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md)).
-   - Couples the sieve loss $R_{\text{bin}}(\theta, \pi) = \lambda_{\text{bin}} \cdot B_{\text{bin}}(x(\theta, \pi))^2$ to the logarithmic embedding height $t = \ln x$ to balance optimization gradients ([ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md)).
+   - Replaces loose exponential bounds ($4^n$) with exact Stirling asymptotics $B_{\text{bin}}(n) = \frac{4^n}{\sqrt{\pi n}}\left(1 + \frac{1}{8n}\right)$ and prime-gated P2C sieve distributions ([ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md)).
+   - Couples the sieve loss $R_{\text{bin}}(\theta, \pi) = \lambda_{\text{bin}} \cdot B_{\text{bin}}(x(\theta, \pi))^2$ to the logarithmic embedding height $t = \ln x$ to balance optimization gradients ([ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md)).
 
 3. **Geometric Unification & The Hodge Index Theorem**:
    - The spectral channel and combinatorial channel represent dual projections of a unified geometric object.
-   - The Riemann Hypothesis corresponds constructively to the **Hodge Index Theorem** ($T_5$ crux) on the arithmetic surface: the Néron-Severi intersection bilinear form is strictly negative-definite on the orthogonal complement $H^\perp$ of the ample divisor class $H = F_h + F_v$ ([ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md)).
+   - The Riemann Hypothesis corresponds constructively to the **Hodge Index Theorem** ($T_5$ crux) on the arithmetic surface: the Néron-Severi intersection bilinear form is strictly negative-definite on the orthogonal complement $H^\perp$ of the ample divisor class $H = F_h + F_v$ ([ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md)).
 
 ```mermaid
 flowchart LR
@@ -54,31 +54,31 @@ flowchart LR
 
 ## 2. Reflection of the Current State
 
-The repository has reached **Critical Design Review (CDR) closure** and established the formal plan for the **Test Readiness Review (TRR)** phase. All developments adhere to append-only decision governance ([ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md)):
+The repository has reached **Critical Design Review (CDR) closure** and established the formal plan for the **Test Readiness Review (TRR)** phase. All developments adhere to append-only decision governance ([ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md)):
 
 ### Phase-Gate Governance Matrix
 
-Development is tracked in [`docs/adr/_governance/gates.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/_governance/gates.md) and [`docs/adr/_governance/RAID.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/_governance/RAID.md):
+Development is tracked in [`docs/adr/_governance/gates.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/_governance/gates.md) and [`docs/adr/_governance/RAID.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/_governance/RAID.md):
 
 | Gate | Status | Verified Criteria | Evidence & Attestation |
 |---|---|---|---|
-| **PDR** | `Closed (by record)` | Append-only governance ([ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md)), dual-plane separation ([ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md)), and epistemic basis taxonomy ([ADR-0003](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0003-provenance-basis-taxonomy.md)) accepted. | `check_adr_log.py` passes; SHA-256 hash lock verified. |
-| **CDR** | `Closed (by record)` | $\mathbb{F}_1$-square geometry formalized ([ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md)), Stirling bounds proven ([ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md)), coupled regularizers verified ([ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md)), and test harness/benchmark architecture accepted ([ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md)). | Lean 4 kernel attestation `blake3:316f8ca7…`; PrismPM build published `8f461e23…`; 12/12 test assertions passing; 7/7 ADRs conformant. |
-| **TRR** | `Open` | Multi-brane scaling configurations $\Gamma_p$ and signature check on $H^\perp$ across finite prime cutoffs up to $p_{100} = 541$. | Baseline signature $(1, 2)$ verified for $p=3$; expansion to $p_{100}$ codified in [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md) and benchmark suite. |
+| **PDR** | `Closed (by record)` | Append-only governance ([ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md)), dual-plane separation ([ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md)), and epistemic basis taxonomy ([ADR-0003](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0003-provenance-basis-taxonomy.md)) accepted. | `check_adr_log.py` passes; SHA-256 hash lock verified. |
+| **CDR** | `Closed (by record)` | $\mathbb{F}_1$-square geometry formalized ([ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md)), Stirling bounds proven ([ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md)), coupled regularizers verified ([ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md)), and test harness/benchmark architecture accepted ([ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md)). | Lean 4 kernel attestation `blake3:316f8ca7…`; PrismPM build published `8f461e23…`; 12/12 test assertions passing; 7/7 ADRs conformant. |
+| **TRR** | `Open` | Multi-brane scaling configurations $\Gamma_p$ and signature check on $H^\perp$ across finite prime cutoffs up to $p_{100} = 541$. | Baseline signature $(1, 2)$ verified for $p=3$; expansion to $p_{100}$ codified in [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md) and benchmark suite. |
 | **SOW** | `Open` | End-to-end release bundle, automated CI integration, and multi-zero calibration. | Awaiting TRR closure. |
 
 ### Governance Decision Ledger
 
-All 7 architectural decisions are Accepted and cryptographically locked in [`docs/adr/_governance/accepted_hashes.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/_governance/accepted_hashes.json):
+All 7 architectural decisions are Accepted and cryptographically locked in [`docs/adr/_governance/accepted_hashes.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/_governance/accepted_hashes.json):
 
-1. [ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md): Append-only, verification-bound ADR practice for RH-ZMB (`Accepted`).
-2. [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md): Dual-plane architecture (Formal Specification + Empirical Test Harness) (`Accepted`).
-3. [ADR-0003](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0003-provenance-basis-taxonomy.md): Provenance basis taxonomy (`MEASURED`, `MODEL`, `FRONTIER`) (`Accepted`).
-4. [ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md): $\mathbb{F}_1$-square multi-brane geometric framework ($T_1$ through $T_4$) (`Accepted`).
-5. [ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md): Stirling and prime-gated P2C sieve bounds replacing $4^n$ (`Accepted`).
-6. [ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md): Coupled dual-channel regularizers ($R_{\text{err}} + R_{\text{bin}}$) in $Z\text{-MOD}$ (`Accepted`).
-7. [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md): Production-grade test and benchmark harness with automated reporting and CI/CD integration (`Accepted`).
-8. [ADR-0008](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0008-trr-milestones-production-implementation.md): Implementation of TRR milestones: numerical stress benchmarks, pre-commit CI/CD gating, and downstream platform integration (`Accepted`).
+1. [ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md): Append-only, verification-bound ADR practice for RH-ZMB (`Accepted`).
+2. [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md): Dual-plane architecture (Formal Specification + Empirical Test Harness) (`Accepted`).
+3. [ADR-0003](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0003-provenance-basis-taxonomy.md): Provenance basis taxonomy (`MEASURED`, `MODEL`, `FRONTIER`) (`Accepted`).
+4. [ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md): $\mathbb{F}_1$-square multi-brane geometric framework ($T_1$ through $T_4$) (`Accepted`).
+5. [ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md): Stirling and prime-gated P2C sieve bounds replacing $4^n$ (`Accepted`).
+6. [ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md): Coupled dual-channel regularizers ($R_{\text{err}} + R_{\text{bin}}$) in $Z\text{-MOD}$ (`Accepted`).
+7. [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md): Production-grade test and benchmark harness with automated reporting and CI/CD integration (`Accepted`).
+8. [ADR-0008](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0008-trr-milestones-production-implementation.md): Implementation of TRR milestones: numerical stress benchmarks, pre-commit CI/CD gating, and downstream platform integration (`Accepted`).
 
 ---
 
@@ -88,7 +88,7 @@ The system is validated across three independent verification engines:
 
 ### 3.1 Empirical Mathematical Test Suite (`run_tests.py`)
 
-Executing [`./run-tests.sh`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/run-tests.sh) validates 12 discrete mathematical assertions with zero failures in 0.002 seconds:
+Executing [`./run-tests.sh`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/run-tests.sh) validates 12 discrete mathematical assertions with zero failures in 0.002 seconds:
 
 ```text
 ========================================================================
@@ -122,10 +122,10 @@ Final Verdict: PASSED
 ========================================================================
 ```
 
-- Human-readable report: [`reports/latest_report.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/latest_report.md)
-- Machine-readable telemetry: [`reports/latest_results.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/latest_results.json)
-- Full Technical Report (\LaTeX{} Source): [`reports/RH_ZMB_Production_Report.tex`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.tex)
-- Full Technical Report (Compiled PDF): [`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf)
+- Human-readable report: [`reports/latest_report.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/latest_report.md)
+- Machine-readable telemetry: [`reports/latest_results.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/latest_results.json)
+- Full Technical Report (\LaTeX{} Source): [`reports/RH_ZMB_Production_Report.tex`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.tex)
+- Full Technical Report (Compiled PDF): [`reports/RH_ZMB_Production_Report.pdf`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/reports/RH_ZMB_Production_Report.pdf)
 
 ### 3.2 Formal LexLean Kernel Attestation
 
@@ -134,25 +134,25 @@ All mathematical modules are formalized in LexLean and proved under the Lean 4 k
 - **Pinned Toolchain**: `leanprover/lean4:v4.32.2` under `lexlean 0.4.4`
 - **Attestation Digest**: `blake3:316f8ca7be8b01d39da39008404a6fea23233d76346a01b4a727e4f636094407`
 - **Verified Theorems**:
-  - `RhZmb.F1Square`: `neron_severi_template`, `ample_class_positive`, `hodge_index_perp` ([`spec/adr/0004/F1Square.lex.tex`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/spec/adr/0004/F1Square.lex.tex)).
-  - `RhZmb.CombinatorialBounds`: `stirling_upper_bound`, `sieve_density_tight`, `rbin_regularizer_wellformed` ([`spec/adr/0005/CombinatorialBounds.lex.tex`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/spec/adr/0005/CombinatorialBounds.lex.tex)).
-  - `RhZmb.DualChannel`: `coupled_loss_monotonic`, `spectral_error_bounded`, `sieve_regularizer_gradient` ([`spec/adr/0006/DualChannel.lex.tex`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/spec/adr/0006/DualChannel.lex.tex)).
-- Attestations preserved in [`artifacts/adr/NNNN/verify.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/adr/).
+  - `RhZmb.F1Square`: `neron_severi_template`, `ample_class_positive`, `hodge_index_perp` ([`spec/adr/0004/F1Square.lex.tex`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/spec/adr/0004/F1Square.lex.tex)).
+  - `RhZmb.CombinatorialBounds`: `stirling_upper_bound`, `sieve_density_tight`, `rbin_regularizer_wellformed` ([`spec/adr/0005/CombinatorialBounds.lex.tex`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/spec/adr/0005/CombinatorialBounds.lex.tex)).
+  - `RhZmb.DualChannel`: `coupled_loss_monotonic`, `spectral_error_bounded`, `sieve_regularizer_gradient` ([`spec/adr/0006/DualChannel.lex.tex`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/spec/adr/0006/DualChannel.lex.tex)).
+- Attestations preserved in [`artifacts/adr/NNNN/verify.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/adr/).
 
 ### 3.3 PrismPM Platform Compilation
 
-The formal specification is compiled into an immutable platform release using **PrismPM 0.5.0** ([`prismpm.toml`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/prismpm.toml)):
+The formal specification is compiled into an immutable platform release using **PrismPM 0.5.0** ([`prismpm.toml`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/prismpm.toml)):
 
 - **Static Check Status**: `check passed` (Semantic ID: `83d06f45ff166e4e0b7ef883fe6b88d2f2075cb28903b71c3cfded4dc315d7b3`)
 - **Compilation Build**: `build published: 8f461e23608ddd4cc4df4c6d1dab2d2ceb19e6b446eda199c3c6fe5abbed1002`
 - **Holo Model Schema**: `prismpm/model-document/3`
 - **Platform Profile**: `prismpm/native-library/1`
 - **Export & Acceptance Roots**: `RhZmb.RhZmb.acceptance`, `RhZmb.RhZmb.identity`
-- **Published Artifacts** (mirrored in [`artifacts/prism/`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/)):
-  - [`manifest.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/manifest.json) — Cryptographic build manifest
-  - [`model.prism.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/model.prism.json) — Canonical Holo document
-  - [`rh-zero-multi-brane-0.1.0.crate`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/rh-zero-multi-brane-0.1.0.crate) — Certified Rust release crate
-  - [`roots.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/roots.json), [`kernel.ir`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/kernel.ir), [`coverage.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/coverage.json), and [`build-summary.json`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/artifacts/prism/build-summary.json)
+- **Published Artifacts** (mirrored in [`artifacts/prism/`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/)):
+  - [`manifest.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/manifest.json) — Cryptographic build manifest
+  - [`model.prism.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/model.prism.json) — Canonical Holo document
+  - [`rh-zero-multi-brane-0.1.0.crate`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/rh-zero-multi-brane-0.1.0.crate) — Certified Rust release crate
+  - [`roots.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/roots.json), [`kernel.ir`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/kernel.ir), [`coverage.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/coverage.json), and [`build-summary.json`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/artifacts/prism/build-summary.json)
 
 ---
 
@@ -191,7 +191,7 @@ The completion of this development phase yields decisive implications across thr
    Rather than existing merely as static LaTeX or Lean source files, the project compiles via `prismpm build` into a certified, content-addressed native library release (`rh-zero-multi-brane-0.1.0.crate` and `model.prism.json`). This makes the formal mathematical subsystem directly consumable by downstream AGI/PrismAGI engines and distributed verification pipelines.
 
 3. **Continuous Integration & Pre-Commit Governance**:
-   With ADR-0007 accepted and the plan established in [`docs/PLAN-production-test-harness-benchmarks-ci-cd.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/PLAN-production-test-harness-benchmarks-ci-cd.md), the repository gains fail-closed pre-commit hooks and GitHub Actions workflows that automatically produce paired human-readable and machine-readable test ledgers, ensuring zero documentation drift and zero proof debt.
+   With ADR-0007 accepted and the plan established in [`docs/PLAN-production-test-harness-benchmarks-ci-cd.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/PLAN-production-test-harness-benchmarks-ci-cd.md), the repository gains fail-closed pre-commit hooks and GitHub Actions workflows that automatically produce paired human-readable and machine-readable test ledgers, ensuring zero documentation drift and zero proof debt.
 
 ---
 

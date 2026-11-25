@@ -1,9 +1,9 @@
 # Implementation Plan: Production-Grade Test & Benchmark Harness, Automated Reporting, and CI/CD Integration for RH-ZMB
 
-**Target Subsystem:** [`/run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane)  
+**Target Subsystem:** [`/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane)  
 **Reference Parity:** [`/run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3`](file:///run/media/multiplic/AGI/prismagi/mount/SUBSYSTEMS/kuramoto-protocol-r3) and [`/run/media/multiplic/AGI/prismagi/mount/TOOLS/wireshark-enterprise-capture`](file:///run/media/multiplic/AGI/prismagi/mount/TOOLS/wireshark-enterprise-capture)  
-**Governing Architecture:** [`ADR Plan Production Grade.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/ADR%20Plan%20Production%20Grade.md)  
-**Subsequent ADR:** [`docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md`](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md)  
+**Governing Architecture:** [`ADR Plan Production Grade.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/ADR%20Plan%20Production%20Grade.md)  
+**Subsequent ADR:** [`docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md)  
 **Date:** 2026-11-23  
 
 ---
@@ -62,17 +62,17 @@ flowchart TD
 
 ## 2. Baseline Architecture & Dual-Plane Traceability
 
-The test harness and benchmark engine strictly preserve the dual-plane separation codified in [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md):
+The test harness and benchmark engine strictly preserve the dual-plane separation codified in [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md):
 
 | Plane | Subsystem Component | Target Path / Module | Governing ADR | Responsibility |
 |---|---|---|---|---|
-| **Formal** | `RhZmb.F1Square` | `spec/adr/0004/F1Square.lex.tex` | [ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md) | Néron-Severi bilinear form, ample class $H^2 > 0$, Hodge index on $H^\perp$. |
-| **Formal** | `RhZmb.CombinatorialBounds` | `spec/adr/0005/CombinatorialBounds.lex.tex` | [ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md) | Stirling asymptotic upper bound, sieve density, $R_{\text{bin}}$ well-formedness. |
-| **Formal** | `RhZmb.DualChannel` | `spec/adr/0006/DualChannel.lex.tex` | [ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md) | Coupled loss monotonicity, spectral error truncation bounds, gradient smoothness. |
-| **Platform** | `RhZmb` Native Library | `src/RhZmb.lex.tex` | [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md) | PrismPM certified native library model, Holo document, and release crate publishing. |
-| **Empirical** | Test Harness | `run_tests.py`, `tests/` | [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md) | 12 discrete mathematical invariant checks across 4 domain suites. |
-| **Empirical** | Stress Benchmarks | `benchmark_rh_scaling.py` | [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md) | High-cutoff sieve, multi-brane Hodge eigenspectrum, gradient flow, and spectral trace throughput. |
-| **Governance** | ADR Decision Log | `docs/adr/` | [ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md) | 14-section validation, basis tag concordance, SHA-256 hash manifest locking. |
+| **Formal** | `RhZmb.F1Square` | `spec/adr/0004/F1Square.lex.tex` | [ADR-0004](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0004-f1-square-multi-brane-geometry.md) | Néron-Severi bilinear form, ample class $H^2 > 0$, Hodge index on $H^\perp$. |
+| **Formal** | `RhZmb.CombinatorialBounds` | `spec/adr/0005/CombinatorialBounds.lex.tex` | [ADR-0005](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0005-prime-gated-combinatorial-bounds.md) | Stirling asymptotic upper bound, sieve density, $R_{\text{bin}}$ well-formedness. |
+| **Formal** | `RhZmb.DualChannel` | `spec/adr/0006/DualChannel.lex.tex` | [ADR-0006](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0006-coupled-dual-channel-regularizers.md) | Coupled loss monotonicity, spectral error truncation bounds, gradient smoothness. |
+| **Platform** | `RhZmb` Native Library | `src/RhZmb.lex.tex` | [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md) | PrismPM certified native library model, Holo document, and release crate publishing. |
+| **Empirical** | Test Harness | `run_tests.py`, `tests/` | [ADR-0002](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0002-dual-plane-architecture.md) | 12 discrete mathematical invariant checks across 4 domain suites. |
+| **Empirical** | Stress Benchmarks | `benchmark_rh_scaling.py` | [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md) | High-cutoff sieve, multi-brane Hodge eigenspectrum, gradient flow, and spectral trace throughput. |
+| **Governance** | ADR Decision Log | `docs/adr/` | [ADR-0001](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0001-adopt-append-only-adr-practice.md) | 14-section validation, basis tag concordance, SHA-256 hash manifest locking. |
 
 ---
 
@@ -292,7 +292,7 @@ flowchart LR
 
 1. **Phase 1: Governance & Decisions**:
    - Establish this implementation plan (`docs/PLAN-production-test-harness-benchmarks-ci-cd.md`).
-   - Author and accept [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/UNSOLVED/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md).
+   - Author and accept [ADR-0007](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rh-zero-multi-brane/docs/adr/ADR-0007-production-test-harness-benchmarks-ci-cd.md).
    - Lock decision hash in `docs/adr/_governance/accepted_hashes.json`.
 2. **Phase 2: Benchmark Suite (`benchmark_rh_scaling.py`)**:
    - Implement `BENCH-01` (Sieve asymptotics & Stirling bound convergence).

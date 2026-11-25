@@ -1,7 +1,7 @@
 # Monster Moonshine (MM-CONWAY) LexLean & PrismPM Verification Report
 
 **Status**: ✅ PASSED  
-**Execution Timestamp**: `2026-11-25T10:31:37.097979`  
+**Execution Timestamp**: `2026-11-25T15:16:56.751426`  
 **Target Directory**: [`/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/monster`](file:///run/media/multiplic/AGI/prismagi/mount/MOONSHOT/monster)  
 **Lean Toolchain**: `leanprover/lean4:v4.32.2`  
 **LexLean Version**: `0.4.4` (Language: `1.0`)  
@@ -30,16 +30,16 @@
 
 | Suite ID | Test Name | Target / Command | Result | Duration |
 | :--- | :--- | :--- | :--- | :--- |
-| TS-01 | Toolchain Pin & Runtime Environment | `lean, lake, lexlean, prismpm` | ✅ PASS | 0.233s |
-| TS-02 | Lean Lake Host Build & Hygiene | `lake build` | ✅ PASS | 0.161s |
+| TS-01 | Toolchain Pin & Runtime Environment | `lean, lake, lexlean, prismpm` | ✅ PASS | 0.274s |
+| TS-02 | Lean Lake Host Build & Hygiene | `lake build` | ✅ PASS | 0.167s |
 | TS-03 | LexLean Lock Parity & Canonical Configuration | `lexlean lock --check` | ✅ PASS | 0.127s |
-| TS-04 | Semantic IR AST & Module Type Check | `lexlean check` | ✅ PASS | 0.136s |
-| TS-05 | Lean 4 Kernel Formal Verification & Attestation | `lexlean verify` | ✅ PASS | 7.357s |
-| TS-06 | ADR Governance & Cryptographic Hash Audit | `check_adr_log.py` | ✅ PASS | 0.110s |
-| TS-07 | Empirical Mathematical Test Suites (16 Assertions) | `tests/test_*.py` | ✅ PASS | 0.000s |
-| TS-08 | High-Performance Stress Benchmarks | `benchmark_monster_scaling.py` | ✅ PASS | 0.007s |
-| TS-09 | PrismPM Project Conformance & Manifest Validation | `prismpm check` | ✅ PASS | 2.386s |
-| TS-10 | Mayan Phase Mirror Safety Gates Audit | `verify_all_safety_gates` | ✅ PASS | 0.006s |
+| TS-04 | Semantic IR AST & Module Type Check | `lexlean check` | ✅ PASS | 0.143s |
+| TS-05 | Lean 4 Kernel Formal Verification & Attestation | `lexlean verify` | ✅ PASS | 7.988s |
+| TS-06 | ADR Governance & Cryptographic Hash Audit | `check_adr_log.py` | ✅ PASS | 0.045s |
+| TS-07 | Empirical Mathematical Test Suites (16 Assertions) | `tests/test_*.py` | ✅ PASS | 0.001s |
+| TS-08 | High-Performance Stress Benchmarks | `benchmark_monster_scaling.py` | ✅ PASS | 0.008s |
+| TS-09 | PrismPM Project Conformance & Manifest Validation | `prismpm check` | ✅ PASS | 2.547s |
+| TS-10 | Mayan Phase Mirror Safety Gates Audit | `verify_all_safety_gates` | ✅ PASS | 0.010s |
 
 ---
 

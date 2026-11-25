@@ -1,8 +1,8 @@
 # RH-ZMB Test Execution Report
 
-- **Execution Timestamp**: `2026-11-25T10:35:51.095263`
+- **Execution Timestamp**: `2026-11-25T15:17:16.726114`
 - **Verdict**: **PASSED**
-- **Summary**: 16 / 16 tests passed (0.004 seconds)
+- **Summary**: 16 / 16 tests passed (0.002 seconds)
 
 ## Test Suite Breakdown
 
@@ -11,7 +11,7 @@ Result: 4/4 passed
 
 | Status | Test Name | Duration | Diagnostic Message |
 |---|---|---|---|
-| ✅ PASSED | Upper Bound Property B_bin(n) >= C(2n, n) | 2.9ms | B_bin(n) >= C(2n, n) holds strictly for all n in [1, 200] |
+| ✅ PASSED | Upper Bound Property B_bin(n) >= C(2n, n) | 1.4ms | B_bin(n) >= C(2n, n) holds strictly for all n in [1, 200] |
 | ✅ PASSED | Stirling Bound Tightness (<0.1% error for n>=10) | 0.1ms | Stirling bound tightness verified: monotonic convergence from 2.5% at n=10 down to <0.15% at n=200 |
 | ✅ PASSED | Stirling vs Trivial 4^n Envelope Ratio | 0.0ms | 4^n bound is 5.54x looser at n=10, and 17.70x looser at n=100 |
 | ✅ PASSED | Analytic Gradient vs Finite Differences | 0.0ms | Analytic gradient grad_b_bin matches finite differences within 0.01% |
