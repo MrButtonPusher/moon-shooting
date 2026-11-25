@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "regularfactor"
+category = "function"
+signature = "(pi ((explicit x (const babylonian.core::sexagesimaldigit))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "BabylonianCore"
+component = "regularfactor"
+
+[[form]]
+id = "regularfactor"
+channel = "math"
+surface = "regularfactor"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name regularfactor) (paren (slot 0)))"

@@ -1,0 +1,204 @@
+{
+  "timestamp": "20261125T103145",
+  "iso_time": "2026-11-25T10:31:45.227712",
+  "total_duration_seconds": 0.007410535996314138,
+  "all_suites_passed": true,
+  "suites": [
+    {
+      "suite_id": "SUITE-S1",
+      "name": "Conway Module Tensor Contraction (98,304 Dims)",
+      "invariant": "INV-008a",
+      "status": true,
+      "errors": [],
+      "duration": 0.00281318899942562,
+      "evaluations": [
+        {
+          "batch_size": 24,
+          "elements_processed": 2359296,
+          "duration_ms": 0.7708210032433271,
+          "status": true
+        },
+        {
+          "batch_size": 100,
+          "elements_processed": 9830400,
+          "duration_ms": 0.5566820036619902,
+          "status": true
+        },
+        {
+          "batch_size": 500,
+          "elements_processed": 49152000,
+          "duration_ms": 0.7115619955584407,
+          "status": true
+        },
+        {
+          "batch_size": 1000,
+          "elements_processed": 98304000,
+          "duration_ms": 0.7675169908907264,
+          "status": true
+        }
+      ]
+    },
+    {
+      "suite_id": "SUITE-S2",
+      "name": "Griess Space Idempotent Orthogonality & Trace Invariance",
+      "invariant": "INV-008b",
+      "status": true,
+      "errors": [],
+      "duration": 7.624010322615504e-06,
+      "evaluations": [
+        {
+          "trial": 1,
+          "trace_sum": 196884,
+          "expected_trace": 196884,
+          "duration_ms": 0.0010929943528026342,
+          "status": true
+        },
+        {
+          "trial": 2,
+          "trace_sum": 196884,
+          "expected_trace": 196884,
+          "duration_ms": 0.0013799872249364853,
+          "status": true
+        },
+        {
+          "trial": 3,
+          "trace_sum": 196884,
+          "expected_trace": 196884,
+          "duration_ms": 0.0004739849828183651,
+          "status": true
+        },
+        {
+          "trial": 4,
+          "trace_sum": 196884,
+          "expected_trace": 196884,
+          "duration_ms": 0.0002709857653826475,
+          "status": true
+        }
+      ]
+    },
+    {
+      "suite_id": "SUITE-S3",
+      "name": "UOR Atlas E8 Weyl Root Reflection Invariance",
+      "invariant": "INV-008c",
+      "status": true,
+      "errors": [],
+      "duration": 3.982975613325834e-06,
+      "evaluations": [
+        {
+          "iterations": 100,
+          "reflections_computed": 24000,
+          "total_flos": 192000,
+          "duration_ms": 0.00026499037630856037,
+          "status": true
+        },
+        {
+          "iterations": 250,
+          "reflections_computed": 60000,
+          "total_flos": 480000,
+          "duration_ms": 0.0003650202415883541,
+          "status": true
+        },
+        {
+          "iterations": 500,
+          "reflections_computed": 120000,
+          "total_flos": 960000,
+          "duration_ms": 0.00016301055438816547,
+          "status": true
+        },
+        {
+          "iterations": 1000,
+          "reflections_computed": 240000,
+          "total_flos": 1920000,
+          "duration_ms": 0.00017299316823482513,
+          "status": true
+        }
+      ]
+    },
+    {
+      "suite_id": "SUITE-S4",
+      "name": "Discrete Witt-Vector Rule 30 Carry Evolution",
+      "invariant": "INV-008d",
+      "status": true,
+      "errors": [],
+      "duration": 0.003843656013486907,
+      "evaluations": [
+        {
+          "depth_steps": 500,
+          "quadratic_carries": 499,
+          "duration_ms": 0.21025899332016706,
+          "status": true
+        },
+        {
+          "depth_steps": 1000,
+          "quadratic_carries": 999,
+          "duration_ms": 0.49874698743224144,
+          "status": true
+        },
+        {
+          "depth_steps": 2000,
+          "quadratic_carries": 1999,
+          "duration_ms": 0.8579500135965645,
+          "status": true
+        },
+        {
+          "depth_steps": 5000,
+          "quadratic_carries": 4999,
+          "duration_ms": 2.2715289960615337,
+          "status": true
+        }
+      ]
+    },
+    {
+      "suite_id": "SUITE-S5",
+      "name": "Throughput & Scaling Profiling (dim 24 to 196,884)",
+      "invariant": "BENCH-008",
+      "status": true,
+      "errors": [],
+      "duration": 0.0006614599842578173,
+      "benchmarks": [
+        {
+          "dimension": 24,
+          "steps": 500,
+          "wall_seconds": 2.2640160750597715e-06,
+          "ops_per_second": 5300315723.104215,
+          "memory_kb": 0.1875
+        },
+        {
+          "dimension": 96,
+          "steps": 500,
+          "wall_seconds": 5.76098682358861e-06,
+          "ops_per_second": 8331905881.725319,
+          "memory_kb": 0.75
+        },
+        {
+          "dimension": 299,
+          "steps": 500,
+          "wall_seconds": 2.015198697336018e-05,
+          "ops_per_second": 7418623294.945098,
+          "memory_kb": 2.3359375
+        },
+        {
+          "dimension": 4096,
+          "steps": 500,
+          "wall_seconds": 0.00017510401085019112,
+          "ops_per_second": 11695905708.020308,
+          "memory_kb": 32.0
+        },
+        {
+          "dimension": 98304,
+          "steps": 500,
+          "wall_seconds": 0.0002180099836550653,
+          "ops_per_second": 225457564722.2108,
+          "memory_kb": 768.0
+        },
+        {
+          "dimension": 196884,
+          "steps": 500,
+          "wall_seconds": 0.00023180499556474388,
+          "ops_per_second": 424675921069.63385,
+          "memory_kb": 1538.15625
+        }
+      ]
+    }
+  ]
+}

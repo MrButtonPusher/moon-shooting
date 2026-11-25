@@ -1,0 +1,6 @@
+name = "monster_host"
+version = "0.1.0"
+defaultTargets = ["MonsterHost"]
+
+[[lean_lib]]
+name = "MonsterHost"

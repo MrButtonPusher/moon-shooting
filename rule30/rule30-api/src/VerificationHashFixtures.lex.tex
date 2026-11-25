@@ -1,0 +1,609 @@
+\begin{lexlean}{VerificationHashFixtures}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Json}
+\importmodule{Toml}
+\importmodule{LexLeanStd.Sha256}
+\importmodule{VerificationReport}
+\importmodule{VerificationHashData}
+\importmodule{VerificationHashSteps0}
+\importmodule{VerificationHashSteps1}
+\importmodule{VerificationHashSteps2}
+\importmodule{VerificationHashSteps3}
+\importmodule{VerificationHashSteps4}
+\importmodule{VerificationHashSteps5}
+\title{Boolean}
+\begin{semanticmodule}
+
+definition{
+  name: reportBytes,
+  parameters: [],
+  result: Bytes,
+  body: (VerificationHashData::reportBytes)
+}
+
+definition{
+  name: identity,
+  parameters: [],
+  result: Bytes,
+  body: (VerificationHashData::identity)
+}
+
+theorem{
+  name: unroll,
+  parameters: [count : Nat, state : (Nat * LexLeanStd.Sha256::Digest)],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) state : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (VerificationHashData::step state) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance0,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (0, (VerificationHashData::digest0)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (64, (VerificationHashData::digest1)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps0::step0]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance1,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (64, (VerificationHashData::digest1)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (128, (VerificationHashData::digest2)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps0::step1]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance2,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (128, (VerificationHashData::digest2)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (192, (VerificationHashData::digest3)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps0::step2]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance3,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (192, (VerificationHashData::digest3)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (256, (VerificationHashData::digest4)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps0::step3]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance4,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (256, (VerificationHashData::digest4)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (320, (VerificationHashData::digest5)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps0::step4]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance5,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (320, (VerificationHashData::digest5)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (384, (VerificationHashData::digest6)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps1::step5]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance6,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (384, (VerificationHashData::digest6)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (448, (VerificationHashData::digest7)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps1::step6]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance7,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (448, (VerificationHashData::digest7)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (512, (VerificationHashData::digest8)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps1::step7]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance8,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (512, (VerificationHashData::digest8)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (576, (VerificationHashData::digest9)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps1::step8]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance9,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (576, (VerificationHashData::digest9)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (640, (VerificationHashData::digest10)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps1::step9]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance10,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (640, (VerificationHashData::digest10)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (704, (VerificationHashData::digest11)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps2::step10]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance11,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (704, (VerificationHashData::digest11)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (768, (VerificationHashData::digest12)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps2::step11]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance12,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (768, (VerificationHashData::digest12)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (832, (VerificationHashData::digest13)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps2::step12]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance13,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (832, (VerificationHashData::digest13)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (896, (VerificationHashData::digest14)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps2::step13]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance14,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (896, (VerificationHashData::digest14)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (960, (VerificationHashData::digest15)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps2::step14]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance15,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (960, (VerificationHashData::digest15)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1024, (VerificationHashData::digest16)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps3::step15]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance16,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1024, (VerificationHashData::digest16)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1088, (VerificationHashData::digest17)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps3::step16]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance17,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1088, (VerificationHashData::digest17)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1152, (VerificationHashData::digest18)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps3::step17]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance18,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1152, (VerificationHashData::digest18)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1216, (VerificationHashData::digest19)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps3::step18]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance19,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1216, (VerificationHashData::digest19)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1280, (VerificationHashData::digest20)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps3::step19]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance20,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1280, (VerificationHashData::digest20)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1344, (VerificationHashData::digest21)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps4::step20]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance21,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1344, (VerificationHashData::digest21)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1408, (VerificationHashData::digest22)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps4::step21]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance22,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1408, (VerificationHashData::digest22)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1472, (VerificationHashData::digest23)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps4::step22]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance23,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1472, (VerificationHashData::digest23)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1536, (VerificationHashData::digest24)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps4::step23]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance24,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1536, (VerificationHashData::digest24)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1600, (VerificationHashData::digest25)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps4::step24]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance25,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1600, (VerificationHashData::digest25)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1664, (VerificationHashData::digest26)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps5::step25]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance26,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1664, (VerificationHashData::digest26)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1728, (VerificationHashData::digest27)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps5::step26]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance27,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1728, (VerificationHashData::digest27)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1792, (VerificationHashData::digest28)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps5::step27]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: advance28,
+  parameters: [count : Nat],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) (count + 1) (1792, (VerificationHashData::digest28)) : (Nat * LexLeanStd.Sha256::Digest)) = (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) count (1856, (VerificationHashData::digest29)) : (Nat * LexLeanStd.Sha256::Digest))),
+  proof: simplify{definitions: [unroll, VerificationHashSteps5::step28]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest29,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 0 (1856, (VerificationHashData::digest29)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest28,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 1 (1792, (VerificationHashData::digest28)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance28, rest29]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest27,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 2 (1728, (VerificationHashData::digest27)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance27, rest28]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest26,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 3 (1664, (VerificationHashData::digest26)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance26, rest27]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest25,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 4 (1600, (VerificationHashData::digest25)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance25, rest26]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest24,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 5 (1536, (VerificationHashData::digest24)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance24, rest25]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest23,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 6 (1472, (VerificationHashData::digest23)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance23, rest24]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest22,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 7 (1408, (VerificationHashData::digest22)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance22, rest23]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest21,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 8 (1344, (VerificationHashData::digest21)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance21, rest22]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest20,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 9 (1280, (VerificationHashData::digest20)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance20, rest21]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest19,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 10 (1216, (VerificationHashData::digest19)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance19, rest20]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest18,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 11 (1152, (VerificationHashData::digest18)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance18, rest19]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest17,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 12 (1088, (VerificationHashData::digest17)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance17, rest18]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest16,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 13 (1024, (VerificationHashData::digest16)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance16, rest17]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest15,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 14 (960, (VerificationHashData::digest15)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance15, rest16]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest14,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 15 (896, (VerificationHashData::digest14)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance14, rest15]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest13,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 16 (832, (VerificationHashData::digest13)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance13, rest14]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest12,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 17 (768, (VerificationHashData::digest12)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance12, rest13]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest11,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 18 (704, (VerificationHashData::digest11)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance11, rest12]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest10,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 19 (640, (VerificationHashData::digest10)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance10, rest11]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest9,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 20 (576, (VerificationHashData::digest9)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance9, rest10]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest8,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 21 (512, (VerificationHashData::digest8)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance8, rest9]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest7,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 22 (448, (VerificationHashData::digest7)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance7, rest8]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest6,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 23 (384, (VerificationHashData::digest6)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance6, rest7]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest5,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 24 (320, (VerificationHashData::digest5)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance5, rest6]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest4,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 25 (256, (VerificationHashData::digest4)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance4, rest5]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest3,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 26 (192, (VerificationHashData::digest3)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance3, rest4]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest2,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 27 (128, (VerificationHashData::digest2)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance2, rest3]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest1,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 28 (64, (VerificationHashData::digest1)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance1, rest2]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: rest0,
+  parameters: [],
+  statement: ((prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 29 (0, (VerificationHashData::digest0)) : (Nat * LexLeanStd.Sha256::Digest)) = (1856, (VerificationHashData::digest29))),
+  proof: simplify{definitions: [advance0, rest1]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: messageSize,
+  parameters: [],
+  statement: ((prim length (VerificationHashData::messageBytes) : Nat) = 1827),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: paddedSize,
+  parameters: [],
+  statement: ((prim multiply (prim quotient (1827 + 72) 64 0 : Nat) 64 : Nat) = 1856),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: blockCount,
+  parameters: [],
+  statement: ((prim quotient 1856 64 0 : Nat) = 29),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: digestHex,
+  parameters: [],
+  statement: ((LexLeanStd.Sha256::hexDigest (VerificationHashData::digest29)) = (VerificationHashData::identity)),
+  proof: reflexivity{},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: identityReflexive,
+  parameters: [],
+  statement: ((Toml::sameBytes (VerificationHashData::identity) (VerificationHashData::identity)) = true),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: hashShape,
+  parameters: [],
+  statement: ((LexLeanStd.Sha256::sha256 (VerificationHashData::messageBytes)) = (second (prim iterate (fun (cursor : (Nat * LexLeanStd.Sha256::Digest)) => (VerificationHashData::step cursor)) 29 (0, (VerificationHashData::digest0)) : (Nat * LexLeanStd.Sha256::Digest)))),
+  proof: simplify{definitions: [blockCount, messageSize, paddedSize, LexLeanStd.Sha256::initial, LexLeanStd.Sha256::sha256, VerificationHashData::digest0, VerificationHashData::step]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: messageHash,
+  parameters: [],
+  statement: ((LexLeanStd.Sha256::sha256 (VerificationHashData::messageBytes)) = (VerificationHashData::digest29)),
+  proof: simplify{definitions: [hashShape, rest0]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: framedBody,
+  parameters: [],
+  statement: ((Json::append 0x6c65786c65616e2d6174746573746174696f6e2d763100000000106174746573746174696f6e2d626f6479 (Json::append (VerificationReport::bigEndian 8 (prim length (VerificationHashData::bodyBytes) : Nat)) (VerificationHashData::bodyBytes))) = (VerificationHashData::messageBytes)),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: bodyHash,
+  parameters: [],
+  statement: ((VerificationReport::hashBody (VerificationHashData::bodyBytes)) = (VerificationHashData::identity)),
+  proof: simplify{definitions: [digestHex, framedBody, messageHash, LexLeanStd.Sha256::sha256Hex, VerificationReport::hashBody]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: boundBody,
+  parameters: [],
+  statement: ((VerificationReport::boundBody (VerificationHashData::reportBytes) (VerificationHashData::identity)) = (ctor Option.some [Bytes] (VerificationHashData::bodyBytes))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportIdentityKernel,
+  parameters: [],
+  statement: ((VerificationReport::identityMatches (VerificationHashData::reportBytes) (VerificationHashData::identity)) = true),
+  proof: simplify{definitions: [bodyHash, boundBody, identityReflexive, VerificationReport::identityMatches]},
+  axioms: [Quot.sound, propext]
+}
+
+theorem{
+  name: reportIdentity,
+  parameters: [],
+  statement: ((VerificationReport::identityMatches (reportBytes) (identity)) = true),
+  proof: simplify{definitions: [identity, reportBytes, reportIdentityKernel]},
+  axioms: [Quot.sound, propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

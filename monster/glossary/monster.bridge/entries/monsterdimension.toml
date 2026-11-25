@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "monsterdimension"
+category = "function"
+signature = "(pi ((explicit x (const monster.bridge::conwaymodule))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "ConwayMonsterBridge"
+component = "monsterdimension"
+
+[[form]]
+id = "monsterdimension"
+channel = "math"
+surface = "monsterdimension"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name monsterdimension) (paren (slot 0)))"

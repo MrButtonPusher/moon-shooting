@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "explosionspan"
+category = "function"
+signature = "(pi ((explicit x (const monster.decomposition::repsummand))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "MultiplicityOneSplit"
+component = "explosionspan"
+
+[[form]]
+id = "explosionspan"
+channel = "math"
+surface = "explosionspan"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name explosionspan) (paren (slot 0)))"

@@ -1,0 +1,63 @@
+# ======================================================================
+# MOONSHOT Monorepo Git Ignore Rules
+# ======================================================================
+
+# Build and Compiler Caches
+.lake/
+**/.lake/
+.lexlean/
+**/.lexlean/
+.olean/
+**/.olean/
+*.olean
+*.ilean
+*.trace
+/build/
+lake-packages/
+
+# Rust build artifacts
+target/
+**/target/
+
+# Python artifacts & caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.npy
+*.npz
+
+# PrismPM build artifacts (preserve configuration and metadata)
+.prism/build/
+**/.prism/build/
+
+# Reports noise / logs (preserve latest reports and JSON metrics)
+reports/*_20*.md
+reports/*_20*.json
+reports/logs/
+**/reports/*_20*.md
+**/reports/*_20*.json
+**/reports/logs/
+
+# Release staging & scratch
+dist/
+.r30/
+tools/bin/
+.claude/worktrees/
+
+# LaTeX compilation intermediates (keep source .tex and generated target PDFs)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+texput.log
+deep.log
+
+# System & Editor
+.DS_Store
+*.swp
+*~

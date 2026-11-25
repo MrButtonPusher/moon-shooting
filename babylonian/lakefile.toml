@@ -1,0 +1,6 @@
+name = "babylonian_host"
+version = "0.1.0"
+defaultTargets = ["BabylonianHost"]
+
+[[lean_lib]]
+name = "BabylonianHost"

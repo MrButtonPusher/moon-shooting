@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "babylonianstep"
+category = "function"
+signature = "(pi ((explicit x (const babylonian.core::sexagesimaldigit)) (explicit y (const babylonian.core::regularnumber))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "BabylonianCore"
+component = "babylonianstep"
+
+[[form]]
+id = "babylonianstep"
+channel = "math"
+surface = "babylonianstep"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name babylonianstep) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

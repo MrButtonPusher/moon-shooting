@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Pre-commit hook for Riemann Zero as Multi-Brane Subsystem (ADR-0007)
+# Governed by: Mayan Phase Mirror Diagnostic Governance & 2-turn Anti-Drift Circuit Breaker
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$SCRIPT_DIR"
+
+echo "======================================================================"
+echo " [PRE-COMMIT] RH-ZMB Formal Verification & Invariant Gate"
+echo "======================================================================"
+
+# 2-Turn Anti-Drift Recursion Gate Check
+AUDIT_COUNTER_FILE=".audit_turn_count"
+TURNS=0
+if [ -f "$AUDIT_COUNTER_FILE" ]; then
+    TURNS=$(cat "$AUDIT_COUNTER_FILE" || echo 0)
+fi
+if [ "$TURNS" -ge 2 ]; then
+    echo " [ANTI-DRIFT GATE] Enforcing hard limit: >= 2 turns reached. Shipping committed artifact."
+    echo 0 > "$AUDIT_COUNTER_FILE"
+else
+    TURNS=$((TURNS + 1))
+    echo "$TURNS" > "$AUDIT_COUNTER_FILE"
+fi
+
+# Run test suite
+python3 run_tests.py
+
+# Auto-stage newly generated reports into the commit
+if [ -f "reports/latest_report.md" ]; then
+    git add reports/latest_report.md reports/latest_results.json
+    echo " [PRE-COMMIT] Auto-staged updated test reports into commit."
+fi
+
+# Reset counter upon successful commit
+echo 0 > "$AUDIT_COUNTER_FILE"
+
+echo "======================================================================"
+echo " [PRE-COMMIT] All formal gates passed. Commit proceeding."
+echo "======================================================================"
+exit 0

@@ -1,0 +1,54 @@
+\begin{lexlean}{ResearchCohortTraces}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{ResearchCohort}
+\importmodule{ResearchCohortInput}
+\importmodule{ResearchCohortCommand}
+\importmodule{Json}
+\importmodule{CoreBinding}
+\importmodule{ResearchInput}
+\importmodule{ResearchInputTraces}
+\importmodule{ResearchProject}
+\importmodule{ResearchWorkspace}
+\importmodule{ResearchSession}
+\importmodule{ResearchExecution}
+\importmodule{Research}
+\importmodule{LexLeanStd.Host}
+\title{Boolean}
+\begin{semanticmodule}
+definition{
+ name: blocked,
+ parameters: [result : (ResearchCohort::State * ResearchCohort::Emission)],
+ result: Bool,
+ body: (match (second result) | ResearchCohort::Emission.blocked reason => true | ResearchCohort::Emission.host request => false | ResearchCohort::Emission.awaiting => false | ResearchCohort::Emission.complete answers => false)
+}
+definition{
+ name: readyOwner,
+ parameters: [config : ResearchProject::Config],
+ result: ResearchWorkspace::State,
+ body: (record ResearchWorkspace::State {config := (project config workspace), operation := (ctor ResearchWorkspace::Operation.finalize), phase := (ctor ResearchWorkspace::Phase.ready), execution := (ctor Option.none [ResearchExecution::State]), owned := true, cancelled := false, result := (ctor ResearchExecution::EndKind.succeeded), detail := ""})
+}
+
+definition{
+ name: advancing,
+ parameters: [],
+ result: ResearchCohort::State,
+ body: (record ResearchCohort::State {owner := (ctor Option.none [ResearchWorkspace::State]), active := (ctor Option.none [ResearchSession::State]), pending := (nil ResearchProject::Config), results := (nil (Research::Answer * Bytes)), phase := (ctor ResearchCohort::Phase.advancing), cancelled := false})
+}
+
+definition{
+ name: document,
+ parameters: [initial : Json::Value, rest : (List Json::Value)],
+ result: Json::Value,
+ body: (ctor Json::Value.object (cons (0x73706563, (ctor Json::Value.string 0x7233302f72657365617263682d636f686f72742f31)) (cons (0x6669727374, initial) (cons (0x72657374, (ctor Json::Value.array rest)) (nil (Bytes * Json::Value))))))
+}
+definition{
+ name: secondAttempt,
+ parameters: [],
+ result: Json::Value,
+ body: (ResearchInputTraces::put (ResearchInputTraces::fixtureDocument) 0x72657175657374 (ResearchInputTraces::put (ResearchInputTraces::requestDocument) 0x73657269616c (ctor Json::Value.number 0x34))),
+ axioms: [propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

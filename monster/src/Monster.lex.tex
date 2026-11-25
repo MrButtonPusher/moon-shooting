@@ -1,0 +1,33 @@
+\begin{lexlean}{Monster}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Foundation.Library.V1.Model}
+\title{Natural number}
+\begin{semanticmodule}
+definition{name: identity, parameters: [value : Nat], result: Nat, body: value}
+
+definition{
+  name: acceptance,
+  parameters: [],
+  result: Bool,
+  body: (prim equal (identity 42) 42 : Bool)
+}
+
+definition{
+  name: monsterLibrary,
+  parameters: [],
+  result: Foundation.Library.V1.Model::NativeLibrary,
+  body: (record Foundation.Library.V1.Model::NativeLibrary {
+    profile := "prismpm/native-library/1",
+    name := "Monster Moonshine Hologram Architecture",
+    cargoName := "monster-moonshine",
+    cargoVersion := "0.1.0",
+    cargoDescription := "Formal Conway-Monster 2B bridge, multiplicity-one restriction, and E8 resonance graph",
+    cargoRepository := "https://github.com/UOR-Foundation/PrismPM",
+    cargoHomepage := "https://github.com/UOR-Foundation/PrismPM",
+    exportRoots := (cons "Monster.Monster.acceptance" (cons "Monster.Monster.identity" (nil String))),
+    acceptanceRoots := (cons "Monster.Monster.acceptance" (nil String))
+  })
+}
+\end{semanticmodule}
+\end{lexlean}

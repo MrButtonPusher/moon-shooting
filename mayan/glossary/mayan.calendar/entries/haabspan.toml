@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "haabspan"
+category = "function"
+signature = "(pi ((explicit x (const mayan.calendar::calendardigit))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "LongCountCalendar"
+component = "haabspan"
+
+[[form]]
+id = "haabspan"
+channel = "math"
+surface = "haabspan"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name haabspan) (paren (slot 0)))"

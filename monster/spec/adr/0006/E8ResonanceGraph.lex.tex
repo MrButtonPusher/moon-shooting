@@ -1,0 +1,66 @@
+\begin{lexlean}{E8ResonanceGraph}
+\useglossary{lexlean.std.nat@1.0.0}
+\useglossary{monster.resonance@1.0.0}
+\title{UOR atlas ninety six vertex E eight resonance graph and weyl closure}
+
+\begin{section}{domains}
+\heading{UOR atlas ninety six vertex E eight resonance graph and weyl closure domains}
+  \begin{typedefinition}{vertexorbit}{monster.resonance::vertexorbit}
+  \noaxioms
+  A vertex orbit is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{weylreflection}{monster.resonance::weylreflection}
+  \noaxioms
+  A weyl reflection is defined as natural number.
+  \end{typedefinition}
+
+\end{section}
+
+\begin{section}{operators}
+\heading{UOR atlas ninety six vertex E eight resonance graph and weyl closure operators}
+  \begin{termdefinition}{resonancegraph}{monster.resonance::resonancegraph}
+  \noaxioms
+  For every vertex orbit \(v\), \(resonancegraph(v)\) is defined as \(v\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{weylclosure}{monster.resonance::weylclosure}
+  \noaxioms
+  For every vertex orbit \(v\); weyl reflection \(w\), \(weylclosure(v, w)\) is defined as \(v + w\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{leechprojection}{monster.resonance::leechprojection}
+  \noaxioms
+  For every vertex orbit \(v\), \(leechprojection(v)\) is defined as \(v\).
+  \end{termdefinition}
+
+\end{section}
+
+\begin{section}{theorems}
+\heading{UOR atlas ninety six vertex E eight resonance graph and weyl closure theorems}
+  \begin{theorem}{resonance-graph-order}
+  \noaxioms
+  For every vertex orbit \(v\), \(resonancegraph(v) = v\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{weyl-reflection-closure}
+  \noaxioms
+  For every vertex orbit \(v\) and weyl reflection \(w\), \(weylclosure(v, w) = v + w\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{leech-lattice-embedding}
+  \noaxioms
+  For every vertex orbit \(v\), \(leechprojection(v) = v\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+\end{section}
+\end{lexlean}

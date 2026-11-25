@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Pre-commit hook for F1 Square Subsystem
+# Governed by: Mayan Phase Mirror Diagnostic Governance & 2-turn Anti-Drift Circuit Breaker
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$SCRIPT_DIR"
+
+echo "======================================================================"
+echo " [PRE-COMMIT] F1 Square Formal Verification & Invariant Gate"
+echo "======================================================================"
+
+# 2-Turn Anti-Drift Recursion Gate Check
+AUDIT_COUNTER_FILE=".audit_turn_count"
+TURNS=0
+if [ -f "$AUDIT_COUNTER_FILE" ]; then
+    TURNS=$(cat "$AUDIT_COUNTER_FILE" || echo 0)
+fi
+if [ "$TURNS" -ge 2 ]; then
+    echo " [ANTI-DRIFT GATE] Enforcing hard limit: >= 2 turns reached. Shipping committed artifact."
+    echo 0 > "$AUDIT_COUNTER_FILE"
+else
+    TURNS=$((TURNS + 1))
+    echo "$TURNS" > "$AUDIT_COUNTER_FILE"
+fi
+
+# Run fast 8-suite test runner
+python3 run_tests.py
+
+# Auto-stage newly generated reports into the commit
+if [ -f "reports/TEST_REPORT_LATEST.md" ]; then
+    git add reports/TEST_REPORT_LATEST.md reports/test_report_latest.json
+    echo " [PRE-COMMIT] Auto-staged updated test reports into commit."
+fi
+
+# Reset counter upon successful commit
+echo 0 > "$AUDIT_COUNTER_FILE"
+
+echo "======================================================================"
+echo " [PRE-COMMIT] All formal gates passed. Commit proceeding."
+echo "======================================================================"
+exit 0

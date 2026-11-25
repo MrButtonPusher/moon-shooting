@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "babylonian-multiplicity",
+    "mayan-vigesimal",
+]
+resolver = "2"

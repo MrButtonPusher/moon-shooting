@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "cdrtresponsetransfer"
+category = "function"
+signature = "(pi ((explicit x (const monster.f1-witt::arakelovdivisor)) (explicit y (const monster.f1-witt::wittstate))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "F1WittKinematics"
+component = "cdrtresponsetransfer"
+
+[[form]]
+id = "cdrtresponsetransfer"
+channel = "math"
+surface = "cdrtresponsetransfer"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name cdrtresponsetransfer) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

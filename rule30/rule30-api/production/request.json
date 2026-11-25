@@ -1,0 +1,200 @@
+{
+  "roots": [
+    {
+      "package": {
+        "name": "rule30_api_command_count",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Api.commandCount",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_commands",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Api.commands",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_discovery_build_columns",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Discovery.buildColumns",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_discovery_find_recurrence",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Discovery.findRecurrence",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_discovery_find_relations",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Discovery.findRelations",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_engine_learn_all",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Engine.learnAll",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_engine_schedule",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Engine.schedule",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_hypotheses_mint",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Hypotheses.mint",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_center",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.center",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_centers_from",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.centersFrom",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_rdiag",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.rdiag",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_rows",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.rows",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_ruler_background",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.rulerBackground",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_ruler_from",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.rulerFrom",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    },
+    {
+      "package": {
+        "name": "rule30_api_core_tower_word",
+        "version": "0.1.0"
+      },
+      "root": "Rule30Api.Rule30Core.towerWord",
+      "targets": [
+        {
+          "digest": "0f5802ea18121b6a7a0d03e999589ce4e5ae812dc2a358432c1bf024a8e53f9f",
+          "id": "rust-std"
+        }
+      ]
+    }
+  ],
+  "spec": "lexlean/production-request/1"
+}

@@ -1,0 +1,1085 @@
+# The research frontier. Edit with `r30 frontier`; see STRATEGY.md for the prose.
+
+[[claim]]
+id = "problem1"
+status = "open"
+statement = "The center column of Rule 30 from a single black cell is not eventually periodic."
+lean = "Ruliology.CellularAutomata.Rule30Prize.Problem1"
+lexeme = "r30.joint::problem-one"
+since = "2026-10-25"
+note = "Root claim. Every other claim is a reduction, an obstruction, or a refuted route."
+
+[[claim]]
+id = "coupling-law"
+status = "proved"
+statement = "With the center agreeing at t, the next center defect is leftDefect(t,1) XOR ((not center t) AND rightDefect(t,1)); a center period is exactly this coupling at every later time."
+lean = "Rule30UOR.WittDefect.center_periodic_of_coupling"
+lexeme = "r30.observation::center-periodic-of-coupling"
+since = "2026-10-30"
+note = "Published as center-defect-coupling (the step) and center-periodic-of-coupling (the converse); the iff center_periodic_iff_coupling is host Lean only because LexLean cannot state a quantifier inside an iff. Exact restatement of the lag-P fixed-point difference, not a refutation."
+depends = ["problem1"]
+
+[[claim]]
+id = "aperiodic-compensation"
+status = "open"
+statement = "The bulk carries, with both edge bands stripped (interiorEightDiagonal: diagonals >= 3 on the regular side and >= 6 on the chaotic side), are never the ruler background trailingParity (t-2) XOR not timeParity t XOR trailingParity (t-4) XOR trailingParity ((t-4)/2) plus a periodic sequence: EightAperiodic. Equivalent to Problem 1 (left-band), to ThreeAperiodic (three-diagonal-band) and to InteriorAperiodic (interior-aperiodicity). This is the remaining obligation."
+lean = "Rule30UOR.LeftBand.EightAperiodic"
+since = "2026-10-28"
+note = "Every proved reduction ends here. Exact forms: center t = trailingParity (t-2) XOR interiorThreeDiagonal t (t >= 2) and center t = rulerBackground t XOR interiorEightDiagonal t (t >= 6). Under a center period the deep interior has no eventual period at all (not_threePeriodic_of_centerPeriodic) and the obligation renormalizes with the same period on every dyadic class (dyadic-renormalization). Dyadic form: center (2^j) = not prefix parity of the fixed sequence dyadicRow (scale-free-rows); Problem 1 follows if its block parities are not eventually periodic. Black-center absorption remains the constraint at black-center times. Shape fixed by left-defect-sourcing. first-failure-2adic (refuted): the obstruction is exact, not statistical. Routes A, B, C refuted by the kernel (Rule30UOR.Routes). Measured non-routes: diagonals 3..15 of the regular side contribute non-periodic automatic sequences singly and cumulatively; the linear self-carry diagonal is a nontrivial automatic sequence. No closing argument is known."
+depends = ["recurrent-central-collision", "coupling-law"]
+
+[[claim]]
+id = "q-adic-descent"
+status = "refuted"
+statement = "The q-adic order of the observer defect carries a descent quantity."
+lean = "Rule30UOR.WittDefect.observer_front_q_rank"
+since = "2026-10-30"
+note = "On the seed, qOrder(E_t) is distributed like a random polynomial (ratio 1/4 per level, all Q); R_t = t + Q - O(1). experiments/diagnose_front_coupling.py."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "front-slack-descent"
+status = "refuted"
+statement = "Phi_t = R_t - k_t (q-rank minus front depth) is a non-increasing potential."
+since = "2026-10-30"
+note = "Increases on most steps of every class. experiments/diagnose_front_coupling.py."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "evaluation-point"
+status = "refuted"
+statement = "Evaluating the observer polynomial at a constant point (0, 1, omega, omega^2) constrains the center."
+since = "2026-10-30"
+note = "0 is the center itself, 1 is a coin (parity table in experiments/diagnose_front_coupling.py), omega and omega^2 are conjugate and give the q-order histogram of the same script."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "gate-phase-opposition"
+status = "refuted"
+statement = "At a coupled arrival the gate phase is the negative of centerSign * rightPhase(start, 2)."
+lean = "Rule30UOR.WittDefect.head_import_path_rejects_negative_gate"
+lexeme = "r30.observation::head-import-path-rejects-negative-gate"
+since = "2026-10-30"
+note = "The sign is positive on every admissible window (head_import_path_gate_phase); the opposition is false under a periodic center, so no contradiction follows from it."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "band-engines"
+status = "refuted"
+statement = "The lhBandAgree / prefix-tail / late-scale engine hypothesis bundles refute a periodic center."
+lean = "Rule30UOR.Interfaces.lhBandAgree_engine_hypotheses_unsat"
+since = "2026-10-28"
+note = "Batch 86: the bundles imply False with no periodicity premise, so they are vacuous as engines. problem1_iff_engine_input is an equivalence, not a discharge."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "recurrent-central-collision"
+status = "proved"
+statement = "Problem 1 is equivalent to: under every hypothetical center period, central collisions do not occur arbitrarily late in the band of width 2P."
+lean = "Rule30UOR.CentralCollision.problem1_iff_no_recurrent_central_collision"
+lexeme = "r30.frontier::problem-one-iff-no-recurrent-central-collision"
+since = "2026-10-27"
+note = "Band form since the choice elimination; the fixed-column form needs the infinite pigeonhole principle."
+depends = ["problem1"]
+
+[[claim]]
+id = "saturation-reexcitation"
+status = "refuted"
+statement = "Under a periodic center, each front arrival injects a unit boundary bit that re-excites the observer polynomial, so the center cannot settle (the RF/photonics heat-death reading)."
+lean = "Rule30UOR.WittDefect.periodic_arrival_no_crossing"
+since = "2026-10-31"
+note = "Backwards: at an arrival the boundary bit is the admitted right defect, and by the coupling law it cancels the arriving left defect, so the next center defect is zero (periodic_arrival_no_crossing). The unit bit protects the center's period. The budget-drain half of the reading is the refuted q-adic-descent: R_t = t + Q - O(1) grows, it never saturates."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "horizon-criterion"
+status = "open"
+statement = "For every T and P > 0 there is an explicit horizon H(T, P) such that CenterPeriodic T P already fails on the window [T, T + H(T, P)]: a flip forced by the doubling zero diagonal of P reaches column -1 inside the window while the gated mirror forbids it there."
+since = "2026-10-31"
+note = "The finite-target shape of batch 35. experiments/agreement_runs.py: the longest center-agreement run at lag Q grows with the transient (max over Q <= 64: 15 at T = 2^8, 17 at 2^11, 18 at 2^13, 20 at 2^16), as for a random sequence, so H must depend on T. Kernel-checked instance: horizon-certificate (H = 32 for all T <= 512, 0 < P <= 128). Coordinate warning (2026-10-31): diagonal_phase_doubles compares diagonal z+1 at t and t+Q, i.e. columns -m and -(m+Q) (ldiag_eq_cell_neg); a leftDefect compares one column at two times. The column-coordinate forcing from the doubling point that exists is a window, not a time: DefectFront.left_edge_defect (unconditional, depth t + mP) with DefectFront.exists_unit_defect_and_white_center_of_periodic or LeftCone.left_defect_sourced gives a column-one arrival somewhere in [t, 2t + mP). A window as long as the transient yields no horizon (arrivals at s_k = 2 s_(k-1) + P already satisfy every window), while the actual first failure is at T + O(log T) (first-failure-2adic). The gap between the exact forcing (exponentially sparse arrivals) and the observed law is where any horizon proof must come from; nothing exact here sees the logarithm."
+depends = ["aperiodic-compensation", "horizon-certificate"]
+
+[[claim]]
+id = "horizon-certificate"
+status = "proved"
+statement = "For every transient T ≤ 512 and period 0 < P ≤ 128 the center disagrees with its lag-P shift at a time in [T, T + 32): the horizon H = 32 is a kernel-checked certificate on these ranges."
+lean = "Rule30UOR.Horizon.horizon_thirty_two"
+since = "2026-10-31"
+note = "Rule30UOR.Horizon: rows are Nat bit-vectors, so the kernel evaluates the center column directly; shortPeriodsFail 512 128 32 = true by decide (about 70 s), with the checker proved sound against CenterPeriodic (no_center_period_512_128). Each certificate is finite; the open claim is the uniform H(T, P). Extending the ranges costs kernel time linearly in T0 * P0 * H."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "left-defect-sourcing"
+status = "proved"
+statement = "Under a periodic center, a left defect at depth k at time t is sourced by a right column-one defect at a time in [t, t + k); equivalently column-one agreement on [t, t + k) forces the whole left cone of depth k at t to agree."
+lean = "Rule30UOR.LeftCone.left_defect_sourced"
+since = "2026-10-31"
+note = "Rule30UOR.LeftCone: left-permutivity on temporal defects (defect_left_of_agree, from defect_step_linear) iterated from the center; the center hypothesis is free under CenterPeriodic (left_cone_of_right_agrees, hypothesis RightAgrees decidable); the witness is a bounded search, no choice. The coupling law at every depth: the left defect field at times >= T is a function of the right column-one defect sequence and the periodic center."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "first-failure-2adic"
+status = "refuted"
+statement = "The first time a hypothetical center period (T, P) fails is governed by the 2-adic data of P and T (the scale mismatch between the periodically seeded right half and the doubling-time reconstruction of the left edge), so the closing invariant can be read off the first failing comparison."
+since = "2026-10-31"
+note = "experiments/first_failure.py (2026-10-31): over T in [256, 4352) and P in [1, 256], delay(T, P) = first d with center(T+d+P) != center(T+d) follows the fair-bit law Pr[d >= k] = 2^-k to within 0.3% for k <= 10 in every class by v2(P), P mod 8, T mod 8, and for P = 2^k by T mod P (residue means 0.73 to 1.23 at P = 32 over 128 samples each, noise). The first failure carries no 2-adic signature; an obstruction, if any, is exact and not statistical, and cannot be read from where a period first breaks."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "ledger-diagonal"
+status = "proved"
+statement = "The center column is the complement of the diagonal of the carry ledger: center t = not (bit t of winWitt 0 t), because row t = q^t XOR ledger and the central trinomial coefficient of q^t is odd; hence a center period is exactly a period of the ledger diagonal."
+lean = "Rule30UOR.Ledger.centerPeriodic_iff_ledgerPeriodic"
+since = "2026-10-31"
+note = "Rule30UOR.Ledger: phi = phiLinear XOR (carry << 1) exactly; row t = phiLinearPow t 1 XOR winWitt 0 t; linear_center proves bit t of q^t is 1 by Frobenius (q^(2m) = q(X^2)^m, phiLinPow_spread) without binomial sums; bits t+1 and t-1 of q^t are the trailing-ones parity a(t) of t (linear_above_center, linear_below_center; a(2m) = 0, a(2m+1) = not a(m)). The center's update in ledger coordinates (center_succ_ledger): center(t+1) = rule(a(t) XOR l(t, t+1), not l(t, t), a(t) XOR l(t, t-1)) with l(t, j) = bit j of winWitt 0 t. The nonlinearity of Rule 30 sits entirely in the carries, and the readout is the single level-crossing operation (decode, accumulate exactly, encode once). aperiodic-compensation in this form: the ledger diagonal is not eventually periodic."
+depends = ["problem1"]
+relation = ["one", "center", "ledger-diagonal"]
+window = 256
+kappa = "sha256:c342ad6c6b42ac0685ede07d2a55b294bac6a506212d081f568b37ba76d407f0"
+
+[[claim]]
+id = "periodic-finite-kernel"
+status = "proved"
+statement = "A periodic center has a finite 2-kernel: under CenterPeriodic T P every subsequence t -> center(2^k t + r), r < 2^k, is one of an explicit finite family (the kernel subsequences with 2^k < T + P, and t -> if t = 0 then b else center(T + (u t + v) mod P) with u, v < P)."
+lean = "Rule30UOR.Automatic.centerKernelFinite_of_centerPeriodic"
+since = "2026-10-31"
+note = "Rule30UOR.Automatic, choice-free with an explicit family (Allouche-Shallit Thm 5.4.2, contrapositive form). Consequence: problem1_of_infinite_kernel, Problem 1 follows from CenterInfiniteKernel."
+depends = ["problem1"]
+
+[[claim]]
+id = "center-infinite-kernel"
+status = "open"
+statement = "The center column is not 2-automatic: its 2-kernel, the family of subsequences t -> center(2^k t + r) with r < 2^k, is infinite. By Christol this is the transcendence of the series sum center(t) y^t over F_2(y); by Rowland-Yassawi it says the center is not a column of any linear cellular automaton over F_2."
+since = "2026-10-31"
+note = "Equivalent, by interior-kernel-reduction, to the interior diagonal not being 2-automatic (not InteriorKernelFinite): the edge background is the time parity and finite 2-kernels are closed under XOR with it."
+depends = ["periodic-finite-kernel"]
+
+[[claim]]
+id = "kernel-self-similarity"
+status = "proved"
+statement = "A finite 2-kernel forces a dyadic self-similarity of the center: some k < k' with center(2^k' t) = center(2^k t) for all t (pigeonhole along the zero path of the kernel tree); hence Problem 1 follows from NoDyadicSelfSimilarity."
+lean = "Rule30UOR.Automatic.problem1_of_no_dyadic_self_similarity"
+since = "2026-10-31"
+note = "Rule30UOR.Automatic: dyadic_self_similar_of_kernel2Finite (constructive pigeonhole on the listed family), centerInfiniteKernel_of_no_dyadic_self_similarity, problem1_of_no_dyadic_self_similarity."
+depends = ["periodic-finite-kernel"]
+
+[[claim]]
+id = "no-dyadic-self-similarity"
+status = "open"
+statement = "For all k < k' there is a time t with center(2^k' t) != center(2^k t): the center column is not self-similar under any dyadic dilation."
+lean = "Rule30UOR.Automatic.NoDyadicSelfSimilarity"
+since = "2026-10-31"
+note = "The most concrete sufficient condition for Problem 1 in the register: a witness t(k, k') against every pair of scales. Equivalent data: kernelSeq_step_late gives the step of center(2^k t) out of the cone as the symmetric pair of cells at distance 2^k XOR the Witt window response; two_places_settled gives the dyadic increments center(r + 2^(k+1)) XOR center(r + 2^k) as late Witt responses. A witness must compare two scales; single-scale (zero-state) engines were vacuous (band-engines)."
+depends = ["kernel-self-similarity"]
+
+[[claim]]
+id = "dilation-reduction"
+status = "proved"
+statement = "A finite 2-kernel makes every dilation sequence j -> center(2^j t) eventually periodic with one common period; hence Problem 1 follows if a single dilation sequence, in particular the dyadic column j -> center(2^j), is not eventually periodic."
+lean = "Rule30UOR.Automatic.problem1_of_dyadic_column_aperiodic"
+since = "2026-10-31"
+note = "Rule30UOR.Automatic: dilationPeriodic_of_kernel2Finite (substitute 2^j t into the self-similarity), problem1_of_dilation_aperiodic, problem1_of_dyadic_column_aperiodic. Transfers Problem 1 from the time axis to the scale axis."
+depends = ["kernel-self-similarity"]
+
+[[claim]]
+id = "dyadic-column-aperiodic"
+status = "open"
+statement = "The dyadic column j -> center(2^j) is not eventually periodic."
+lean = "Rule30UOR.Automatic.DyadicColumnAperiodic"
+since = "2026-10-31"
+note = "Sufficient for Problem 1 (dilation-reduction). Exact law: center(2^(j+1)) = center(2^j) XOR wittRespBool(2^j, j) (center_twopow_succ), so the column is the running XOR of the late Witt responses at dyadic times. Caveat: if the center were 2-adically continuous at 0 (constant on all multiples of some 2^K) this column would be eventually constant and the reduction silent; the claim therefore includes that wittRespBool(2^j, j) is not eventually zero. More generally SomeDilationAperiodic (any t) suffices. Not known."
+depends = ["dilation-reduction"]
+
+[[claim]]
+id = "base-generic-reduction"
+status = "proved"
+statement = "For every base b >= 2 and every t, Problem 1 follows if the b-dilation sequence j -> center(b^j t) is not eventually periodic: a periodic center has a finite b-kernel, a finite b-kernel forces a b-adic self-similarity, and that makes every b-dilation sequence eventually periodic."
+lean = "Rule30UOR.Automatic.problem1_of_dilation_aperiodic_in_paper"
+since = "2026-10-31"
+note = "Rule30UOR.Automatic, base-parametrized (bpow, KernelFiniteIn, kernelFiniteIn_of_centerPeriodic, self_similar_of_kernelFiniteIn, dilationPeriodicIn_of_kernelFiniteIn). The 2-adic claims are the case b = 2. Bases are orthogonal in Cobham's sense; the orbit's exact structure is 2-adic, so a base that is not a power of two is a direction with no built-in self-similarity."
+depends = ["periodic-finite-kernel"]
+
+[[claim]]
+id = "some-base-dilation-aperiodic"
+status = "open"
+statement = "There are a base b >= 2 and a time t such that the dilation sequence j -> center(b^j t) is not eventually periodic."
+since = "2026-10-31"
+note = "Sufficient for Problem 1 (base-generic-reduction). dyadic-column-aperiodic is the instance b = 2, t = 1 with its 2-adic continuity caveat; a base that is not a power of two has no such caveat supplied by the orbit's Witt structure. The mechanical task is to choose (b, t) against the orbit's own scale and prove the aperiodicity of one sequence."
+depends = ["base-generic-reduction"]
+
+[[claim]]
+id = "kappa-collapse"
+status = "proved"
+statement = "kappa-collapse at scale K (every cone window response at scales >= K vanishes, i.e. the carries no longer reach the center) is exactly a center period 2^K from time 0; the horizon certificate refutes it for K <= 7, and Problem 1 is equivalent to no kappa-collapse at any scale together with no period that is not a power of two."
+lean = "Rule30UOR.Automatic.kappaCollapse_iff"
+since = "2026-10-31"
+note = "Rule30UOR.Automatic: KappaCollapse K := all response r k = false for K <= k, r < 2^k; center_mod_of_kappaCollapse (the center is then a function of n mod 2^K), centerPeriodic_of_kappaCollapse, kappaCollapse_of_centerPeriodic, no_kappaCollapse_small (K <= 7), no_kappaCollapse_of_problem1. The collapse of the leaves is the root: the carries' uniform vanishing across scales is the period itself."
+depends = ["ledger-diagonal", "horizon-certificate"]
+
+[[claim]]
+id = "dyadic-response-reduction"
+status = "proved"
+statement = "At time 2^j the right cell at distance 2^j is the black edge, so center(2^(j+1)) = not center(2^j) XOR response(2^j, j); hence Problem 1 follows if the responses on the dyadic diagonal, j -> response(2^j, j), are not eventually periodic."
+lean = "Rule30UOR.Automatic.problem1_of_dyadic_response_aperiodic"
+since = "2026-10-31"
+note = "Rule30UOR.Automatic: dyadic_column_step, dyadicResponsePeriodic_of_dilationPeriodic, dyadicColumnAperiodic_of_response. The leaf becomes the kappa-structure of one window per scale, [2^j, 2^(j+1)) read at the center."
+depends = ["dilation-reduction", "kappa-collapse"]
+
+[[claim]]
+id = "dyadic-response-aperiodic"
+status = "open"
+statement = "The responses on the dyadic diagonal, j -> response(2^j, j) (the window [2^j, 2^(j+1)) read at the center), are not eventually periodic."
+lean = "Rule30UOR.Automatic.DyadicResponseAperiodic"
+since = "2026-10-31"
+note = "Named row by row by scale-free-rows: the response of the block [2^j, 2^(j+1)) is blockParity j, the XOR of the scale-free bits dyadicRow m over the block; Problem 1 follows if j -> blockParity j is not eventually periodic (problem1_of_blockParityAperiodic)."
+depends = ["dyadic-response-reduction"]
+
+[[claim]]
+id = "all-rules-facet"
+status = "proved"
+statement = "Every elementary rule has a unique algebraic normal form over F_2 (decided for all 256 codes), every normal form is its linear part XOR its nonlinear part, and Rule 30 is the unique code with normal form a XOR b XOR c XOR bc: the ledger decomposition is coherent across all rules, and the solution is a property of the single carry monomial bc under the linear part 1 + X + X^2."
+lean = "Rule30UOR.Rules.rule_eq_linear_xor_carry"
+since = "2026-10-31"
+note = "Rule30UOR.Rules: wolfram n (code n), ANF with Moebius transform anfOf, wolfram_eq_anf (all 256 codes, decide), ANF.eval_split, anf_thirty, thirty_unique_carry_rule, 16 left-permutive codes (leftPermutiveCodes_count) with 30 among them. The coherence of all rules is not the solution: rules with periodic centers share the decomposition; what is specific to Rule 30 is the carry bc and left-permutivity (bijective row map, backward determinacy, Jen). Published: wolfram, rule_eq_wolfram_thirty, rule_eq_linear_xor_carry; the all-codes theorems are host-level (structures and lists are outside LexLean's first-order surface)."
+depends = ["ledger-diagonal"]
+
+[[claim]]
+id = "edge-interior-split"
+status = "proved"
+statement = "Two carry events of every row are explicit (the left edge pair and the right pair at the right edge); removing them splits the ledger by linearity into an edge-sourced ledger, the Rule-150 evolution of a periodic source, and the ledger of the interior carries, and center t = not (edgeDiagonal t XOR interiorDiagonal t)."
+lean = "Rule30UOR.EdgeSplit.center_eq_not_bxor_diagonals"
+since = "2026-10-31"
+note = "Rule30UOR.EdgeSplit: carry_row_left_edge (bit 2t of the carry is set), carry_row_right_pair (bit 1 is rdiag 1 t), carry_split, ledger_split, center_eq_not_bxor_diagonals; interior_testBit_* show the interior mask carries no edge event. Next exact step: the edge diagonal in closed form (linear CA readout of a periodic source, 2-automatic), after which aperiodic-compensation reads: the interior diagonal is not eventually periodic against that background."
+depends = ["ledger-diagonal", "all-rules-facet"]
+relation = ["one", "center", "edge-diagonal", "interior-diagonal"]
+window = 256
+kappa = "sha256:932cda80280c69aa8615657aa35737d1d8707bc12541bb3e64bdf311a5cea0e3"
+
+[[claim]]
+id = "edge-diagonal-formula"
+status = "proved"
+statement = "The edge diagonal is an explicit 2-automatic expression: edgeLedger t is the Rule-150 propagation of the edge events, so edgeDiagonal t = edgeFormula t t, the XOR over m < t of trinomialParity (t-1-m) (t-2m-1) XOR [rdiag 1 m] trinomialParity (t-1-m) (t-2); hence center t = not (edgeFormula t t XOR interiorDiagonal t)."
+lean = "Rule30UOR.EdgeSplit.center_eq_not_formula_xor_interior"
+since = "2026-10-31"
+note = "Rule30UOR.EdgeSplit: phiLinearPow_xor, phiLinearPow_shiftLeft, testBit_phiLinearPow_shift, edgeTerm, edgeLedgerSum, edgeLedger_eq_sum, edgeFormula, testBit_edgeLedgerSum, edgeDiagonal_eq_formula, center_eq_not_formula_xor_interior, with Ledger.trinomialParity (testBit_phiLinPow_eq_trinomialParity). The edge diagonal is an explicit finite XOR of trinomial parities over the (periodic) edge events; each term is a decided value of a 2-automaton on (n, d). That the sequence t -> edgeFormula t t is itself 2-automatic is not proved here (a sum over m of automatic terms is not automatic in general); it is the natural next exact theorem. aperiodic-compensation is the aperiodicity of the interior diagonal against this background."
+depends = ["edge-interior-split"]
+
+[[claim]]
+id = "interior-diagonal-formula"
+status = "proved"
+statement = "Bit t of q^n times y is the convolution of the bits of y with the trinomial row (testBit_phiLinearPow_conv), so the interior diagonal is the explicit XOR over the rows m < t of the convolution of row m's interior carries with trinomialParity (t-1-m), and center t = not (edgeFormula t t XOR interiorFormula t t): the center is fully explicit in the carries."
+lean = "Rule30UOR.EdgeSplit.center_eq_not_formulas"
+since = "2026-10-31"
+note = "Rule30UOR.EdgeSplit: convFuel/conv (binary decomposition of y, nat_eq_shift_xor_mod), testBit_phiLinearPow_conv, interiorLedgerSum, interiorLedger_eq_sum, interiorFormula, interiorDiagonal_eq_formula, center_eq_not_formulas. aperiodic-compensation now reads: interiorFormula t t, the gasket parity of the bulk carry events, is not eventually periodic against edgeFormula t t."
+depends = ["edge-diagonal-formula"]
+
+[[claim]]
+id = "route-a-band-discharge"
+status = "refuted"
+statement = "Route A (dyadic reflection): discharge the single-row spatial-agreement hypothesis of the terminal refutations 9.1496-9.1516 under a periodic center with Q = c 2^K P and K large, so that lhBandAgree(z+p+1, Q, 1, S) with S >= p + 3Q follows and the terminal theorems close Problem 1."
+lean = "Rule30UOR.Interfaces.lhBandAgree_engine_hypotheses_unsat"
+since = "2026-10-31"
+note = "Every terminal refutation routes through not_centerPeriodic_of_lhBandAgree_one_at_zero_diag_doubles, whose hypothesis bundle (IsZeroDiag z, DoublesAt Q z, SettledBy, p + 3Q <= S + 1, LhBandAgree (z+p+1) Q 1 S) is contradictory with no periodicity premise (lhBandAgree_engine_hypotheses_unsat, 9.1582). Deriving the single-row hypothesis under CenterPeriodic would therefore be deriving False from CenterPeriodic, i.e. Problem 1 itself; the dyadic choice K >= z + p only supplies the settled prefix i < p (2^K-periodic diagonals), not the tail p <= i <= S over unsettled diagonals, which is the whole content. Not a route."
+depends = ["band-engines"]
+
+[[claim]]
+id = "route-c-rank-drop"
+status = "refuted"
+statement = "Route C (cyclotomic rank drop): link the carry-ledger congruences modulo q^(2^a) and the page charge to show the observer source flux cannot supply the q-divisibility needed to keep the q-rank non-negative as t grows, closing Problem 1."
+lean = "Rule30UOR.WittDefect.observer_front_q_rank"
+since = "2026-10-31"
+note = "The q-rank R_t = t + Q - 2 qOrder(E_t) is bounded below by the front depth k >= 0 unconditionally (observer_front_q_rank), so its non-negativity is never at stake; a closing argument would need the rank or the q-order to carry a monotone or forced quantity, which q-adic-descent refuted by measurement (the q-order is random-like, ratio 1/4, slack not monotone). The page charge (observer_front_page_charge) constrains where q^(2^a) can divide a page, not the sequence of orders. Not a route."
+depends = ["q-adic-descent"]
+
+[[claim]]
+id = "route-b-reset-mismatch"
+status = "refuted"
+statement = "Route B (reset flux jump): between the doubling diagonal z+1 at time t and the reset diagonal z+3 at time t+1, which share the arrival time 2t-z-2 and hence the same import balance, the sum diagonalPhase + diagonalFlux changes by a unit, contradicting periodic_diagonal_import_balance and closing Problem 1."
+lean = "Rule30UOR.Routes.diagonal_reset_sum_invariant"
+since = "2026-10-31"
+note = "Decided by the kernel against the cited theorems: the phase negates (diagonal_reset_phase) and the flux jumps by twice the phase (diagonal_reset_flux_jump), so the sum changes by -phi + 2 phi = phi, i.e. it is invariant (diagonal_reset_sum_invariant), exactly as the common import balance requires. The claimed +-1 mismatch is an arithmetic slip. Not a route."
+depends = ["gate-phase-opposition"]
+
+[[claim]]
+id = "edge-parity"
+status = "proved"
+statement = "The edge background of the center is the time parity: edgeDiagonal t = timeParity t, i.e. t mod 2. The column parity of the trinomial triangle is Thue-Morse shifted by one (columnParity (2e+1) = columnParity e, columnParity (2e+2) = not columnParity e, from trinomialParity n n = true), the right-pair part is the same sequence read at (t-2)/2 (sameParityColumn_eq), and the two cancel to the parity. Hence center t = not (timeParity t XOR interiorDiagonal t)."
+lean = "Rule30UOR.EdgeParity.edgeDiagonal_eq_timeParity"
+since = "2026-10-31"
+note = "Rule30UOR.EdgeParity: trinomialParity_even_even/even_odd/odd_odd/odd_even_succ (digit lemmas), trinomialParity_central, columnParity_zero/odd/even_succ, sameParityColumn, sameParityColumn_eq, edgeRight_eq, edgeFormula_eq_parity, timeParity, edgeDiagonal_eq_timeParity, center_eq_not_timeParity_xor_interior, interiorDiagonal_eq_center. The explicit 2-automatic background predicted by edge-diagonal-formula is the alternation of the time: the two edge carries of every row, propagated through the trinomial triangle, contribute nothing else. The causal-horizon lever on the edge is spent."
+depends = ["edge-diagonal-formula"]
+relation = ["edge-diagonal", "time-parity"]
+window = 256
+kappa = "sha256:ed3f673cf1b3dea00cbee6e58344fdc43b75db668ea54bb9f00aaa890befbe31"
+
+[[claim]]
+id = "interior-aperiodicity"
+status = "proved"
+statement = "Problem 1 is equivalent to the interior diagonal not being eventually periodic: CenterPeriodic T P gives InteriorPeriodic T (2P) and InteriorPeriodic T P gives CenterPeriodic T (2P), so Problem1 iff InteriorAperiodic."
+lean = "Rule30UOR.EdgeParity.problem1_iff_interiorAperiodic"
+since = "2026-10-31"
+note = "Rule30UOR.EdgeParity: InteriorPeriodic, InteriorAperiodic, interiorPeriodic_of_centerPeriodic, centerPeriodic_of_interiorPeriodic, problem1_iff_interior, problem1_iff_interiorAperiodic, problem1_of_interior_aperiodic. The exact form of the obligation: the gasket parity of the bulk carries, interiorDiagonal t = bit t of the sum over m < t of q^(t-1-m) (interior m X), is not eventually periodic."
+depends = ["edge-parity"]
+
+[[claim]]
+id = "interior-kernel-reduction"
+status = "proved"
+statement = "The center is 2-automatic exactly when the interior diagonal is: a finite 2-kernel is closed under negation and under XOR with the time parity, so CenterInfiniteKernel iff not InteriorKernelFinite, and Problem 1 follows if the interior diagonal is not 2-automatic."
+lean = "Rule30UOR.KernelParity.centerInfiniteKernel_iff_interior"
+since = "2026-10-31"
+note = "Rule30UOR.KernelParity: kernel2Finite_congr, kernel2Finite_not_of, parity_twopow_mul_add, parityKernel, kernel2Finite_xor_parity_of, kernel2Finite_xor_parity (host lemmas with a function argument), InteriorKernelFinite, centerKernelFinite_iff_interior, centerInfiniteKernel_iff_interior, problem1_of_interior_infinite_kernel. center-infinite-kernel is now exactly the interior diagonal not being 2-automatic."
+depends = ["edge-parity", "periodic-finite-kernel"]
+
+[[claim]]
+id = "characteristic-one-facet"
+status = "proved"
+statement = "The carry is the intersection of a row with its own translate (the characteristic-1 content of rule 30, the idempotent OR, against the characteristic-2 linear part whose Frobenius is the gasket). On the linear rows the self-intersection is exact: carry (q^(2m)) = 0 and carry (q^(2m+1)) is the run boundary of q^m; the linear self-carry lives on odd rows only."
+lean = "Rule30UOR.Intersection.linear_self_intersection_even"
+since = "2026-10-31"
+note = "Rule30UOR.Intersection: rowBit_carry, rowBit_linear, linear_self_intersection_even, linear_self_intersection_odd_rise/_fall/_one, trinomialParity_zero_right, cross, carry_xor (carry (a XOR b) = carry a XOR carry b XOR cross a b), carry_row_split (the carries of row m are the linear self-intersection of q^m, the ledger self-intersection of W_m, and the cross term q^m AND shift W_m XOR W_m AND shift q^m). Reading of UOR-Foundation/F1 (intersection theory over the single-element field): the crux there is a positivity of a Frobenius-twisted self-intersection; here it is the parity of gasket-weighted self-intersections, and there is no sign. A facet, not a route: the measured linear self-carry diagonal is a nontrivial automatic sequence."
+depends = ["ledger-diagonal"]
+
+[[claim]]
+id = "three-diagonal-band"
+status = "proved"
+statement = "The three inner diagonals of the regular side (carry bits 2t, 1, 2 of every row) contribute exactly the period-doubling sequence: center t = trailingParity (t-2) XOR interiorThreeDiagonal t for t >= 2, where interiorThreeDiagonal is the gasket parity of the carries on diagonals >= 3. Hence CenterPeriodic T P iff ThreeAgainstTrailing T P (T >= 2) and Problem 1 iff ThreeAperiodic: the deep interior can never be the period-doubling sequence plus a periodic sequence."
+lean = "Rule30UOR.Band.center_eq_trailingParity_bxor_three"
+since = "2026-10-31"
+note = "Rule30UOR.Band: rdiag_two_eq_parity, lowSource, interiorThree, lowLedger, interiorThreeLedger, interior_split_three, interiorLedger_split_three, interiorDiagonal_split_three, columnParity_succ_bxor, lowDiagonal_three, lowDiagonal_eq (timeParity t XOR lowDiagonal t = not trailingParity (t-2)), center_eq_trailingParity_bxor_three, ThreeAgainstTrailing, ThreeAperiodic, centerPeriodic_iff_threeAgainstTrailing, problem1_iff_threeAperiodic, problem1_of_threeAperiodic, TrailingParityPeriodic, trailingParity_not_periodic (the period-doubling sequence has no eventual period), TrailingDiffPeriodic, trailingDiff_not_periodic (its difference across any shift has no eventual period either), ThreePeriodic, interiorThree_aperiodic_of_centerPeriodic, not_threePeriodic_of_centerPeriodic (under a center period the deep interior has no eventual period with ANY period: it must be exactly period-doubling plus periodic), trailingParity_twopow_add, dyadic_one_obligation. The 2-adic lever made exact: the regular band injects trailingParity, so a periodic center requires the deep interior to reproduce an automatic non-periodicity. Measured: the band stops at three (diagonals 3..15 contribute non-periodic sequences singly and cumulatively)."
+depends = ["edge-parity"]
+
+[[claim]]
+id = "stable-kernel"
+status = "proved"
+statement = "The trinomial kernel is dyadically stable: trinomialParity (2^(j+1)-1-m) d = trinomialParity (2^j-1-m) d for m, d < 2^j, so the dyadic column reads the carries of row m through the fixed kernel stableKernel m (the inverse 1/q^(m+1); row 2^j-1 is 1/q = 110110... below degree 2^j): center (2^j) = not stableFormula j for j >= 1, and DyadicColumnAperiodic iff StableFormulaAperiodic."
+lean = "Rule30UOR.StableKernel.dyadicColumnAperiodic_iff_stable"
+since = "2026-10-31"
+note = "Rule30UOR.StableKernel: trinomialParity_dyadic_stable(_iter), stableKernel, trinomialParity_eq_stableKernel, trinomialParity_row_succ, stableKernel_succ/_zero/_one (the inverse recursion), trinomialParity_twopow_pred, stableKernel_zero, stableConv, conv_eq_stableConv, stableFormula, interiorFormula_twopow_eq_stableFormula, timeParity_twopow, center_twopow_eq_stableFormula, StableFormulaPeriodic, StableFormulaAperiodic, dyadicColumnAperiodic_iff_stable, problem1_of_stableFormulaAperiodic. Equivalent to the step identity dyadic_column_step (the early rows' contribution is constant across scales); an exact restatement with a scale-free kernel, not a route by itself."
+depends = ["dilation-reduction", "edge-parity"]
+
+[[claim]]
+id = "dyadic-renormalization"
+status = "proved"
+statement = "The obligation renormalizes: the ruler trailingParity moves across 2^k P only on the class n = -1 mod 2^k, where it is the ruler one scale up twisted by [k odd]. Under a center period P the deep interior is exactly 2^k P-periodic off the class t = 1 mod 2^k, and on the class the sampled sequence u -> interiorThreeDiagonal (2^k u + 1) satisfies the same equation against the ruler with the same period P, for every k."
+lean = "Rule30UOR.Band.threeClass_of_centerPeriodic"
+since = "2026-10-31"
+note = "Rule30UOR.Band: trailingParity_add_twopow_mul, trailingParity_twopow_mul_sub_one, centerPeriodic_twopow_mul, ThreeOffClassPeriodic, threeOffClass_of_centerPeriodic (the sparsity of Path 1 made exact: the difference across 2^k P vanishes on windows of length 2^k - 1), ThreeClassAgainstTrailing, threeClass_of_centerPeriodic (a periodic center is a fixed point of dyadic renormalization of the obligation). With kernel finiteness the class sequences u -> center (2^k u + 1) repeat across scales, so the sampled deep interiors at two scales differ by a constant. Exact structure; no contradiction derived."
+depends = ["three-diagonal-band"]
+
+[[claim]]
+id = "scale-free-rows"
+status = "proved"
+statement = "Each row's contribution to the dyadic column is the same at every scale above the row (rowTerm (2^(j+1)) m = rowTerm (2^j) m for m < 2^j), so the dyadic column is the prefix parity of one fixed sequence dyadicRow and the block response is its block parity: center (2^(j+1)) = center (2^j) XOR blockParity j, wittRespBool (2^j) j = blockParity j. Problem 1 follows if the block parities of dyadicRow are not eventually periodic in j."
+lean = "Rule30UOR.DyadicRow.center_twopow_succ_eq"
+since = "2026-10-31"
+note = "Rule30UOR.DyadicRow: rowTerm, rowTerm_eq_conv, interiorFormula_eq_xorBelow_rowTerm, interior_lt, phiLinearPow_lt_of_lt, phiScale_testBit_double, rowTerm_twopow_succ (Frobenius q^(2^j)(X) = q(X^(2^j)) and the row's cone), rowTerm_twopow_iter, dyadicRow, rowTerm_twopow_eq_dyadicRow, stableFormula_eq_xorBelow, center_twopow_eq_prefix (center (2^j) = not prefix parity of dyadicRow below 2^j), xorBelow_add, blockParity, center_twopow_succ_eq, wittRespBool_twopow_eq_blockParity, response_twopow_eq_not_blockParity, BlockParityPeriodic, BlockParityAperiodic, blockParityPeriodic_of_dilationPeriodic, dyadicColumnAperiodic_of_blockParityAperiodic, problem1_of_blockParityAperiodic. dyadic-response-aperiodic named row by row: the response of the block [2^j, 2^(j+1)) is the XOR of the scale-free bits dyadicRow m over the block."
+depends = ["stable-kernel", "dyadic-response-reduction"]
+
+[[claim]]
+id = "left-band"
+status = "proved"
+statement = "The chaotic-side edge is regular for a few cells (ldiag 2 = 0, ldiag 3 = timeParity, ldiag 4 = 1, ldiag 5 = ldiag 6 = timeParity, ldiag 7 = 0), so the carries on the left diagonals 3..5 are [m odd] for m >= 5 (plus one event at row 3) and contribute not timeParity t XOR trailingParity (t-4) XOR trailingParity ((t-4)/2): for t >= 6, center t = rulerBackground t XOR interiorEightDiagonal t, with both edge bands stripped, and Problem 1 iff EightAperiodic."
+lean = "Rule30UOR.LeftBand.center_eq_rulerBackground_bxor_eight"
+since = "2026-10-31"
+note = "Rule30UOR.LeftBand: ldiag_two_eq .. ldiag_seven_eq, rdiag_eq_ldiag, carry_row_testBit_band, carry_left_six_seven, leftBandSource (honest: 8 at row 3, 7 << (2m-5) for odd m >= 5), interiorEight, leftBandLedger, interiorEightLedger, interiorThreeLedger_split_eight, leftBandDiagonal, interiorEightDiagonal, parityColumn, columnParity_split, trinomialParity_below_two (trinomialParity (n+2) n = trailingParity ((n+2)/2)), leftBandDiagonal_eq, center_eq_left_band, rulerBackground, center_eq_rulerBackground_bxor_eight, EightAgainstRulers, centerPeriodic_iff_eightAgainstRulers, EightAperiodic, problem1_iff_eightAperiodic, problem1_of_eightAperiodic. A first version claimed the left band collapses to the time parity alone; a skeptic found it double-counted the right-edge pair at row 3, and the honest closed form carries two further ruler terms."
+depends = ["three-diagonal-band"]
+
+[[claim]]
+id = "kernel-law"
+status = "proved"
+statement = "The freezing law of the linear transport: for a row m < 2^k and a time 2^k u + r (r < 2^k, u >= 1), rowTerm (2^k u + r) m = frozen k r m XOR trailingParity (u-1) AND second k r m, with frozen and second read off the row's contributions at u = 1 and u = 2. Hence every 2-kernel sequence of the center is explicit up to the rows at or above the scale: center (2^k u + r) = not (timeParity r XOR frozenPrefix k r XOR trailingParity (u-1) AND secondPrefix k r XOR lateTail k r u); the fixed dyadic row, the class renormalization and the band rulers are its instances, and a block of rows [2^j, 2^(j+1)) influences every later time only through its influence on the next two block-spans, modulated by the ruler."
+lean = "Rule30UOR.KernelLaw.rowTerm_kernel_law"
+since = "2026-10-31"
+note = "Rule30UOR.KernelLaw: phiLinearPow_twopow_mul, phiLinPow_block_testBit (the Frobenius spread at stride 2^k, generalizing phiLinPow_spread), block_testBit_unroll, trinomialParity_succ_self / trinomialParity_pred_self (the neighbours of the central coefficient are the ruler), shiftedRow, shiftedRow_lt (degree below 3 2^k), frozen, second, rowTerm_kernel_law, frozenPrefix, secondPrefix, lateTail, interiorFormula_kernel, kernelSeq_explicit, rowTerm_twopow_mul (every multiple of 2^k, not only powers of two), center_twopow_mul, second_one / secondPrefix_one (the class r = 1 has no ruler term), center_twopow_mul_add_one, timeParity_twopow_mul_add. Exact and not a closing argument: the tables are determined by the carries; where a closing argument must live is the relation between a block's two spans and the light-cone carries of the next block, the one window the nonlinear rule acts in (STRATEGY, the freezing law and the block tables)."
+depends = ["scale-free-rows", "dyadic-renormalization"]
+
+[[claim]]
+id = "residue-dichotomy"
+status = "proved"
+statement = "At every dyadic scale k >= 3 the ruler background moves with the scale index u only on the residues r = 1 and r = 2: rulerBackground (2^k u + r) = rulerBackground (2^k + r) XOR trailingParity (u-1) AND [r in {1,2}] (at r = 3 the two rulers cancel). Hence under a center period the deep bulk interiorEightDiagonal is P-periodic in u on every residue class except 1 and 2, where it tracks the ruler; and the late tail of the kernel law carries the ruler difference exactly on the residues where the frozen rows' second table is set."
+lean = "Rule30UOR.ClassObligation.eightOffClass_of_centerPeriodic"
+since = "2026-10-31"
+note = "Rule30UOR.ClassObligation: rulerCoefficient, frozenRuler, rulerBackground_kernel, EightClassPeriodic, EightClassAgainstRuler, center_class_eq, eightClass_of_centerPeriodic, eightOffClass_of_centerPeriodic, lateTail_obligation, lateTail_scale_zero, lateTail_scale; then lateRuler (the ruler coefficient the late tail must supply) with lateRuler_values (0 on residue 0, 1 on residues 1, 2, 3: on 1 and 2 because the background carries it and the frozen rows do not, on 3 because the frozen rows carry it and the background does not), lateTail_three_dyadic_flip (under a period 2^m the residue-3 late tail flips between the scale indices 2^m and 2^(m+1)) and kappaCollapse_lateTail_flip. Not a closing argument."
+depends = ["left-band", "kernel-law", "dyadic-renormalization"]
+
+[[claim]]
+id = "second-table"
+status = "proved"
+statement = "The frozen rows' second table is exact on the first four residues: second k 2 m = false for every row, and second k 3 m = pairRow m (the rows carrying the diagonal-2 pair, m odd and m >= 3), so secondPrefix k 2 = false and secondPrefix k 3 = true for every k >= 2. With secondPrefix k 0 = secondPrefix k 1 = false, the late tail of the kernel law is P-periodic in u on residues 0, 1, 2 and carries the ruler difference on residue 3, at every scale; and the residue-1 late tail at the first index is the single bit center (2^k) AND cell (2^k) 1."
+lean = "Rule30UOR.ClassObligation.secondPrefix_three"
+since = "2026-10-31"
+note = "Rule30UOR.ClassObligation: phiLinearPow_testBit_low, shiftedRow_low, interior_testBit_mid, interior_testBit_top_two, interior_lt_sub_two, shiftedRow_lt_of_pos, shiftedRow_zero_testBit, second_two_zero, second_three_zero, second_two, secondPrefix_two, pairRow, pairRow_eq, second_three, xorBelow_pairRow, secondPrefix_three, lateTail_one_at_one, rowTerm_twopow_add_one, lateTail_one_at_one_cell; then lateTail_three_scale (consecutive scales' residue-3 tails agree on even indices up to a constant), lateTail_three_obligation_one (lateTail k 3 (1+P) = lateTail k 3 1 XOR trailingParity P under a period), carry_testBit_cells, rowTerm_three_row_zero/_one/_two, lateTail_three_at_one_cells (the residue-3 tail at the first index is an explicit Boolean expression in the cells within distance 3 of the center at times 2^k, 2^k+1, 2^k+2), three_rows_against_ruler. Not a closing argument."
+depends = ["residue-dichotomy", "kernel-law"]
+
+[[claim]]
+id = "antidiagonal"
+status = "proved"
+statement = "The right half-plane is a tower of words: every right diagonal rdiag j is exactly 2^j-periodic from time 0 (Right.rdiag_periodic), so it is a word towerWord j of length 2^j; the tower is generated from the two constant words (true, and the time parity) by the permutive recursion read from the right edge, towerWord (k+2) (s+1) = towerWord (k+2) s XOR (towerWord (k+1) s OR towerWord k s); and the center is its anti-diagonal, center t = towerWord t t. Problem 1 iff AntidiagonalAperiodic: the anti-diagonal of the tower is not eventually periodic. The formulation with no free input: two constant words, one local recursion, one diagonal read."
+lean = "Rule30UOR.Antidiagonal.problem1_iff_antidiagonal"
+since = "2026-10-31"
+note = "Rule30UOR.Antidiagonal: center_eq_rdiag_self, centerPeriodic_iff_centerPer (Right.CenterPer is the anti-diagonal form), AntidiagonalAperiodic, problem1_iff_antidiagonal, problem1_of_antidiagonal, twopow_eq_pow, rdiag_add_twopow_mul, towerWord, rdiag_eq_towerWord, towerWord_mod, center_eq_towerWord, towerWord_step (unconditional, no modulus bookkeeping), towerWord_zero, towerWord_one, towerWord_succ_zero, towerWord_centerPeriodic, centerPeriodic_of_towerWord. Why this frame: the third proposal round showed nothing left of the center can refute a period (every center sequence is the center of a Rule-30-consistent half-plane), so the proof lives in the right half-plane, whose exact structure is this tower. Next: the recursion integrates to a prefix parity (the center at t is the parity of the OR of diagonals t-1 and t-2 over the first t times) and a word's period doubles exactly when the OR-word's weight over a period is odd (Jen's doubling law as a decided identity)."
+depends = ["problem1"]
+
+[[claim]]
+id = "diagonal-halving"
+status = "proved"
+statement = "Every right diagonal rdiag j with j >= 2 has period 2^(j-1), half of Jen's 2^j: the OR-word of two words with periods 2^k and 2^(k+1) has period 2^(k+1), so its weight over 2^(k+2) is the parity of two equal halves, even, and the next word's second half equals its first; from the bases 2 and 3 the two-step induction gives every j. Hence wordWeight k = false for every k: the doubling of Jen's law never exceeds 2^(j-1)."
+lean = "Rule30UOR.Antidiagonal.rdiag_period_half"
+since = "2026-10-31"
+note = "Rule30UOR.Antidiagonal: orWord, towerWord_eq_prefix, center_eq_prefix_or, wordWeight, orWord_periodic, xorBelow_split, xorBelow_window, towerWord_half_period, towerWord_period_halves/_doubles, wordWeight_zero..five, HalfPeriodic, halfPeriodic_two/three, orWord_half_periodic, wordWeight_succ_false, halfPeriodic_succ, halfPeriodic_pair, halfPeriodic_of_two_le, rdiag_period_half, wordWeight_false, towerWord_add_twopow_half, towerWord_add_half_mul, towerWord_mod_half; then per_succ_twopow (in the prize kit's vocabulary, Per (k+1) (2^k)) and right_threshold_ge: the kit's right-period threshold J(k) is at least k+1 (the kit proves k). The true periods are smaller still. Not a closing argument."
+depends = ["antidiagonal"]
+
+[[claim]]
+id = "mask-transport"
+status = "proved"
+statement = "The tower unfolds: the OR of the recursion splits as the previous word plus the exposed part of the word before it (a black cell whose left neighbour is white, the left end of a black run), so every word is the iterated prefix parity of the time parity plus the transport of the exposed masks, and at the anti-diagonal the linear part is C(t,t) = 1: center t = not maskTransport (t-2) t, the exact dual of center = not ledgerDiagonal, with Pascal weights in diagonal coordinates where the carry ledger has trinomial weights in time coordinates."
+lean = "Rule30UOR.Antidiagonal.center_eq_not_maskTransport"
+since = "2026-10-31"
+note = "Rule30UOR.Antidiagonal: exposed, orWord_eq_exposed, towerWord_eq_prefix_split(') , center_eq_prefix_split('), prefixPow, prefixPow_add, maskTransport, towerWord_unfold('), center_eq_transport('), prefixWord, exposedPrefix, linearTower, constPrefix, linearTower_eq_constPrefix, timeParity_eq_prefix_true, constPrefix_below, constPrefix_diag (zero below the diagonal, one on it), linearTower_diag, center_eq_not_maskTransport, exposed_eq_cells (host: casts), exposed_periodic, maskTransport_centerPeriodic. The iterated prefix of the constant word is the binomial parity C(s, n) mod 2 (Lucas; identified numerically, to be mechanized as pascalParity with the digit recursion): the dual transport has no ruler side-terms (C(n, n-1) = n mod 2). Not a closing argument."
+depends = ["diagonal-halving"]
+
+[[claim]]
+id = "lucas-frame"
+status = "proved"
+statement = "The dual transport's weights are the binomial parities: the n-fold prefix parity has weights C(s-1-j, n-1) mod 2, mechanized as pascalParity by the digit recursion (Lucas: Pascal's rule, C(n,n) = 1, zero above the diagonal, the hockey stick), so the linear part of the tower is C(s, n+1) mod 2 and center t = not lucasSum (t-2) t, a Lucas-weighted sum of the left run-ends of the right diagonals. In this frame an early diagonal contributes only through its corner of times j <= i+1, a recent diagonal its whole history with sparse weights, and the frame's freezing law is Lucas's higher-bit independence with no ruler side-terms."
+lean = "Rule30UOR.Antidiagonal.center_eq_lucas"
+since = "2026-10-31"
+note = "Rule30UOR.Antidiagonal: pascalParity (digit recursion), pascalParity_succ (Pascal), pascalParity_gt, pascalParity_self, prefixPow_eq_pascal (host), pascalParity_hockey, constPrefix_eq_lucas, linearTower_eq_lucas, maskPascal, maskWeight, lucasSum, maskTransport_lucas, center_eq_lucas; then exposed_zero (diagonal 0 shows through diagonal 1 at even times), exposed_one (diagonal 1 never shows through diagonal 2), pascalParity_add_twopow_mul (Lucas's higher-bit independence: the frame's freezing law, no side-terms), xorBelow_of_vanish and maskPascal_corner (host: diagonal i reaches the center only through its first i+2 times). Not a closing argument."
+depends = ["mask-transport"]
+
+[[claim]]
+id = "left-light-cone"
+status = "proved"
+statement = "The center is the complement of the Pascal transport of the left run-ends: center t = not leftCone t, with leftCone t the XOR over times j < t and distances q of C(t-1-j, q) mod 2 times the run-end indicator cell j (1-q) AND NOT cell j (-q), sourced only from positions <= 1. The weight is the binomial parity of the age and the distance from column +1, and it obeys Lucas's higher-bit law (an age change by a multiple of 2^m leaves the weight of every distance below 2^m unchanged)."
+lean = "Rule30UOR.Antidiagonal.center_eq_leftCone"
+since = "2026-10-31"
+note = "Rule30UOR.Antidiagonal: pascalParity_symm (C(n,k) = C(n,n-k) mod 2), runEnd, leftEnd, coneTerm, coneRow, leftCone, exposed_eq_leftEnd, lucasPartial_eq_fold, xorBelow_swap (host), coneRow_eq_weight, lucasSum_eq_leftCone, center_eq_leftCone, leftCone_centerPeriodic, coneTerm_add_twopow_mul. The specific consistency condition the seed imposes on the left half-plane (which by leftExtend_rule alone cannot refute a period): a linear Pascal functional of the left run-ends equals the center. Under a period it is a fixed-point equation for the run-end field of the left cone. Not a closing argument."
+depends = ["lucas-frame"]
+relation = ["one", "center", "left-cone"]
+window = 256
+kappa = "sha256:4726873ee28aec0bb13391249b36680f00803514d1aa730148ba67fe6e429c13"
+
+[[claim]]
+id = "left-tower"
+status = "proved"
+statement = "Every left diagonal is eventually periodic: in left-diagonal coordinates the rule makes diagonal j+2 a one-bit state driven by diagonals j and j+1, one input period acts on the state as a map on Bool whose third iterate equals the first, so periodic inputs give a periodic diagonal with twice the period after one more period; from the constant edge diagonals, diagonal j has period 2^j from time 2^j. With the right table (exactly periodic from time 0, period 2^(j-1)), the center is the anti-diagonal of both tables, read where neither has settled."
+lean = "Rule30UOR.LeftTower.ldiag_eventually_periodic"
+since = "2026-11-01"
+note = "Rule30UOR.LeftTower: LeftPeriodic, leftPeriodic_zero/one/mono/mul, leftRun (the forced one-bit system), ldiag_eq_leftRun, leftRun_add, leftRun_shift, leftRun_three (G^3 = G on Bool), leftPeriodic_step, leftPeriod (= twopow j), leftTransient, leftPeriodic_pair, ldiag_eventually_periodic, center_eq_ldiag_self, ldiag_self_periodic_of_centerPeriodic. Measured: true periods 1..16 for d <= 1200 (slowly growing powers of 2), transients linear in d with slope about 1.29; the provable 2^d bounds are loose. The aperiodicity of the center is carried by the wedge between the settled left region (transient about 1.29 d) and the right table's periods (larger than the diagonal index). Not a closing argument."
+depends = ["antidiagonal"]
+
+[[claim]]
+id = "jen-law"
+status = "proved"
+statement = "Jen's law in exact form: if q is a period of the OR-word below, a right diagonal word satisfies W_j(s+q) = W_j(s) XOR W_j(q), so its period is q or 2q according to the single doubling bit W_j(q); the exponent jenExp (k+2) = jenExp (k+1) + [W_{k+2}(2^jenExp(k+1))] is non-decreasing with steps 0 or 1 and every word has period 2^jenExp j. The center reads the same word at position t (its prefix parity over [0,t)), the period structure at position 2^jenExp(j-1) (over one full period)."
+lean = "Rule30UOR.RightPeriods.towerWord_jen_periodic"
+since = "2026-11-01"
+note = "Rule30UOR.RightPeriods: WordPeriodic, OrPeriodic, towerWord_shift (affine shift law), wordPeriodic_of_or, word_antiperiodic_of_or, wordPeriodic_double, orPeriodic_of_words, wordPeriodic_mul, wordPeriodic_twopow_mono, boolNat, jenExp, jenExp_step_periodic, towerWord_jen_periodic, jenExp_two..nine, jenExp_values, jenExp_le_succ, jenExp_succ_le, jenExp_succ_succ_eq, jenExp_le, doublingBit, jenExp_succ_eq (host: max), towerWord_two_readings (host). The replica of jenExp equals the true minimal period exponent for every j <= 33 (Lean proves the upper bound; explicit mismatches show minimality): 1,2,3,3,4,5,5,6,6,6,6,6,6,7,8,...,12, about 0.36 j. Not a closing argument."
+depends = ["diagonal-halving"]
+
+[[claim]]
+id = "route-d-lhcolagree-coboundary"
+status = "refuted"
+statement = "Route A of the 2026-11-01 reading: under a center period, settledness of the zero diagonals z, z+2 at two scales forces the left half's column -1 to agree across the lag (LhColAgree), so the conditional refutation not_centerPeriodic_of_lhColAgree_one_scale_step_doubles fires."
+lean = "Rule30UOR.Interfaces.not_periodic_lhColAgree_one_of_doubles"
+since = "2026-11-01"
+note = "The repository proves the opposite: under CenterPeriodic T P with a doubling zero diagonal and the settledness hypotheses, LhColAgree t (m P) 1 S fails (not_periodic_lhColAgree_one_of_doubles, Part12; and exists_lhCenter_one_flip_of_two_zero_diags_and_periodic: column -1 flips across the lag). So the agreement the conditional refutation assumes is refuted by the period itself and the refutation never fires. Same shape as band-engines and route-a-band-discharge (lhBandAgree_engine_hypotheses_unsat): routes that need the driven halves (Fixed.Lh, Fixed.Rh: the two half-lines driven from white by the center column) to agree spatially across the lag."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "left-transient-above-diagonal"
+status = "refuted"
+statement = "Target 1 of the 2026-11-01 reading: the minimal transient of the left diagonal d exceeds d for every d >= 8, so the center (t, t) is never in the settled left region."
+since = "2026-11-01"
+note = "False as stated: experiments/left_transients.py (bin/r30 experiment run left_transients) gives transients at or below the index for d = 8..17 and 19 (d = 9 settles at time 5, d = 12 at time 6). From d = 20 to 120 every measured transient exceeds d (slope about 1.29), so the eventual form T(d) > d for d >= 20 remains plausible and open as a quantitative statement; it is not a route by itself (the center reads the anti-diagonal, not a settled cell)."
+depends = ["left-tower"]
+
+[[claim]]
+id = "single-row-agreement"
+status = "refuted"
+statement = "Route B of the 2026-11-01 reading: under a center period, the prefix and tail spatial agreements (hpref, htail) of the driven right half rhCenter in one row at scale 2^L hold, so the conditional refutation not_centerPeriodic_of_two_scale_single_rh_row_prefix_and_tail_settleBound fires."
+lean = "Rule30UOR.DoublingDepth.two_scale_single_rh_row_engine_hypotheses_unsat"
+since = "2026-11-01"
+note = "Refuted by the seed (round 4, Rule30UOR.DoublingDepth): a doubling at a dyadic lag w 2^K sits at or beyond diagonal K (le_of_doublesAt_mul_twopow: DoublesAt (w*2^K) z implies K <= z), so the engine's scale condition (z+p+1)+p <= K never holds; and its tail hypothesis is false at every admissible tuple (rhRowTailDefect_of_doubles), so two_scale_single_rh_row_engine_hypotheses_unsat. With route-d and band-engines: doubling-seam engines at dyadic lags are walked. Structural lesson: hypotheses on settled cells are edge-tower facts that do not mention the center; a closing argument must contradict an edge tower directly with a statement about the unsettled wedge, without a seam-agreement step."
+depends = ["aperiodic-compensation"]
+
+[[claim]]
+id = "driven-left-cone"
+status = "refuted"
+statement = "A left half-line driven from white by an eventually periodic boundary has an eventually periodic Pascal cone at column 0 (which, with the increment law and masked Jen, would contradict a center period)."
+since = "2026-11-01"
+note = "False: experiments/driven_halves.py (bin/r30 experiment run driven_halves) drives the left half by random periodic boundaries; cone0 shows no period up to 160 on any of them. The left side is the chaotic side; a driven left half carries masked Jen's aperiodicity without contradiction."
+depends = ["left-light-cone"]
+
+[[claim]]
+id = "driven-right-column"
+status = "refuted"
+statement = "A right half-line driven from white by an eventually periodic boundary has an eventually periodic column +1 (which, by the recombination and Jen's adjacency theorem, would contradict a center period)."
+since = "2026-11-01"
+note = "False in general: experiments/driven_halves.py; for most periodic boundaries the driven right half's column +1 shows no period up to 512 in 1200 steps (e.g. boundaries 100, 01, 10011), periodic only for some (1011: period 8). The regularity of Rule 30's right side (Jen's periodic diagonals) is a global fact of the seed, coming from the right edge through the tower, not a property of half-lines driven by periodic boundaries. Lesson: no property of one driven half alone carries the contradiction; it must use the fixed point c = Phi(c) (Rule30UOR.Fixed: the center is the recombination of the two halves it drives)."
+depends = ["jen-law"]
+
+[[claim]]
+id = "increment-law"
+status = "proved"
+statement = "The center's increment is Jen's masked column plus the left half's own Pascal cone: center (t+1) XOR center t = (cell t 1 AND NOT center t) XOR coneZero t for every t, where coneZero is the Pascal cone of the left run-ends at positions <= 0. Hence, by masked Jen (prize kit), under any center period P the left half's cone coneZero is not P-periodic from any start."
+lean = "Rule30UOR.Antidiagonal.center_increment_all"
+since = "2026-11-01"
+note = "Rule30UOR.Antidiagonal: coneZeroTerm, coneZeroRow, coneZero, maskedColumn, ConeZeroPeriodic, leftCone_succ, center_increment, center_increment_all, maskedColumn_of_periodic, not_coneZeroPeriodic_from. CORRECTION (round 4, kernel-checked): coneZero t = cell t (-1) for every t (Rule30UOR.KernelRoot.coneZero_eq_cell), so the increment law IS the rule at column 0 rearranged (center_increment_eq_rule) and its masked-Jen corollary is Jen's adjacency theorem (KernelRoot.not_eventuallyPeriodic_coneZero, via Rule30Jen.not_adjacent). True, but no new leverage: the Pascal cone of the left run-ends is column -1 (a Duhamel identity of the rule-60 linearization; ColumnCone.cell_eq_seedAt_bxor_coneAt)."
+depends = ["left-light-cone"]
+relation = ["shift:center", "center", "masked-column", "cone-zero"]
+window = 256
+kappa = "sha256:a6e08801c96f33e6da94f66646ec640c4ee818be0e5b62cf2c4ae98dcf22c579"
+
+[[claim]]
+id = "black-time-consistency"
+status = "open"
+statement = "No eventually periodic boundary with black times is black-time consistent: if a boundary column c with c 0 = true satisfies c (t+1) = NOT (column -1 of the left half it drives) at every black time t, and is eventually periodic, it is eventually white (NoPeriodicBlackConsistent). This left-only statement implies Problem 1."
+lean = "Rule30UOR.DiagonalCone.NoPeriodicBlackConsistent"
+since = "2026-11-01"
+note = "Rule30UOR.DiagonalCone (round 4): BlackTimeConsistent, blackDefect, drivenCone, driven_duhamel, driven_cone_iff_btc (for the left half Lh c driven by any c with c 0 = true, not drivenCone c = c XOR the parity of the black-time defects so far), center_blackTimeConsistent, problem1_of_noPeriodicBlackConsistent, noPeriodicConsistent_of_noPeriodicBlackConsistent, WhiteTimeConsistent, problem1_iff_noPeriodicConsistent (the full fixed point is Problem 1), noPeriodicBlackConsistent_of_drivenLeftMask (from the kit's LeftMask). Jen's argument needs column -1 at all times; black-time consistency supplies it only at black times; at white times column -1 is c (t+1) XOR the effective column +1, which the left half leaves free. Falsification check (not evidence for truth): of 63,754 eventually periodic boundaries with black times (prefix <= 7, period <= 8), none is black-time consistent for 260 steps."
+depends = ["left-light-cone"]
+
+[[claim]]
+id = "duhamel-and-tails"
+status = "proved"
+statement = "Duhamel form of the rule: every cell is the seed's Pascal transport plus the Pascal cone of the run-end sources (cell_eq_seedAt_bxor_coneAt); the light cone splits by left diagonal into a head of finitely many eventually periodic diagonal cones (period 3 2^d from 2^d) and a tail (problem1_iff_leftTail); the block cone form (problem1_iff_noBlockConePeriod); and the Mahler form of periodicity (a word is periodic iff its Mahler coefficients vanish above a degree; towerWord's Mahler degree)."
+lean = "Rule30UOR.ColumnCone.cell_eq_seedAt_bxor_coneAt"
+since = "2026-11-01"
+note = "Rule30UOR.DiagonalCone (diagonalCone, diagonalCone_periodic, leftHead, leftTail, leftCone_eq_head_tail, problem1_iff_leftTail, fibPascal: the Fibonacci parity of Pascal diagonals, period 3 2^a), Rule30UOR.ColumnCone (carry60_eq_runEnd, cell_succ_pascal, seedAt, coneAt, cell_eq_seedAt_bxor_coneAt, center_eq_not_coneAt_zero, blockCone, problem1_iff_noBlockConePeriod), Rule30UOR.KernelRoot (period_iff_mahler_vanish, wordPeriodic_iff_mahler, towerWord_mahler_degree, fixed_iff_column_zero). Exact reformulations; round 4's verdict: each is the local rule integrated, true for every driven half, so none separates the true center from other black-time-consistent boundaries. Not a closing argument."
+depends = ["left-light-cone", "jen-law"]
+
+[[claim]]
+id = "single-seed-mask"
+status = "proved"
+statement = "The left-only obligation is exactly the single-seed mask: NoPeriodicBlackConsistent iff SingleSeedMask (no eventually periodic boundary with infinitely many black times is black-time consistent with the left half it drives from the unit seed). With it, the kit's period-two question decides the obligation's period-two slice, and the obligation implies the zero-state center is aperiodic (NoZCenterPeriod)."
+lean = "Rule30UOR.UnitSeedMask.noPeriodicBlackConsistent_iff_singleSeedMask"
+since = "2026-11-01"
+note = "Round 5 (2026-11-01), Rule30UOR.UnitSeedMask, MaskSlice, TowerBoundary. Exact: noPeriodicBlackConsistent_iff_singleSeedMask; MaskSlice.q01_iff_drivenLeftMaskAt_two (the kit's left mask at period two IS the kit's open Q01, Rule30PeriodTwo.Q01, proved by the kit only for starts of width <= 52); UnitSeedMask.q01_of_drivenLeftMask and noPeriodTwoBlackConsistent_of_q01 (Q01 decides the period-two slice of the obligation); TowerBoundary.noZCenterPeriod_of_noPeriodicBlackConsistent (the obligation implies Problem 1 for the zero state, open). Consequence for routing: any proof of the obligation settles the period-two, unit-seed slice of the kit's open Q01 family; local, strip, finite-state, additive and edge-DFA invariants cannot prove Q01 (kit, Rule30ZeroBoundaryBarriers)."
+depends = ["black-time-consistency"]
+
+[[claim]]
+id = "isolated-black-slice"
+status = "proved"
+statement = "The obligation restricted to boundaries whose black times are isolated holds exactly when no walled arithmetic progression exists (NoPeriodicIsolatedBlackConsistent iff not WalledAP), and the obligation implies that restriction."
+lean = "Rule30UOR.Walled.noPeriodicIsolatedBlackConsistent_iff"
+since = "2026-11-01"
+note = "Round 5 adversary lens (Rule30UOR.Walled): designing a counterexample with isolated black times reduces to one walled column (walled, the column -1 of the half driven by the seed alone), which is not eventually periodic (walled_not_eventuallyPeriodic); Walled.q01_iff_zeroWallQ_two and not_walledAPTwo_of_Q01 tie the step-two progressions to Q01; step three to the kit's Q001 (Rule30EtherThreeLeft, not built here). No counterexample was found by design."
+depends = ["black-time-consistency"]
+
+[[claim]]
+id = "eventual-cycle-invariants"
+status = "refuted"
+statement = "Decide the left-only obligation from the eventual cycles of the driven left diagonals (each diagonal of the half driven by any boundary is eventually periodic with a power-of-two period)."
+lean = "Rule30UOR.TowerBoundary.cycle_barrier"
+since = "2026-11-01"
+note = "Refuted by the cycle barrier (round 5, Rule30UOR.TowerBoundary): every boundary c shares its eventual cycles with its companion c* (cyc_companion), which is black-time consistent, never eventually white and has no transient, so no property of the cycles separates c from c*. The obligation splits into NoPeriodicCompanion (the settled half, containing NoZCenterPeriod, open) and PeriodicBlackConsistentSettles (the front: boundary damage must die out); column -1 always reads the damage band, which the cycle data never reaches."
+depends = ["black-time-consistency"]
+
+[[claim]]
+id = "residue-class-jen"
+status = "refuted"
+statement = "Generalize Jen's argument from two periodic columns to column 0 periodic and column -1 periodic on the black residues of the boundary, so the edge front cannot advance."
+lean = "Rule30UOR.ResidueJen.whiteDefectInWindow"
+since = "2026-11-01"
+note = "Refuted as a route (round 5, Rule30UOR.ResidueJen): the lag defect moves sideways (lagDefect_sideways), black-time consistency pins column -1 only on black-run triangles of depth at most the longest black run (btc_black_window_pinned), and white_defect_in_window proves column -1 has a white-time lag defect in every window [p-Q, 2p-Q): the masked front stops at column -(K+1). Closing needs a mechanism that forces a lag defect of column -1 onto a black residue, i.e. the deep-column nonlinearity at white times."
+depends = ["black-time-consistency"]
+
+[[claim]]
+id = "observed-5053d66f38fb"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(2)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag2_eq_timeParity"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(2)"]
+window = 256
+kappa = "sha256:5053d66f38fbd71bd64408f8a904e4c8d18e8bb4b983380c0f1c1d2e4bff4bed"
+
+[[claim]]
+id = "observed-c0f330524114"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR ldiag(2)(t) XOR ldiag(3)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag3_eq_timeParity_xor_ldiag2"
+since = "2026-11-01"
+relation = ["time-parity", "ldiag(2)", "ldiag(3)"]
+window = 256
+kappa = "sha256:c0f33052411467ccdb46a5488b7165bdaa90f066fa447648655d9f4f77fe3072"
+
+[[claim]]
+id = "observed-f8cfecd08d5a"
+status = "proved"
+statement = "On every t < 256: ldiag(1)(t) XOR ldiag(2)(t) XOR ldiag(4)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag4_eq_ldiag1_xor_ldiag2"
+since = "2026-11-01"
+relation = ["ldiag(1)", "ldiag(2)", "ldiag(4)"]
+window = 256
+kappa = "sha256:f8cfecd08d5ad7fd46ee0bb5b250f61a0a43fed5fe84bf8edb8e8f738284896c"
+
+[[claim]]
+id = "observed-9f735af84755"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR ldiag(2)(t) XOR ldiag(5)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag5_eq_timeParity_xor_ldiag2"
+since = "2026-11-01"
+relation = ["time-parity", "ldiag(2)", "ldiag(5)"]
+window = 256
+kappa = "sha256:9f735af84755508c8e2df7ddb12b02f5112d48330af383181dfb4ee217248ea5"
+
+[[claim]]
+id = "observed-d5c2175eadce"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR ldiag(2)(t) XOR ldiag(6)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag6_eq_timeParity_xor_ldiag2"
+since = "2026-11-01"
+relation = ["time-parity", "ldiag(2)", "ldiag(6)"]
+window = 256
+kappa = "sha256:d5c2175eadce7b4143c00ab867bae608ec4a2d47c57d04fa8c643baa0865ab2d"
+
+[[claim]]
+id = "observed-1dba16bb3a91"
+status = "proved"
+statement = "On every t < 256: ldiag(7)(t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.LeftBand.ldiag_seven_eq"
+since = "2026-11-01"
+relation = ["ldiag(7)"]
+window = 256
+kappa = "sha256:1dba16bb3a91ea4539a768f91ea7b6eab120a5ecce4167b750d3a37c14f1aa7c"
+
+[[claim]]
+id = "observed-c7dab95c2581"
+status = "proved"
+statement = "On every t < 256: rdiag(3)(t) XOR ldiag(1)(t) XOR ldiag(2)(t) XOR ldiag(8)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag8_eq_rdiag3_xor_ldiag1_xor_ldiag2"
+since = "2026-11-01"
+relation = ["rdiag(3)", "ldiag(1)", "ldiag(2)", "ldiag(8)"]
+window = 256
+kappa = "sha256:c7dab95c2581ad7d80fd5622a6a2be91177d81782b690c8de88b0f8870343486"
+
+[[claim]]
+id = "observed-c9e9008d30ed"
+status = "proved"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR exposed(0)(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Antidiagonal.exposed_zero"
+since = "2026-11-01"
+relation = ["one", "time-parity", "exposed(0)"]
+window = 256
+kappa = "sha256:c9e9008d30ed9363f77d0eaccaaf2a905871265ae057e5538fa4d0f4dcfd2ae6"
+
+[[claim]]
+id = "observed-f24e181da7d6"
+status = "proved"
+statement = "On every t < 256: exposed(1)(t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Antidiagonal.exposed_one"
+since = "2026-11-01"
+relation = ["exposed(1)"]
+window = 256
+kappa = "sha256:f24e181da7d6ef68dd5da97ec363f9581adf55dbedf130d9e0d5fbae0b9862aa"
+
+[[claim]]
+id = "observed-45032769ad68"
+status = "observed"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR center(t) XOR low-diagonal(t) XOR interior-three-diagonal(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "time-parity", "center", "low-diagonal", "interior-three-diagonal"]
+window = 256
+kappa = "sha256:45032769ad68d40f67c00a1117d2a64a444440be3c92bcf2031bdb8b19740451"
+
+[[claim]]
+id = "observed-7d29142e6567"
+status = "observed"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR center(t) XOR low-diagonal(t) XOR left-band-diagonal(t) XOR interior-eight-diagonal(t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "time-parity", "center", "low-diagonal", "left-band-diagonal", "interior-eight-diagonal"]
+window = 256
+kappa = "sha256:7d29142e656716dcc38bb3cc1e123b4c371113c9a942aeea585c8860fa6ce27c"
+
+[[claim]]
+id = "observed-52252f3e729b"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(3)(t) XOR rdiag(3)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag3_succ_eq_timeParity_xor_rdiag3"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(3)", "shift:rdiag(3)"]
+window = 256
+kappa = "sha256:52252f3e729bf5e51a999db90fc4a3e26e19461036b0faeae7a34309dfd9091c"
+
+[[claim]]
+id = "observed-c5248659968b"
+status = "proved"
+statement = "On every t < 256: rdiag(3)(t) XOR rdiag(4)(t) XOR exposed(2)(t) XOR rdiag(4)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag4_succ_eq_rdiag3_xor_rdiag4_xor_exposed2"
+since = "2026-11-01"
+relation = ["rdiag(3)", "rdiag(4)", "exposed(2)", "shift:rdiag(4)"]
+window = 256
+kappa = "sha256:c5248659968bc99b66119fe022486256bfe9995e411a20fff75d1226077dca41"
+
+[[claim]]
+id = "observed-1d6ae1b61762"
+status = "proved"
+statement = "On every t < 256: rdiag(4)(t) XOR rdiag(5)(t) XOR exposed(3)(t) XOR rdiag(5)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag5_succ_eq_rdiag4_xor_rdiag5_xor_exposed3"
+since = "2026-11-01"
+relation = ["rdiag(4)", "rdiag(5)", "exposed(3)", "shift:rdiag(5)"]
+window = 256
+kappa = "sha256:1d6ae1b61762514b7c4dca606c2e46ebea5bf9d600a3d3b158a0aff82d115305"
+
+[[claim]]
+id = "observed-6d4a2a5763ef"
+status = "proved"
+statement = "On every t < 256: rdiag(5)(t) XOR rdiag(6)(t) XOR exposed(4)(t) XOR rdiag(6)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag6_succ_eq_rdiag5_xor_rdiag6_xor_exposed4"
+since = "2026-11-01"
+relation = ["rdiag(5)", "rdiag(6)", "exposed(4)", "shift:rdiag(6)"]
+window = 256
+kappa = "sha256:6d4a2a5763ef330dfc7e92346138b0f160fa792de6136f71c6d46cb25d18cddc"
+
+[[claim]]
+id = "observed-4bc1c65e35c9"
+status = "proved"
+statement = "On every t < 256: rdiag(6)(t) XOR rdiag(7)(t) XOR exposed(5)(t) XOR rdiag(7)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag7_succ_eq_rdiag6_xor_rdiag7_xor_exposed5"
+since = "2026-11-01"
+relation = ["rdiag(6)", "rdiag(7)", "exposed(5)", "shift:rdiag(7)"]
+window = 256
+kappa = "sha256:4bc1c65e35c9071edaaf412e9f97293d326e3051defa5a6d76a7b602ba7ef3f9"
+
+[[claim]]
+id = "observed-799d502f876a"
+status = "proved"
+statement = "On every t < 256: rdiag(7)(t) XOR rdiag(8)(t) XOR exposed(6)(t) XOR rdiag(8)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag8_succ_eq_rdiag7_xor_rdiag8_xor_exposed6"
+since = "2026-11-01"
+relation = ["rdiag(7)", "rdiag(8)", "exposed(6)", "shift:rdiag(8)"]
+window = 256
+kappa = "sha256:799d502f876a0423299ccd9af22c1109ec21452bd599b5b2817eee070a04a75f"
+
+[[claim]]
+id = "observed-53377bf71f92"
+status = "proved"
+statement = "On every t < 256: rdiag(8)(t) XOR rdiag(9)(t) XOR exposed(7)(t) XOR rdiag(9)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag9_succ_eq_rdiag8_xor_rdiag9_xor_exposed7"
+since = "2026-11-01"
+relation = ["rdiag(8)", "rdiag(9)", "exposed(7)", "shift:rdiag(9)"]
+window = 256
+kappa = "sha256:53377bf71f927ff20ec27c56305f022343b25ab5f9b6174f662780bbd00c0adc"
+
+[[claim]]
+id = "observed-9e693fea8ab9"
+status = "proved"
+statement = "On every t < 256: rdiag(9)(t) XOR rdiag(10)(t) XOR exposed(8)(t) XOR rdiag(10)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag10_succ_eq_rdiag9_xor_rdiag10_xor_exposed8"
+since = "2026-11-01"
+relation = ["rdiag(9)", "rdiag(10)", "exposed(8)", "shift:rdiag(10)"]
+window = 256
+kappa = "sha256:9e693fea8ab979e94642f59bbfc24222ef52967fa0e47e9f68b530a1a716c0ec"
+
+[[claim]]
+id = "observed-271e1f55d5fd"
+status = "proved"
+statement = "On every t < 256: one(t) XOR ldiag(1)(t+1) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Core.ldiag_one"
+since = "2026-11-01"
+relation = ["one", "shift:ldiag(1)"]
+window = 256
+kappa = "sha256:271e1f55d5fd257cb6f6785c48645670a9eab60b7491abd51dc962d85efe4f9d"
+
+[[claim]]
+id = "observed-a19571110f01"
+status = "proved"
+statement = "On every t < 256: one(t) XOR ldiag(1)(t) XOR ldiag(2)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag2_succ_eq_not_ldiag1"
+since = "2026-11-01"
+relation = ["one", "ldiag(1)", "shift:ldiag(2)"]
+window = 256
+kappa = "sha256:a19571110f015fdc33c8a18d705699668ec56a29fb56874a535257b864441f52"
+
+[[claim]]
+id = "observed-92e58d165f11"
+status = "observed"
+statement = "On every t < 256: one(t) XOR ruler-background(t) XOR ldiag(1)(t) XOR ldiag(9)(t) XOR ldiag(10)(t) XOR ldiag(12)(t) XOR exposed(2)(t) XOR low-diagonal(t) XOR left-band-diagonal(t) XOR ldiag(9)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "ruler-background", "ldiag(1)", "ldiag(9)", "ldiag(10)", "ldiag(12)", "exposed(2)", "low-diagonal", "left-band-diagonal", "shift:ldiag(9)"]
+window = 256
+kappa = "sha256:92e58d165f111307e5e2ff8bc52da31b9f5d2726544c4a7c38474cba32f04f5d"
+
+[[claim]]
+id = "observed-70733dca8e2b"
+status = "proved"
+statement = "On every t < 256: rdiag(3)(t) XOR ldiag(1)(t) XOR ldiag(2)(t) XOR ldiag(9)(t) XOR ldiag(10)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag10_succ_eq_rdiag3_xor_ldiag1_xor_ldiag2_xor_ldiag9"
+since = "2026-11-01"
+relation = ["rdiag(3)", "ldiag(1)", "ldiag(2)", "ldiag(9)", "shift:ldiag(10)"]
+window = 256
+kappa = "sha256:70733dca8e2bfad97dca00f5a460615043966fe1e2d2503b2eab107eabdfad86"
+
+[[claim]]
+id = "observed-88dd567b2ddf"
+status = "proved"
+statement = "On every t < 256: ldiag(10)(t) XOR ldiag(12)(t) XOR ldiag(12)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag12_succ_eq_ldiag10_xor_ldiag12"
+since = "2026-11-01"
+relation = ["ldiag(10)", "ldiag(12)", "shift:ldiag(12)"]
+window = 256
+kappa = "sha256:88dd567b2ddf7ecd94a2d5f730a4675d857b6644a691c49b9fdd254ab58866fa"
+
+[[claim]]
+id = "observed-0b9eefb1e9da"
+status = "proved"
+statement = "On every t < 256: one(t) XOR rdiag(3)(t) XOR exposed(2)(t) XOR exposed(2)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed2_succ_eq_not_rdiag3_xor_exposed2"
+since = "2026-11-01"
+relation = ["one", "rdiag(3)", "exposed(2)", "shift:exposed(2)"]
+window = 256
+kappa = "sha256:0b9eefb1e9da93383683efb39c6f944bff2652ecd02a9dc48835a2802a1af40a"
+
+[[claim]]
+id = "observed-3f91af16052a"
+status = "proved"
+statement = "On every t < 256: rdiag(3)(t) XOR rdiag(4)(t) XOR exposed(3)(t) XOR exposed(4)(t) XOR exposed(3)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed3_succ_eq_rdiag3_xor_rdiag4_xor_exposed3_xor_exposed4"
+since = "2026-11-01"
+relation = ["rdiag(3)", "rdiag(4)", "exposed(3)", "exposed(4)", "shift:exposed(3)"]
+window = 256
+kappa = "sha256:3f91af16052a66f85ef22bdfb2026cc9e0d9b96530e57b6e4a0cb6e7d385acc7"
+
+[[claim]]
+id = "observed-7ddfd59fd9e7"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(4)(t) XOR exposed(4)(t) XOR exposed(4)(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed4_succ_eq_timeParity_xor_rdiag4_xor_exposed4"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(4)", "exposed(4)", "shift:exposed(4)"]
+window = 256
+kappa = "sha256:7ddfd59fd9e7ad3db842739e71f4f962eb2918adf2f7451e75b2ed54677a3be9"
+
+[[claim]]
+id = "observed-e8a1ed6dc127"
+status = "observed"
+statement = "On every t < 256: ruler-background(t) XOR ldiag(1)(t) XOR ldiag(2)(t) XOR left-band-diagonal(t) XOR ruler-background(t+1) XOR low-diagonal(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["ruler-background", "ldiag(1)", "ldiag(2)", "left-band-diagonal", "shift:ruler-background", "shift:low-diagonal"]
+window = 256
+kappa = "sha256:e8a1ed6dc12788c2e3ce1eb3a5c958204b4091a905c8c34cea1e2cf6bb5d9e6c"
+
+[[claim]]
+id = "observed-b64d3d0ba07b"
+status = "observed"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR ruler-background(t) XOR left-band-diagonal(t) XOR left-band-diagonal(t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "time-parity", "ruler-background", "left-band-diagonal", "shift:left-band-diagonal"]
+window = 256
+kappa = "sha256:b64d3d0ba07b4fcc2acc9e41173e6c6918dbe4410014e61aa722386380d6a298"
+
+[[claim]]
+id = "observed-3d3fa55c7c91"
+status = "observed"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR ldiag(1)(t) XOR ldiag(2)(t) XOR low-diagonal(t) XOR ruler-background(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "time-parity", "ldiag(1)", "ldiag(2)", "low-diagonal", "even:ruler-background"]
+window = 256
+kappa = "sha256:3d3fa55c7c9177d29e779d7afbf7f53030ab9a279975a51efdf5bfa2e5461f37"
+
+[[claim]]
+id = "observed-1c2fd8e22fb8"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(3)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag3_even_eq_timeParity"
+since = "2026-11-01"
+relation = ["time-parity", "even:rdiag(3)"]
+window = 256
+kappa = "sha256:1c2fd8e22fb8d682625e409ddedf9fafd6c96c9a559a83abec06645e638146cd"
+
+[[claim]]
+id = "observed-26a63fc44dc7"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(3)(t) XOR rdiag(4)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag4_even_eq_timeParity_xor_rdiag3"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(3)", "even:rdiag(4)"]
+window = 256
+kappa = "sha256:26a63fc44dc7b697e3c445f1eb774d00c633b23ab3d5326515dbb2879ba874af"
+
+[[claim]]
+id = "observed-884d0d5c6447"
+status = "proved"
+statement = "On every t < 256: rdiag(5)(2t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag5_even_eq_false"
+since = "2026-11-01"
+relation = ["even:rdiag(5)"]
+window = 256
+kappa = "sha256:884d0d5c6447f61db11bf0e13587d710140bc3a91557952c1902aa0f4d707739"
+
+[[claim]]
+id = "observed-0fe84a65b129"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(3)(t) XOR rdiag(4)(t) XOR exposed(2)(t) XOR rdiag(6)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.rdiag6_even_eq_timeParity_xor_rdiag3_xor_rdiag4_xor_exposed2"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(3)", "rdiag(4)", "exposed(2)", "even:rdiag(6)"]
+window = 256
+kappa = "sha256:0fe84a65b129f4a5dd4ce775441b5ac00756b99f3fecb3485287d027cbb987a5"
+
+[[claim]]
+id = "observed-f42bb48334ad"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(4)(t) XOR rdiag(5)(t) XOR rdiag(6)(t) XOR exposed(2)(t) XOR exposed(3)(t) XOR rdiag(7)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.relation_f42bb48334ad"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(4)", "rdiag(5)", "rdiag(6)", "exposed(2)", "exposed(3)", "even:rdiag(7)"]
+window = 256
+kappa = "sha256:f42bb48334ad1419defa449372f5b4864e9de8964f41f101a4174658ffecc71a"
+
+[[claim]]
+id = "observed-a3d70a5ffb2c"
+status = "proved"
+statement = "On every t < 256: ldiag(1)(t) XOR ldiag(1)(2t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag1_even_eq_ldiag1"
+since = "2026-11-01"
+relation = ["ldiag(1)", "even:ldiag(1)"]
+window = 256
+kappa = "sha256:a3d70a5ffb2ca5083432d54f5eeabdd031465c455ccb4cb0711ab55c7aa99aaa"
+
+[[claim]]
+id = "observed-a2ed46072266"
+status = "proved"
+statement = "On every t < 256: ldiag(2)(2t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag2_even_eq_false"
+since = "2026-11-01"
+relation = ["even:ldiag(2)"]
+window = 256
+kappa = "sha256:a2ed460722666f7144c212833864155cbc4ef1f749e5ac17963d3fa82c22aa02"
+
+[[claim]]
+id = "observed-b75a73f46242"
+status = "observed"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR ruler-background(t) XOR ldiag(1)(t) XOR low-diagonal(t) XOR left-band-diagonal(t) XOR ldiag(9)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "time-parity", "ruler-background", "ldiag(1)", "low-diagonal", "left-band-diagonal", "even:ldiag(9)"]
+window = 256
+kappa = "sha256:b75a73f46242f8b15f9e5a8945db0ed93b5b9c27d0c6e11124be61a2cef4b441"
+
+[[claim]]
+id = "observed-409a7755bc68"
+status = "observed"
+statement = "On every t < 256: one(t) XOR ruler-background(t) XOR ldiag(1)(t) XOR ldiag(2)(t) XOR low-diagonal(t) XOR left-band-diagonal(t) XOR ldiag(10)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "ruler-background", "ldiag(1)", "ldiag(2)", "low-diagonal", "left-band-diagonal", "even:ldiag(10)"]
+window = 256
+kappa = "sha256:409a7755bc68d2dc89f53187a0220eb88a77541243929d7bfd112277178aa122"
+
+[[claim]]
+id = "observed-9b630bd3f3ff"
+status = "proved"
+statement = "On every t < 256: ldiag(2)(t) XOR ldiag(9)(t) XOR ldiag(10)(t) XOR ldiag(12)(t) XOR exposed(2)(t) XOR ldiag(11)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.relation_9b630bd3f3ff"
+since = "2026-11-01"
+relation = ["ldiag(2)", "ldiag(9)", "ldiag(10)", "ldiag(12)", "exposed(2)", "even:ldiag(11)"]
+window = 256
+kappa = "sha256:9b630bd3f3ff4b9b66a03d205766a3d1f39652cdfee052e7841372762a10e6f7"
+
+[[claim]]
+id = "observed-8520f2c1eaae"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR ldiag(2)(t) XOR ldiag(12)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.ldiag12_even_eq_timeParity_xor_ldiag2"
+since = "2026-11-01"
+relation = ["time-parity", "ldiag(2)", "even:ldiag(12)"]
+window = 256
+kappa = "sha256:8520f2c1eaae602814ab81829021531c4c09144e9f6e0fff666b65eb8646eb5c"
+
+[[claim]]
+id = "observed-a4cdb1846e35"
+status = "proved"
+statement = "On every t < 256: exposed(2)(2t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed2_even_eq_false"
+since = "2026-11-01"
+relation = ["even:exposed(2)"]
+window = 256
+kappa = "sha256:a4cdb1846e35c6d9fc55a1fecf8eb4d91c6b25f79f6d8eebd5fb9fbc0c43089d"
+
+[[claim]]
+id = "observed-e4f6d869bf11"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR exposed(2)(t) XOR exposed(3)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed3_even_eq_timeParity_xor_exposed2"
+since = "2026-11-01"
+relation = ["time-parity", "exposed(2)", "even:exposed(3)"]
+window = 256
+kappa = "sha256:e4f6d869bf115ff1e85bc55c90fee1cf31ab89737407d9e2f35a9be4e4de48c2"
+
+[[claim]]
+id = "observed-c85f3baf6065"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(3)(t) XOR exposed(4)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed4_even_eq_timeParity_xor_rdiag3"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(3)", "even:exposed(4)"]
+window = 256
+kappa = "sha256:c85f3baf606542a32a84e5c409274fa2feab12a9445b0a258e12ed9a89cfe67e"
+
+[[claim]]
+id = "observed-cb5d01bea1fc"
+status = "proved"
+statement = "On every t < 256: exposed(5)(2t) = 0 (found by bin/r30 discover, self relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed5_even_eq_false"
+since = "2026-11-01"
+relation = ["even:exposed(5)"]
+window = 256
+kappa = "sha256:cb5d01bea1fcfa48d05542f56000bc0d0e71c19936e25e9eb57b7ffbae2fcb99"
+
+[[claim]]
+id = "observed-1de4355b13b0"
+status = "proved"
+statement = "On every t < 256: rdiag(6)(t) XOR exposed(4)(t) XOR exposed(5)(t) XOR exposed(5)(t+1) XOR rdiag(8)(2t) XOR exposed(6)(2t) XOR exposed(7)(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.relation_1de4355b13b0"
+since = "2026-11-01"
+relation = ["rdiag(6)", "exposed(4)", "exposed(5)", "shift:exposed(5)", "even:rdiag(8)", "even:exposed(6)", "even:exposed(7)"]
+window = 256
+kappa = "sha256:1de4355b13b068731c1dfe699cbc459d92fc11f46a33d8b03d169a102991dcae"
+
+[[claim]]
+id = "observed-f71048479210"
+status = "observed"
+statement = "On every t < 256: ldiag(1)(t) XOR low-diagonal(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["ldiag(1)", "even:low-diagonal"]
+window = 256
+kappa = "sha256:f71048479210320604c4ce84b6682bcb6fd7535476bb4f95427bd294d5141560"
+
+[[claim]]
+id = "observed-843066692439"
+status = "observed"
+statement = "On every t < 256: time-parity(t) XOR low-diagonal(t) XOR left-band-diagonal(2t) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["time-parity", "low-diagonal", "even:left-band-diagonal"]
+window = 256
+kappa = "sha256:843066692439dec5cd1c0601334e5713686b9083ae1fd6794c964492eaaafa7c"
+
+[[claim]]
+id = "observed-9a440c6ece8c"
+status = "observed"
+statement = "On every t < 256: one(t) XOR time-parity(t) XOR ruler-background(t) XOR left-band-diagonal(t) XOR ruler-background(t+1) XOR ruler-background(2t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+since = "2026-11-01"
+relation = ["one", "time-parity", "ruler-background", "left-band-diagonal", "shift:ruler-background", "odd:ruler-background"]
+window = 256
+kappa = "sha256:9a440c6ece8c81ea6e5971a8699cbeb5f07c5cc540cbbc3c225a6c1b5429763f"
+
+[[claim]]
+id = "observed-084ca6f82327"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR ldiag(9)(t) XOR ldiag(10)(t) XOR ldiag(12)(t) XOR exposed(2)(t) XOR ldiag(11)(2t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.relation_084ca6f82327"
+since = "2026-11-01"
+relation = ["time-parity", "ldiag(9)", "ldiag(10)", "ldiag(12)", "exposed(2)", "odd:ldiag(11)"]
+window = 256
+kappa = "sha256:084ca6f823272addbf4cfc09e4d12a5c25b2d9ae7526c91c73a56d310c5c4255"
+
+[[claim]]
+id = "observed-b8014c039b17"
+status = "proved"
+statement = "On every t < 256: time-parity(t) XOR rdiag(5)(t) XOR exposed(2)(t) XOR exposed(3)(t) XOR exposed(5)(2t+1) = 0 (found by bin/r30 discover, cross relation; a candidate for deduction)."
+lean = "Rule30UOR.Deduced.exposed5_odd_eq_timeParity_xor_rdiag5_xor_exposed2_xor_exposed3"
+since = "2026-11-01"
+relation = ["time-parity", "rdiag(5)", "exposed(2)", "exposed(3)", "odd:exposed(5)"]
+window = 256
+kappa = "sha256:b8014c039b17cd7f151442055ec030c4fc004fabbe74f5aa6435b707e6b27183"

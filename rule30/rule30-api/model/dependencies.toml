@@ -1,0 +1,75 @@
+spec = "prismpm/dependencies/1"
+
+[[dependency]]
+id = "lexlean"
+version = "0.4.0"
+language = "1.2"
+revision = "59f64efe727898bcf6a337630c38eb4ea7ffc08cd83a49a0ea669c61c3b23587"
+source = "pinned-binary"
+role = "compiler"
+path = ".local/bin/lexlean"
+
+[[dependency]]
+id = "lean4"
+version = "leanprover/lean4:v4.32.2"
+source = "elan"
+role = "kernel"
+
+[[dependency]]
+id = "lexlean.core"
+version = "1.2.0"
+source = "embedded"
+role = "lexicon"
+tree_sha256 = "827317cae68c162f3a96c8a8de4e53ab348e7d3724fd2b834fa85ecde1a1b392"
+
+[[dependency]]
+id = "lexlean.std.bool"
+version = "1.2.0"
+source = "embedded"
+role = "lexicon"
+tree_sha256 = "3bc0fb09d706ffa7d5a1363302ea87c049acc7c7dcafde63c62682620c11be9b"
+
+[[dependency]]
+id = "lexlean.std.nat"
+version = "1.2.0"
+source = "embedded"
+role = "lexicon"
+tree_sha256 = "e0db021e01b91d651c43921d66f6b0023c8efbf17cac2ec53192ce5305e4e1ac"
+
+[[dependency]]
+id = "prism-stdlib"
+version = "0.2.0"
+source = "vendored"
+role = "stdlib"
+repository = "https://github.com/UOR-Foundation/PrismPM"
+
+[[dependency.artifact]]
+kind = "tree-manifest"
+path = "rule30-api/language/prism.arch"
+sha256 = "d69dac96ecc34a195e2170645d2218b51e02b741974aacbf1676a69996d19a72"
+recorded_by = "lexlean.lock"
+
+[[dependency.artifact]]
+kind = "tree-manifest"
+path = "rule30-api/language/prism.qual"
+sha256 = "88748e3b24fa79693aed461bbce0fa626ec83356cd7ef980adaa22722a907602"
+recorded_by = "lexlean.lock"
+
+[[dependency.artifact]]
+kind = "tree-manifest"
+path = "rule30-api/language/prism.sec"
+sha256 = "55bd2bc254d4170f6e76adc558955f1d1a31aa8a22ac88a3e3d6fe9307f76466"
+recorded_by = "lexlean.lock"
+
+[[dependency.artifact]]
+kind = "tree-manifest"
+path = "rule30-api/stdlib/Foundation"
+sha256 = "73862afc8ded9b448ed9e03d3b448bf1c93262f6ca9eb4df6fcdbed43c2680f3"
+recorded_by = "bin/r30 api sync"
+
+[[dependency]]
+id = "python"
+version = "3"
+source = "host"
+role = "interim-runtime"
+statement = "The standard library only: tools/r30 is subprocess calls and file I/O around the LexLean modules."

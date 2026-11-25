@@ -1,0 +1,18 @@
+spec = "lexlean/entry/1"
+id = "spectralstate"
+category = "type-noun"
+signature = "(sort (type 0))"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "MultiplicityOperator"
+component = "spectralstate"
+
+[[form]]
+id = "spectralstate"
+channel = "text"
+surface = "spectral state"
+canonical_source = true
+features = ["article-a", "lower-case", "singular"]

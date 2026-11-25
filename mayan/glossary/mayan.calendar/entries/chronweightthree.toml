@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "chronweightthree"
+category = "function"
+signature = "(pi ((explicit x (const mayan.calendar::calendarrank))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "LongCountCalendar"
+component = "chronweightthree"
+
+[[form]]
+id = "chronweightthree"
+channel = "math"
+surface = "chronweightthree"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name chronweightthree) (paren (slot 0)))"

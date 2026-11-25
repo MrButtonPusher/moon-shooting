@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "purerankweight"
+category = "function"
+signature = "(pi ((explicit x (const mayan.vigesimal::digitstring))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "VigesimalCore"
+component = "purerankweight"
+
+[[form]]
+id = "purerankweight"
+channel = "math"
+surface = "purerankweight"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name purerankweight) (paren (slot 0)))"

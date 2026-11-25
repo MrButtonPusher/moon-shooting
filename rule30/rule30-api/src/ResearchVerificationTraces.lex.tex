@@ -1,0 +1,206 @@
+\begin{lexlean}{ResearchVerificationTraces}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{LexLeanStd.Host}
+\importmodule{Research}
+\importmodule{ResearchExecution}
+\importmodule{ResearchExecutionTraces}
+\importmodule{ResearchVerification}
+\importmodule{VerificationReport}
+\importmodule{VerificationReportTraces}
+\importmodule{VerificationJsonFixtures}
+\importmodule{VerificationHashFixtures}
+\title{Boolean}
+\begin{semanticmodule}
+
+definition{
+  name: config,
+  parameters: [limit : Nat, projectFile : String, output : String, errors : String],
+  result: ResearchVerification::Config,
+  body: (record ResearchVerification::Config {project := projectFile, moduleSource := "src/Candidate.lex.tex", directory := "/research", environment := (nil (String * String)), output := output, errors := errors, verifiedRoot := "/research/.lexlean/verified", maxBytes := limit, allowance := 100, quantum := 10, polls := 10})
+}
+
+definition{
+  name: settings,
+  parameters: [],
+  result: ResearchVerification::Config,
+  body: (config 8192 "/research/lexlean.toml" "/research/attempt.out" "/research/attempt.err")
+}
+
+definition{
+  name: begin,
+  parameters: [],
+  result: (ResearchVerification::State * ResearchVerification::Emission),
+  body: (ResearchVerification::step (first (ResearchVerification::begin (VerificationReportTraces::pins) (settings))) (ctor ResearchVerification::Event.host (ResearchExecutionTraces::waitEvent 100 (nil (Nat * (Option Int32)))))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: spawned,
+  parameters: [],
+  result: LexLeanStd.Host::Event,
+  body: (ctor LexLeanStd.Host::Event.spawned (ctor Result.ok [(Nat * Nat), LexLeanStd.Host::Failure] (7, 100)))
+}
+
+definition{
+  name: active,
+  parameters: [],
+  result: ResearchVerification::State,
+  body: (first (ResearchVerification::step (first (begin)) (ctor ResearchVerification::Event.host (spawned)))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: exited,
+  parameters: [],
+  result: LexLeanStd.Host::Event,
+  body: (ResearchExecutionTraces::exitEvent 7 (ctor Option.some [Int32] (0 : Int32)) 101)
+}
+
+definition{
+  name: completedExecution,
+  parameters: [],
+  result: ResearchExecution::State,
+  body: (first (ResearchExecution::finish (ResearchVerification::job (VerificationReportTraces::pins) (settings)) (ctor ResearchExecution::EndKind.succeeded) (ctor Option.some [Int32] (0 : Int32)) 101 0x)),
+  axioms: [propext]
+}
+
+definition{
+  name: commandPending,
+  parameters: [],
+  result: ResearchVerification::State,
+  body: (record ResearchVerification::State {pins := (VerificationReportTraces::pins), config := (settings), execution := (completedExecution), phase := (ctor ResearchVerification::Phase.command), cancelled := false, outcome := (ctor Option.none [ResearchVerification::Outcome])}),
+  axioms: [propext]
+}
+
+definition{
+  name: commandBytes,
+  parameters: [],
+  result: Bytes,
+  body: (VerificationJsonFixtures::commandBytes)
+}
+
+definition{
+  name: reportBytes,
+  parameters: [],
+  result: Bytes,
+  body: (VerificationJsonFixtures::reportBytes)
+}
+
+definition{
+  name: reportPending,
+  parameters: [],
+  result: ResearchVerification::State,
+  body: (record ResearchVerification::State {pins := (VerificationReportTraces::pins), config := (settings), execution := (completedExecution), phase := (ctor ResearchVerification::Phase.attestation (VerificationJsonFixtures::commandBytes)), cancelled := false, outcome := (ctor Option.none [ResearchVerification::Outcome])}),
+  axioms: [propext]
+}
+
+definition{
+  name: accepted,
+  parameters: [],
+  result: (ResearchVerification::State * ResearchVerification::Emission),
+  body: (ResearchVerification::step (reportPending) (ctor ResearchVerification::Event.host (ctor LexLeanStd.Host::Event.read (ctor Result.ok [Bytes, LexLeanStd.Host::Failure] (VerificationJsonFixtures::reportBytes))))),
+  axioms: [Quot.sound, propext]
+}
+
+definition{
+  name: kind,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: Nat,
+  body: (match (second result) | ResearchVerification::Emission.awaiting => 1 | ResearchVerification::Emission.host request => 0 | ResearchVerification::Emission.complete outcome => (match outcome | ResearchVerification::Outcome.accepted receipt => 2 | ResearchVerification::Outcome.rejected reason => 3 | ResearchVerification::Outcome.cancelled => 4 | ResearchVerification::Outcome.terminated completion => 5))
+}
+
+definition{
+  name: readPath,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: String,
+  body: (match (second result) | ResearchVerification::Emission.awaiting => "" | ResearchVerification::Emission.complete outcome => "" | ResearchVerification::Emission.host request => (match request | LexLeanStd.Host::Request.read path => path | LexLeanStd.Host::Request.write path contents => "" | LexLeanStd.Host::Request.list path => "" | LexLeanStd.Host::Request.stat path => "" | LexLeanStd.Host::Request.createDir path => "" | LexLeanStd.Host::Request.removeFile path => "" | LexLeanStd.Host::Request.removeTree path => "" | LexLeanStd.Host::Request.rename source target => "" | LexLeanStd.Host::Request.canonical path => "" | LexLeanStd.Host::Request.lock path => "" | LexLeanStd.Host::Request.spawn child => "" | LexLeanStd.Host::Request.wait children duration => "" | LexLeanStd.Host::Request.stop child => "" | LexLeanStd.Host::Request.exit status output errors => ""))
+}
+
+definition{
+  name: stopTarget,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: Nat,
+  body: (match (second result) | ResearchVerification::Emission.awaiting => 0 | ResearchVerification::Emission.complete outcome => 0 | ResearchVerification::Emission.host request => (match request | LexLeanStd.Host::Request.read path => 0 | LexLeanStd.Host::Request.write path contents => 0 | LexLeanStd.Host::Request.list path => 0 | LexLeanStd.Host::Request.stat path => 0 | LexLeanStd.Host::Request.createDir path => 0 | LexLeanStd.Host::Request.removeFile path => 0 | LexLeanStd.Host::Request.removeTree path => 0 | LexLeanStd.Host::Request.rename source target => 0 | LexLeanStd.Host::Request.canonical path => 0 | LexLeanStd.Host::Request.lock path => 0 | LexLeanStd.Host::Request.spawn child => 0 | LexLeanStd.Host::Request.wait children duration => 0 | LexLeanStd.Host::Request.stop child => child | LexLeanStd.Host::Request.exit status output errors => 0))
+}
+
+definition{
+  name: program,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: String,
+  body: (match (second result) | ResearchVerification::Emission.awaiting => "" | ResearchVerification::Emission.complete outcome => "" | ResearchVerification::Emission.host request => (match request | LexLeanStd.Host::Request.read path => "" | LexLeanStd.Host::Request.write path contents => "" | LexLeanStd.Host::Request.list path => "" | LexLeanStd.Host::Request.stat path => "" | LexLeanStd.Host::Request.createDir path => "" | LexLeanStd.Host::Request.removeFile path => "" | LexLeanStd.Host::Request.removeTree path => "" | LexLeanStd.Host::Request.rename source target => "" | LexLeanStd.Host::Request.canonical path => "" | LexLeanStd.Host::Request.lock path => "" | LexLeanStd.Host::Request.spawn child => (project child program) | LexLeanStd.Host::Request.wait children duration => "" | LexLeanStd.Host::Request.stop child => "" | LexLeanStd.Host::Request.exit status output errors => ""))
+}
+
+definition{
+  name: argumentCount,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: Nat,
+  body: (match (second result) | ResearchVerification::Emission.awaiting => 0 | ResearchVerification::Emission.complete outcome => 0 | ResearchVerification::Emission.host request => (match request | LexLeanStd.Host::Request.read path => 0 | LexLeanStd.Host::Request.write path contents => 0 | LexLeanStd.Host::Request.list path => 0 | LexLeanStd.Host::Request.stat path => 0 | LexLeanStd.Host::Request.createDir path => 0 | LexLeanStd.Host::Request.removeFile path => 0 | LexLeanStd.Host::Request.removeTree path => 0 | LexLeanStd.Host::Request.rename source target => 0 | LexLeanStd.Host::Request.canonical path => 0 | LexLeanStd.Host::Request.lock path => 0 | LexLeanStd.Host::Request.spawn child => (prim length (project child arguments) : Nat) | LexLeanStd.Host::Request.wait children duration => 0 | LexLeanStd.Host::Request.stop child => 0 | LexLeanStd.Host::Request.exit status output errors => 0))
+}
+
+definition{
+  name: owned,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: (Option Nat),
+  body: (project (project (first result) execution) owner)
+}
+
+definition{
+  name: acceptedRequest,
+  parameters: [result : (ResearchVerification::State * ResearchVerification::Emission)],
+  result: Bool,
+  body: (match (second result) | ResearchVerification::Emission.awaiting => false | ResearchVerification::Emission.host request => false | ResearchVerification::Emission.complete outcome => (match outcome | ResearchVerification::Outcome.accepted receipt => (Research::sameRequest (project receipt request) (VerificationReportTraces::request)) | ResearchVerification::Outcome.rejected reason => false | ResearchVerification::Outcome.cancelled => false | ResearchVerification::Outcome.terminated completion => false))
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{semanticmodule}
+
+\end{lexlean}

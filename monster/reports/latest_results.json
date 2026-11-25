@@ -1,0 +1,134 @@
+{
+  "timestamp": "2026-11-25T07:22:18.703289",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "suites": [
+    {
+      "name": "Conway-Monster 2B Centralizer Bridge (ADR-0004)",
+      "tests": [
+        {
+          "name": "2B-Centralizer Order |C_M(2B)| = 2^(1+24) * |Co_1|",
+          "status": "PASSED",
+          "duration_sec": 1.5308003639802337e-05,
+          "message": "|C_M(2B)| = 139511839126336328171520000 exactly matches 2^(1+24) * |Co_1|"
+        },
+        {
+          "name": "Classical Conway Hologram Dimension dim(W_class) = 98,304",
+          "status": "PASSED",
+          "duration_sec": 1.9110157154500484e-06,
+          "message": "dim(W_class) = 24 * 4096 = 98304 matches Conway boundary hologram"
+        },
+        {
+          "name": "Degree-2 Monster Space Dimension dim(B) = 196,884",
+          "status": "PASSED",
+          "duration_sec": 1.5060068108141422e-06,
+          "message": "dim(B) = 1 + 196883 = 196884 exactly matches McKay-Thompson q^1 coefficient"
+        },
+        {
+          "name": "2B-Gate Intertwiner Uniqueness dim Hom_C(B, W_class) = 1",
+          "status": "PASSED",
+          "duration_sec": 8.290226105600595e-07,
+          "message": "dim Hom_C(B, W_class) = 1 (unique 2B-gate intertwiner Gamma)"
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "Multiplicity-One Restriction & Idempotents (ADR-0005)",
+      "tests": [
+        {
+          "name": "Multiplicity-One Restriction 196,883 |_C = 98,304 + 98,280 + 299",
+          "status": "PASSED",
+          "duration_sec": 2.2310123313218355e-06,
+          "message": "196,883 = 98304 + 98280 + 299 verified exactly with multiplicity 1"
+        },
+        {
+          "name": "Griess Degree-2 Space Complete Sum (196,884)",
+          "status": "PASSED",
+          "duration_sec": 1.9803002942353487e-05,
+          "message": "196,884 = 1 + 98304 + 98280 + 299 verified for Griess space B"
+        },
+        {
+          "name": "Idempotent Projector Orthogonality and Completeness",
+          "status": "PASSED",
+          "duration_sec": 1.7605983885005116e-05,
+          "message": "Idempotent projectors satisfy completeness (Tr = 196884) and mutual orthogonality"
+        },
+        {
+          "name": "Clifford Explosion Property Closure to Full W_class",
+          "status": "PASSED",
+          "duration_sec": 2.026799484156072e-05,
+          "message": "Explosion closure reached full W_class dim 98304 in 3 Clifford steps"
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "UOR Atlas E8 Resonance Graph (ADR-0006)",
+      "tests": [
+        {
+          "name": "UOR Atlas 96-Vertex Graph Order and Orbits",
+          "status": "PASSED",
+          "duration_sec": 9.989889804273844e-07,
+          "message": "UOR Atlas graph order |V_A| = 96 with 4 Leech-compatible 24-orbits"
+        },
+        {
+          "name": "Weyl Group |W(E8)| Order (696,729,600)",
+          "status": "PASSED",
+          "duration_sec": 8.579809218645096e-07,
+          "message": "|W(E_8)| = 696729600 matches 2^14 * 3^5 * 5^2 * 7"
+        },
+        {
+          "name": "Leech Lattice Kissing Number to Monster Minimal Irrep",
+          "status": "PASSED",
+          "duration_sec": 9.399955160915852e-07,
+          "message": "Leech kissing number 196,560 + 24 + 299 = 196883 matches Monster minimal irrep 196,883"
+        },
+        {
+          "name": "Exceptional Lie Subalgebra Embedding Hierarchy",
+          "status": "PASSED",
+          "duration_sec": 3.6589917726814747e-06,
+          "message": "Exceptional Lie hierarchy verified: G2(14) < F4(52) < E6(78) < E7(133) < E8(248)"
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "Arithmetic F1 Surface & Witt Kinematics (ADR-0007)",
+      "tests": [
+        {
+          "name": "Signed Arakelov Pairing M\u00f6bius Inversion",
+          "status": "PASSED",
+          "duration_sec": 4.149999585933983e-05,
+          "message": "Signed Arakelov pairing correctly recovers exact M\u00f6bius inversion on prime lattices"
+        },
+        {
+          "name": "Ghost Component Scaling Flow Diagonalization",
+          "status": "PASSED",
+          "duration_sec": 4.307099152356386e-05,
+          "message": "Ghost component Phi_2(D) = 0.3041 smoothly diagonalizes scaling flow"
+        },
+        {
+          "name": "Rule 30 Boolean ANF Decomposition over GF(2)",
+          "status": "PASSED",
+          "duration_sec": 5.1480019465088844e-06,
+          "message": "Rule 30 update rule perfectly decomposes into linear sum + quadratic carry b*c over GF(2)"
+        },
+        {
+          "name": "Deep Hole Theorem Metric (Strict Non-Affinity dist >= 2)",
+          "status": "PASSED",
+          "duration_sec": 7.100898073986173e-05,
+          "message": "Deep Hole Theorem confirmed: min dist = 2 >= 2 with canonical optimal parameter (0, 1, 1, 1)"
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    }
+  ],
+  "verdict": "PASSED",
+  "duration_sec": 0.0005261139885988086
+}

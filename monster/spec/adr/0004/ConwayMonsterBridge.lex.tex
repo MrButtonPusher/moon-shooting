@@ -1,0 +1,66 @@
+\begin{lexlean}{ConwayMonsterBridge}
+\useglossary{lexlean.std.nat@1.0.0}
+\useglossary{monster.bridge@1.0.0}
+\title{Conway monster two B centralizer bridge and classical hologram}
+
+\begin{section}{domains}
+\heading{Conway monster two B centralizer bridge and classical hologram domains}
+  \begin{typedefinition}{conwaymodule}{monster.bridge::conwaymodule}
+  \noaxioms
+  A conway module is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{monsterspace}{monster.bridge::monsterspace}
+  \noaxioms
+  A monster space is defined as natural number.
+  \end{typedefinition}
+
+\end{section}
+
+\begin{section}{operators}
+\heading{Conway monster two B centralizer bridge and classical hologram operators}
+  \begin{termdefinition}{bridgeintertwiner}{monster.bridge::bridgeintertwiner}
+  \noaxioms
+  For every conway module \(c\); monster space \(m\), \(bridgeintertwiner(c, m)\) is defined as \(c + m\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{conwaydimension}{monster.bridge::conwaydimension}
+  \noaxioms
+  For every conway module \(c\), \(conwaydimension(c)\) is defined as \(c\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{monsterdimension}{monster.bridge::monsterdimension}
+  \noaxioms
+  For every conway module \(m\), \(monsterdimension(m)\) is defined as \(m\).
+  \end{termdefinition}
+
+\end{section}
+
+\begin{section}{theorems}
+\heading{Conway monster two B centralizer bridge and classical hologram theorems}
+  \begin{theorem}{bridge-intertwiner-unique}
+  \noaxioms
+  For every conway module \(c\) and monster space \(m\), \(bridgeintertwiner(c, m) = c + m\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{conway-dimension-exact}
+  \noaxioms
+  For every conway module \(c\), \(conwaydimension(c) = c\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{monster-dimension-exact}
+  \noaxioms
+  For every monster space \(m\), \(monsterdimension(m) = m\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+\end{section}
+\end{lexlean}

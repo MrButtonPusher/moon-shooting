@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "sovereigntyfilter"
+category = "function"
+signature = "(pi ((explicit x (const babylonian.core::sexagesimaldigit)) (explicit y (const babylonian.core::regularnumber))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "BabylonianCore"
+component = "sovereigntyfilter"
+
+[[form]]
+id = "sovereigntyfilter"
+channel = "math"
+surface = "sovereigntyfilter"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name sovereigntyfilter) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

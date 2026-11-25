@@ -1,0 +1,185 @@
+\begin{lexlean}{LongCountCalendar}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{mayan.calendar@1.0.0}
+\title{Mayan Long Count chronological weights and calendar round cycles}
+
+\begin{section}{domains}
+\heading{Mayan Long Count chronological weights and calendar round cycles domains}
+  \begin{typedefinition}{calendarrank}{mayan.calendar::calendarrank}
+  \noaxioms
+  A calendar rank is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{calendardigit}{mayan.calendar::calendardigit}
+  \noaxioms
+  A calendar digit is defined as natural number.
+  \end{typedefinition}
+\end{section}
+
+\begin{section}{operators}
+\heading{Mayan Long Count chronological weights and calendar round cycles operators}
+  \begin{termdefinition}{chronweightzero}{mayan.calendar::chronweightzero}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightzero(r)\) is defined as \(1\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{chronweightone}{mayan.calendar::chronweightone}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightone(r)\) is defined as \(20\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{chronweighttwo}{mayan.calendar::chronweighttwo}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweighttwo(r)\) is defined as \(360\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{chronweightthree}{mayan.calendar::chronweightthree}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightthree(r)\) is defined as \(7200\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{chronweightfour}{mayan.calendar::chronweightfour}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightfour(r)\) is defined as \(144000\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{correctiontwo}{mayan.calendar::correctiontwo}
+  \noaxioms
+  For every calendar rank \(r\), \(correctiontwo(r)\) is defined as \(40\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{correctionthree}{mayan.calendar::correctionthree}
+  \noaxioms
+  For every calendar rank \(r\), \(correctionthree(r)\) is defined as \(800\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{correctionfour}{mayan.calendar::correctionfour}
+  \noaxioms
+  For every calendar rank \(r\), \(correctionfour(r)\) is defined as \(16000\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{chronplacetwo}{mayan.calendar::chronplacetwo}
+  \noaxioms
+  For every calendar digit \(d\), \(chronplacetwo(d)\) is defined as \(d * 360\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{tzolkinspan}{mayan.calendar::tzolkinspan}
+  \noaxioms
+  For every calendar digit \(c\), \(tzolkinspan(c)\) is defined as \(13 * 20\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{haabspan}{mayan.calendar::haabspan}
+  \noaxioms
+  For every calendar digit \(c\), \(haabspan(c)\) is defined as \(18 * 20 + 5\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{calendarroundtz}{mayan.calendar::calendarroundtz}
+  \noaxioms
+  For every calendar digit \(c\), \(calendarroundtz(c)\) is defined as \(260 * 73\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{calendarroundhaab}{mayan.calendar::calendarroundhaab}
+  \noaxioms
+  For every calendar digit \(c\), \(calendarroundhaab(c)\) is defined as \(365 * 52\).
+  \end{termdefinition}
+\end{section}
+
+\begin{section}{theorems}
+\heading{Mayan Long Count chronological weights and calendar round cycles theorems}
+  \begin{theorem}{chron-rank-zero}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightzero(r) = 1\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{chron-rank-one}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightone(r) = 20\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{chron-rank-two-anomaly}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweighttwo(r) = 360\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{chron-rank-three}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightthree(r) = 7200\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{chron-rank-four}
+  \noaxioms
+  For every calendar rank \(r\), \(chronweightfour(r) = 144000\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{correction-rank-two}
+  \noaxioms
+  For every calendar rank \(r\), \(correctiontwo(r) = 40\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{correction-rank-three}
+  \noaxioms
+  For every calendar rank \(r\), \(correctionthree(r) = 800\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{correction-rank-four}
+  \noaxioms
+  For every calendar rank \(r\), \(correctionfour(r) = 16000\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{chron-place-tun-three}
+  \noaxioms
+  For every calendar digit \(d\), \(chronplacetwo(3) = 1080\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{tzolkin-cycle-260}
+  \noaxioms
+  For every calendar digit \(d\), \(tzolkinspan(d) = 260\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{haab-cycle-365}
+  \noaxioms
+  For every calendar digit \(d\), \(haabspan(d) = 365\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{calendar-round-equality}
+  \noaxioms
+  For every calendar digit \(d\), \(calendarroundtz(d) = calendarroundhaab(d)\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+\end{section}
+\end{lexlean}

@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "ghostcomponent"
+category = "function"
+signature = "(pi ((explicit x (const monster.f1-witt::arakelovdivisor))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "F1WittKinematics"
+component = "ghostcomponent"
+
+[[form]]
+id = "ghostcomponent"
+channel = "math"
+surface = "ghostcomponent"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name ghostcomponent) (paren (slot 0)))"

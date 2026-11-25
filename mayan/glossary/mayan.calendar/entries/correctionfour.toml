@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "correctionfour"
+category = "function"
+signature = "(pi ((explicit x (const mayan.calendar::calendarrank))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "LongCountCalendar"
+component = "correctionfour"
+
+[[form]]
+id = "correctionfour"
+channel = "math"
+surface = "correctionfour"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name correctionfour) (paren (slot 0)))"

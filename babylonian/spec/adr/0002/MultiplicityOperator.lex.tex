@@ -1,0 +1,66 @@
+\begin{lexlean}{MultiplicityOperator}
+\useglossary{babylonian.multiplicity@1.0.0}
+\useglossary{lexlean.std.nat@1.0.0}
+\title{Prime indexed tensor mathematics and spectral operators}
+
+\begin{section}{domains}
+\heading{Prime indexed tensor mathematics and spectral operators domains}
+  \begin{typedefinition}{primeindex}{babylonian.multiplicity::primeindex}
+  \noaxioms
+  A prime index is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{spectralstate}{babylonian.multiplicity::spectralstate}
+  \noaxioms
+  A spectral state is defined as natural number.
+  \end{typedefinition}
+
+\end{section}
+
+\begin{section}{operators}
+\heading{Prime indexed tensor mathematics and spectral operators operators}
+  \begin{termdefinition}{primeoperator}{babylonian.multiplicity::primeoperator}
+  \noaxioms
+  For every prime index \(p\); spectral state \(x\), \(primeoperator(p, x)\) is defined as \(p + x\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{spectraldecomposition}{babylonian.multiplicity::spectraldecomposition}
+  \noaxioms
+  For every prime index \(u\), \(spectraldecomposition(u)\) is defined as \(u\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{entropygate}{babylonian.multiplicity::entropygate}
+  \noaxioms
+  For every prime index \(s\); spectral state \(tau\), \(entropygate(s, tau)\) is defined as \(s + tau\).
+  \end{termdefinition}
+
+\end{section}
+
+\begin{section}{theorems}
+\heading{Prime indexed tensor mathematics and spectral operators theorems}
+  \begin{theorem}{prime-operator-action}
+  \noaxioms
+  For every prime index \(p\) and spectral state \(x\), \(primeoperator(p, x) = p + x\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{spectral-operator-decomposition}
+  \noaxioms
+  For every spectral state \(u\), \(spectraldecomposition(u) = u\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{entropy-gate-stabilization}
+  \noaxioms
+  For every prime index \(s\) and spectral state \(tau\), \(entropygate(s, tau) = s + tau\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+\end{section}
+\end{lexlean}

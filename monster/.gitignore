@@ -1,0 +1,11 @@
+# Build roots
+.lake/
+.lexlean/
+.prism/
+__pycache__/
+*.pyc
+
+# Timestamped reports archive
+reports/*_20*.md
+reports/*_20*.json
+reports/logs/*.log

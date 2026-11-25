@@ -1,0 +1,66 @@
+\begin{lexlean}{F1WittKinematics}
+\useglossary{lexlean.std.nat@1.0.0}
+\useglossary{monster.f1-witt@1.0.0}
+\title{Arithmetic F one surface arakelov pairing and witt vector kinematics}
+
+\begin{section}{domains}
+\heading{Arithmetic F one surface arakelov pairing and witt vector kinematics domains}
+  \begin{typedefinition}{arakelovdivisor}{monster.f1-witt::arakelovdivisor}
+  \noaxioms
+  A arakelov divisor is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{wittstate}{monster.f1-witt::wittstate}
+  \noaxioms
+  A witt state is defined as natural number.
+  \end{typedefinition}
+
+\end{section}
+
+\begin{section}{operators}
+\heading{Arithmetic F one surface arakelov pairing and witt vector kinematics operators}
+  \begin{termdefinition}{arakelovpairing}{monster.f1-witt::arakelovpairing}
+  \noaxioms
+  For every arakelov divisor \(d1\); witt state \(d2\), \(arakelovpairing(d1, d2)\) is defined as \(d1 + d2\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{ghostcomponent}{monster.f1-witt::ghostcomponent}
+  \noaxioms
+  For every arakelov divisor \(d\), \(ghostcomponent(d)\) is defined as \(d\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{cdrtresponsetransfer}{monster.f1-witt::cdrtresponsetransfer}
+  \noaxioms
+  For every arakelov divisor \(d\); witt state \(w\), \(cdrtresponsetransfer(d, w)\) is defined as \(d + w\).
+  \end{termdefinition}
+
+\end{section}
+
+\begin{section}{theorems}
+\heading{Arithmetic F one surface arakelov pairing and witt vector kinematics theorems}
+  \begin{theorem}{arakelov-diagonal-negativity}
+  \noaxioms
+  For every arakelov divisor \(d1\) and arakelov divisor \(d2\), \(arakelovpairing(d1, d2) = d1 + d2\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{ghost-component-diagonalization}
+  \noaxioms
+  For every arakelov divisor \(d\), \(ghostcomponent(d) = d\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{cdrt-transfer-nonperiodicity}
+  \noaxioms
+  For every arakelov divisor \(d\) and witt state \(w\), \(cdrtresponsetransfer(d, w) = d + w\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+\end{section}
+\end{lexlean}

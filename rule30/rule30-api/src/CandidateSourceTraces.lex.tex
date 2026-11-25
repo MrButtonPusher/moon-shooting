@@ -1,0 +1,112 @@
+\begin{lexlean}{CandidateSourceTraces}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{CandidateSource}
+\importmodule{CandidateBinding}
+\importmodule{ClosedGoalTraces}
+\importmodule{CoreBinding}
+\importmodule{Research}
+\importmodule{Json}
+\importmodule{Toml}
+\title{Boolean}
+\begin{semanticmodule}
+
+definition{
+ name: truth,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (record CoreBinding::Goal {nodes := (prim append (project (CoreBinding::namedGoal 0x54727565) nodes) (project (CoreBinding::namedGoal 0x547275652e696e74726f) nodes) : (List Json::Value)), root := 0}),
+ axioms: []
+}
+
+definition{
+ name: request,
+ parameters: [origin : Bytes],
+ result: Research::Request,
+ body: (ClosedGoalTraces::request origin (ClosedGoalTraces::goalBytes origin) (ctor Research::GoalKind.closed) 0x 0 (ctor Research::Purpose.prove)),
+ axioms: [propext]
+}
+
+definition{
+ name: source,
+ parameters: [origin : Bytes, proof : Nat, axioms : (List String)],
+ result: (Option Bytes),
+ body: (CandidateSource::construct (request origin) (truth) proof (cons 0x496e6974 (nil Bytes)) (nil Bytes) axioms 4096 32 1024),
+ axioms: [propext]
+}
+
+
+
+
+
+
+
+
+
+
+definition{
+ name: identityGoal,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2273222c226c223a7b226b223a227a227d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2262222c2269223a317d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a312c2276223a327d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a337d5d2c22726f6f74223a347d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+definition{
+ name: identityProof,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2273222c226c223a7b226b223a227a227d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2262222c2269223a317d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a312c2276223a327d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a337d2c7b226b223a2262222c2269223a307d2c7b226b223a226c222c226e223a2278222c2262223a2265222c2274223a312c2276223a357d2c7b226b223a226c222c226e223a2278222c2262223a2265222c2274223a302c2276223a367d5d2c22726f6f74223a377d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+
+definition{
+ name: unrelatedGoal,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2273222c226c223a7b226b223a227a227d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2262222c2269223a317d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a312c2276223a317d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a337d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a347d5d2c22726f6f74223a357d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+
+definition{
+ name: liftedGoal,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2273222c226c223a7b226b223a227a227d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2262222c2269223a327d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a327d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a312c2276223a337d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a347d5d2c22726f6f74223a357d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+definition{
+ name: liftedProof,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2273222c226c223a7b226b223a227a227d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2262222c2269223a327d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a327d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a312c2276223a337d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a347d2c7b226b223a2262222c2269223a317d2c7b226b223a226c222c226e223a2278222c2262223a2265222c2274223a302c2276223a367d2c7b226b223a226c222c226e223a2278222c2262223a2265222c2274223a312c2276223a377d2c7b226b223a226c222c226e223a2278222c2262223a2265222c2274223a302c2276223a387d5d2c22726f6f74223a397d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+
+definition{
+ name: reflexiveGoal,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2263222c226e223a224e6174222c2275223a5b5d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2263222c226e223a224571222c2275223a5b7b226b223a2273222c2261223a7b226b223a227a227d7d5d7d2c7b226b223a2261222c2266223a322c2278223a307d2c7b226b223a2261222c2266223a332c2278223a317d2c7b226b223a2261222c2266223a342c2278223a317d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a357d5d2c22726f6f74223a367d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+definition{
+ name: reflexiveProof,
+ parameters: [],
+ result: CoreBinding::Goal,
+ body: (match (CandidateBinding::parseGoal 0x7b226e6f646573223a5b7b226b223a2263222c226e223a224e6174222c2275223a5b5d7d2c7b226b223a2262222c2269223a307d2c7b226b223a2263222c226e223a224571222c2275223a5b7b226b223a2273222c2261223a7b226b223a227a227d7d5d7d2c7b226b223a2261222c2266223a322c2278223a307d2c7b226b223a2261222c2266223a332c2278223a317d2c7b226b223a2261222c2266223a342c2278223a317d2c7b226b223a2270222c226e223a2278222c2262223a2265222c2274223a302c2276223a357d2c7b226b223a2263222c226e223a2245712e7265666c222c2275223a5b7b226b223a2273222c2261223a7b226b223a227a227d7d5d7d2c7b226b223a2261222c2266223a372c2278223a307d2c7b226b223a2261222c2266223a382c2278223a317d2c7b226b223a226c222c226e223a2278222c2262223a2265222c2274223a302c2276223a397d5d2c22726f6f74223a31307d 8192 64) | Option.none => (CoreBinding::namedGoal 0x46616c7365) | Option.some goal => goal),
+ axioms: [propext]
+}
+
+
+
+
+
+
+\end{semanticmodule}
+\end{lexlean}

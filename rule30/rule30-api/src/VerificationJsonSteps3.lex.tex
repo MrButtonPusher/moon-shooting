@@ -1,0 +1,251 @@
+\begin{lexlean}{VerificationJsonSteps3}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Json}
+\importmodule{Toml}
+\importmodule{VerificationJsonData}
+\title{Boolean}
+\begin{semanticmodule}
+
+theorem{
+  name: reportStep150,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState150) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState150) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState151))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending150,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState150) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance150,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState150) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState151) 128 fuel)),
+  proof: simplify{definitions: [reportPending150, reportStep150, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep151,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState151) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState151) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState152))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending151,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState151) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance151,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState151) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState152) 128 fuel)),
+  proof: simplify{definitions: [reportPending151, reportStep151, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep152,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState152) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState152) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState153))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending152,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState152) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance152,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState152) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState153) 128 fuel)),
+  proof: simplify{definitions: [reportPending152, reportStep152, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep153,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState153) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState153) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState154))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending153,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState153) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance153,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState153) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState154) 128 fuel)),
+  proof: simplify{definitions: [reportPending153, reportStep153, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep154,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState154) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState154) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState155))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending154,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState154) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance154,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState154) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState155) 128 fuel)),
+  proof: simplify{definitions: [reportPending154, reportStep154, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep155,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState155) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState155) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState156))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending155,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState155) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance155,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState155) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState156) 128 fuel)),
+  proof: simplify{definitions: [reportPending155, reportStep155, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep156,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState156) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState156) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState157))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending156,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState156) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance156,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState156) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState157) 128 fuel)),
+  proof: simplify{definitions: [reportPending156, reportStep156, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep157,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState157) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState157) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState158))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending157,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState157) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance157,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState157) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState158) 128 fuel)),
+  proof: simplify{definitions: [reportPending157, reportStep157, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep158,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState158) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState158) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState159))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending158,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState158) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance158,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState158) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState159) 128 fuel)),
+  proof: simplify{definitions: [reportPending158, reportStep158, Json::scan]},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportStep159,
+  parameters: [],
+  statement: ((Json::advance (VerificationJsonData::reportBytes) (Json::skip (VerificationJsonData::reportBytes) (project (VerificationJsonData::reportState159) position) (prim length (VerificationJsonData::reportBytes) : Nat)) (project (VerificationJsonData::reportState159) frames) 128) = (ctor Result.ok [Json::State, Json::Problem] (VerificationJsonData::reportState160))),
+  proof: reflexivity{},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportPending159,
+  parameters: [],
+  statement: ((project (VerificationJsonData::reportState159) value) = (ctor Option.none [Json::Value])),
+  proof: reflexivity{},
+  axioms: []
+}
+
+theorem{
+  name: reportAdvance159,
+  parameters: [fuel : Nat],
+  statement: ((Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState159) 128 (fuel + 1)) = (Json::scan (VerificationJsonData::reportBytes) (VerificationJsonData::reportState160) 128 fuel)),
+  proof: simplify{definitions: [reportPending159, reportStep159, Json::scan]},
+  axioms: [propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

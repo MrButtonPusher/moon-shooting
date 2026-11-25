@@ -1,0 +1,395 @@
+{
+  "timestamp": "20261125T095933",
+  "iso_time": "2026-11-25T09:59:33.454831",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/babylonian",
+  "toolchain": {
+    "pinned_toolchain": "leanprover/lean4:v4.32.2",
+    "lean_version": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "lake_version": "Lake version 5.0.0-src+f3b06c7 (Lean version 4.32.2)",
+    "lexlean_info": {
+      "lexlean": "0.4.3",
+      "language": "1.0",
+      "compiler-semantics": "4bd46ef62ba56a77cb3c6453346671a809ccd665fc1f5334e4b1b9dce01f3245",
+      "lean-toolchain": "leanprover/lean4:v4.32.2"
+    },
+    "prismpm_version": "prismpm 0.5.0"
+  },
+  "lean_kernel": {
+    "status": true,
+    "stdout": "",
+    "duration": 0.5736624919809401
+  },
+  "lexlean": {
+    "lock_check": {
+      "status": true,
+      "stdout": "lexlean.prism.lock is current",
+      "duration": 0.7337952179950662
+    }
+  },
+  "prismpm": {
+    "check": {
+      "status": true,
+      "stdout": "check passed (semantic ID: 5876cbe97e296f35e77bab15832aa05720e434ecb58a97f6269e99ed4e7c475b)",
+      "semantic_id": "5876cbe97e296f35e77bab15832aa05720e434ecb58a97f6269e99ed4e7c475b",
+      "duration": 2.60548459799611
+    },
+    "published_hash": "7fb41dd6d4fa065a08538c11a0a5fe92598d64028e583116709b64c8489d5988",
+    "semantic_id": "5876cbe97e296f35e77bab15832aa05720e434ecb58a97f6269e99ed4e7c475b",
+    "build": {
+      "status": true,
+      "stdout": "build published: 7fb41dd6d4fa065a08538c11a0a5fe92598d64028e583116709b64c8489d5988",
+      "production_path": "/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/babylonian/.prism/build/7fb41dd6d4fa065a08538c11a0a5fe92598d64028e583116709b64c8489d5988",
+      "duration": 46.3569927260105
+    }
+  },
+  "formal_audit": {
+    "sorry_count": 0,
+    "axiom_count": 0,
+    "total_theorems": 20,
+    "expected_theorems": 20,
+    "theorems": [
+      "sexagesimal_divisors_count",
+      "sexagesimal_divisors_valid",
+      "sixty_is_regular_base60",
+      "twelve_is_regular_base60",
+      "thirty_is_regular_base60",
+      "seven_is_irregular",
+      "eleven_is_irregular",
+      "thirteen_is_irregular",
+      "ybc7289_unreduced_val",
+      "ybc7289_reduction_exact",
+      "ybc7289_squared_deviation",
+      "ybc7289_sub_two_ppm_accuracy",
+      "plimpton_exact_identity",
+      "plimpton_ratio_row1_gt_row11",
+      "babylonian_trajectory_contracts",
+      "african_trajectory_contracts",
+      "chinese_trajectory_contracts",
+      "sovereignty_opt_out_preserves_state",
+      "pirtm_link_rejects_divergent_bytecode",
+      "pirtm_link_approves_contractive_bytecode"
+    ]
+  },
+  "benchmark_scaling": {
+    "status": true,
+    "duration": 0.0997754370328039,
+    "suites": [
+      {
+        "suite_id": "SUITE-B1",
+        "name": "Babylonian Quadratic Convergence Rate vs Decimal Precision",
+        "verdict": "PASS",
+        "duration": 0.0003669220022857189,
+        "details": [
+          {
+            "target": "YBC 7289 \u221a2",
+            "S": 2,
+            "steps": 7,
+            "final_error": 0.0,
+            "digit_progression": [
+              2,
+              5,
+              11,
+              24,
+              48,
+              97,
+              150
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "target": "\u221a3 Root",
+            "S": 3,
+            "steps": 7,
+            "final_error": 1.322e-146,
+            "digit_progression": [
+              1,
+              4,
+              8,
+              17,
+              36,
+              72,
+              145
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "target": "Base-60 Root \u221a60",
+            "S": 60,
+            "steps": 7,
+            "final_error": 1e-149,
+            "digit_progression": [
+              2,
+              5,
+              13,
+              27,
+              56,
+              113,
+              149
+            ],
+            "verdict": "PASS"
+          },
+          {
+            "target": "Large S=1000",
+            "S": 1000,
+            "steps": 7,
+            "final_error": 0.0,
+            "digit_progression": [
+              2,
+              7,
+              16,
+              33,
+              69,
+              140,
+              150
+            ],
+            "verdict": "PASS"
+          }
+        ],
+        "status": true,
+        "invariant": "Quadratic error doubling convergence up to 150 decimal places"
+      },
+      {
+        "suite_id": "SUITE-B2",
+        "name": "5-Smooth (Regular) Number Sieve & Reciprocal Termination",
+        "verdict": "PASS",
+        "duration": 0.00013322499580681324,
+        "details": {
+          "total_regular_generated": 175,
+          "sample_regular": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            9,
+            10,
+            12,
+            15,
+            16,
+            18,
+            20,
+            24
+          ],
+          "limit": 10000,
+          "terminating_verified": true
+        },
+        "status": true,
+        "invariant": "Regular 5-smooth number sieve & finite sexagesimal expansion"
+      },
+      {
+        "suite_id": "SUITE-B3",
+        "name": "Plimpton 322 Rational Trigonometry Monotonicity",
+        "verdict": "PASS",
+        "duration": 5.288800457492471e-05,
+        "details": {
+          "total_rows": 15,
+          "pythagorean_valid": true,
+          "monotonic_descending": true,
+          "ratio_first": 1.9834027777777778,
+          "ratio_last": 1.3871604938271604,
+          "ratios": [
+            [
+              1,
+              1.9834027777777778
+            ],
+            [
+              2,
+              1.9491585520886916
+            ],
+            [
+              3,
+              1.918802126736111
+            ],
+            [
+              4,
+              1.8862479067215363
+            ],
+            [
+              5,
+              1.8150077160493827
+            ],
+            [
+              6,
+              1.785192901234568
+            ],
+            [
+              7,
+              1.7199836762688614
+            ],
+            [
+              8,
+              1.6927094184027778
+            ],
+            [
+              9,
+              1.6426694444444445
+            ],
+            [
+              10,
+              1.586122566110349
+            ],
+            [
+              11,
+              1.5625
+            ],
+            [
+              12,
+              1.4894168402777779
+            ],
+            [
+              13,
+              1.4500173611111111
+            ],
+            [
+              14,
+              1.4302388203017833
+            ],
+            [
+              15,
+              1.3871604938271604
+            ]
+          ]
+        },
+        "status": true,
+        "invariant": "Plimpton 322 all 15 rows Pythagorean identity & strict ratio monotonicity"
+      },
+      {
+        "suite_id": "SUITE-B4",
+        "name": "Multi-Tradition Meta-Ensemble Contraction Simulation",
+        "verdict": "PASS",
+        "duration": 7.174801430664957e-05,
+        "details": {
+          "Babylonian": {
+            "norms": [
+              22.360679774997898,
+              20.12461179749811,
+              19.140794131905814
+            ],
+            "c_step1_to_step2": 0.9,
+            "c_step2_to_step3": 0.9511137071615661,
+            "contractive": true
+          },
+          "African": {
+            "norms": [
+              29.154759474226502,
+              26.239283526803852,
+              24.935917869611295
+            ],
+            "c_step1_to_step2": 0.9,
+            "c_step2_to_step3": 0.9503276964151423,
+            "contractive": true
+          },
+          "Chinese": {
+            "norms": [
+              21.633307652783937,
+              19.469976887505542,
+              18.527007313648905
+            ],
+            "c_step1_to_step2": 0.8999999999999999,
+            "c_step2_to_step3": 0.9515680178099355,
+            "contractive": true
+          }
+        },
+        "status": true,
+        "invariant": "Multi-tradition ensemble Banach contraction factor c < 1.0"
+      },
+      {
+        "suite_id": "SUITE-B5",
+        "name": "Inverse-Entropy Gate Dynamic Damping & Stability",
+        "verdict": "PASS",
+        "duration": 0.00010512702283449471,
+        "details": {
+          "steps": 500,
+          "tau_k": 0.5,
+          "nominal_gain": 0.08,
+          "min_damped_gain": 0.02162162162162162,
+          "final_state_norm": 8.481751807097352e-15,
+          "stable_bounded": true
+        },
+        "status": true,
+        "invariant": "Inverse-entropy gate dynamic damping alpha(t) <= 1.0"
+      },
+      {
+        "suite_id": "SUITE-B6",
+        "name": "Sovereignty Opt-Out Invariance & Execution Throughput",
+        "verdict": "PASS",
+        "duration": 0.09904552699299529,
+        "details": {
+          "node_count": 50000,
+          "opted_out_count": 14818,
+          "max_opt_out_delta": 0.0,
+          "invariant_strictly_zero": true,
+          "throughput_updates_per_sec": 504827.66193547286
+        },
+        "status": true,
+        "invariant": "Sovereign node opt-out state invariance Delta X == 0 & throughput"
+      }
+    ]
+  },
+  "suites": [
+    {
+      "id": "TS-01",
+      "name": "Toolchain Pin & Runtime Environment",
+      "target": "lean, lake, lexlean, prismpm",
+      "status": "PASS",
+      "duration": 0.32236465901951306
+    },
+    {
+      "id": "TS-02",
+      "name": "Lean 4 Standalone Kernel Verification",
+      "target": "lean BabylonianMultiplicity.lean",
+      "status": "PASS",
+      "duration": 0.5736624919809401
+    },
+    {
+      "id": "TS-03",
+      "name": "LexLean Lock Parity & Canonical Configuration",
+      "target": "lexlean lock --project lexlean.prism.toml --check",
+      "status": "PASS",
+      "duration": 0.7337952179950662
+    },
+    {
+      "id": "TS-04",
+      "name": "PrismPM Semantic IR AST & Module Type Check",
+      "target": "prismpm check",
+      "status": "PASS",
+      "duration": 2.60548459799611
+    },
+    {
+      "id": "TS-05",
+      "name": "PrismPM Model Framework Compilation & Production Release",
+      "target": "prismpm build",
+      "status": "PASS",
+      "duration": 46.3569927260105
+    },
+    {
+      "id": "TS-06",
+      "name": "Formal Mathematical Invariants & AST Audit",
+      "target": "BabylonianMultiplicity.lean (0 sorry, 0 axiom, 20 Certified Theorems)",
+      "status": "PASS",
+      "duration": 0.0012251499865669757
+    },
+    {
+      "id": "TS-07",
+      "name": "Babylonian Invariant Stress-Testing & Scaling Benchmarks",
+      "target": "benchmark_babylonian_scaling.py (6 Sub-Suites)",
+      "status": "PASS",
+      "duration": 0.0997754370328039
+    },
+    {
+      "id": "TS-08",
+      "name": "Attestation & Artifact Audit",
+      "target": ".prism/build, prismpm.toml, lexlean.prism.lock, language/prism.arch",
+      "status": "PASS",
+      "duration": 0.002
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "status": "PASS"
+  }
+}

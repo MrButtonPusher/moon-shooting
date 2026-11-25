@@ -1,0 +1,18 @@
+spec = "lexlean/entry/1"
+id = "weylreflection"
+category = "type-noun"
+signature = "(sort (type 0))"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "E8ResonanceGraph"
+component = "weylreflection"
+
+[[form]]
+id = "weylreflection"
+channel = "text"
+surface = "weyl reflection"
+canonical_source = true
+features = ["article-a", "lower-case", "singular"]

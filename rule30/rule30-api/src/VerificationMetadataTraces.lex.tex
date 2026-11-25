@@ -1,0 +1,95 @@
+\begin{lexlean}{VerificationMetadataTraces}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Json}
+\importmodule{Toml}
+\importmodule{Research}
+\importmodule{ResearchTraces}
+\importmodule{VerificationReport}
+\importmodule{VerificationJsonFixtures}
+\importmodule{VerificationHashFixtures}
+\importmodule{VerificationReportTraces}
+\title{Boolean}
+\begin{semanticmodule}
+
+theorem{
+  name: acceptsPinnedAudit,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::report)) = true),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: wrongSource,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x736f757263655f6964 (ctor Json::Value.string 0x30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: wrongSemantics,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x73656d616e7469635f6964 (ctor Json::Value.string 0x30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: wrongBuild,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x6275696c645f6964 (ctor Json::Value.string 0x30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: wrongAttestation,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x6174746573746174696f6e5f6964 (ctor Json::Value.string 0x30303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: unverifiedStatus,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x737461747573 (ctor Json::Value.string 0x636865636b6564))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: wrongSchema,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x73706563 (ctor Json::Value.string 0x6c65786c65616e2f6174746573746174696f6e2f31))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+theorem{
+  name: missingProcesses,
+  parameters: [],
+  statement: ((VerificationReportTraces::accepts (VerificationReportTraces::command) (VerificationReportTraces::set (VerificationReportTraces::report) 0x70726f636573736573 (ctor Json::Value.null))) = false),
+  proof: decide{},
+  axioms: [propext]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{semanticmodule}
+\end{lexlean}

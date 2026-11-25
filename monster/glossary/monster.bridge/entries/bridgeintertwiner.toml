@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "bridgeintertwiner"
+category = "function"
+signature = "(pi ((explicit x (const monster.bridge::conwaymodule)) (explicit y (const monster.bridge::monsterspace))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "ConwayMonsterBridge"
+component = "bridgeintertwiner"
+
+[[form]]
+id = "bridgeintertwiner"
+channel = "math"
+surface = "bridgeintertwiner"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name bridgeintertwiner) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

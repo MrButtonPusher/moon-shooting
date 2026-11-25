@@ -1,0 +1,61 @@
+{
+  "timestamp": "20261125T105824",
+  "iso_time": "2026-11-25T10:58:24.367757",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/rule30",
+  "suites": [
+    {
+      "id": "TS-01",
+      "name": "Toolchain Parity",
+      "status": "PASS",
+      "duration": 0.7565279006958008
+    },
+    {
+      "id": "TS-02",
+      "name": "Zero-Choice Invariance Audit",
+      "status": "PASS",
+      "duration": 1.866767406463623
+    },
+    {
+      "id": "TS-03",
+      "name": "Research Coverage & Kernel Alignment",
+      "status": "PASS",
+      "duration": 0.08646726608276367
+    },
+    {
+      "id": "TS-04",
+      "name": "Frontier Register Consistency",
+      "status": "PASS",
+      "duration": 10.12113070487976
+    },
+    {
+      "id": "TS-05",
+      "name": "Lean 4 Kernel Research Axiom Audit",
+      "status": "PASS",
+      "duration": 9.199422597885132
+    },
+    {
+      "id": "TS-06",
+      "name": "Research Replay Certification",
+      "status": "PASS",
+      "duration": 0.7727675437927246
+    },
+    {
+      "id": "TS-07",
+      "name": "PrismPM API Release Build Verification",
+      "status": "PASS",
+      "duration": 18.914742708206177
+    },
+    {
+      "id": "TS-08",
+      "name": "Attestation & Report Generation",
+      "status": "PASS",
+      "duration": 0.001
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "status": "PASS"
+  }
+}

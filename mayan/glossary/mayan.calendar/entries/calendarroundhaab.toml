@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "calendarroundhaab"
+category = "function"
+signature = "(pi ((explicit x (const mayan.calendar::calendardigit))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "LongCountCalendar"
+component = "calendarroundhaab"
+
+[[form]]
+id = "calendarroundhaab"
+channel = "math"
+surface = "calendarroundhaab"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name calendarroundhaab) (paren (slot 0)))"

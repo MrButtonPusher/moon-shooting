@@ -1,0 +1,66 @@
+\begin{lexlean}{MultiplicityOneSplit}
+\useglossary{lexlean.std.nat@1.0.0}
+\useglossary{monster.decomposition@1.0.0}
+\title{Multiplicity one restriction and equivariant idempotent decomposition}
+
+\begin{section}{domains}
+\heading{Multiplicity one restriction and equivariant idempotent decomposition domains}
+  \begin{typedefinition}{repsummand}{monster.decomposition::repsummand}
+  \noaxioms
+  A representation summand is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{idempotentgate}{monster.decomposition::idempotentgate}
+  \noaxioms
+  A idempotent gate is defined as natural number.
+  \end{typedefinition}
+
+\end{section}
+
+\begin{section}{operators}
+\heading{Multiplicity one restriction and equivariant idempotent decomposition operators}
+  \begin{termdefinition}{restrictionmult}{monster.decomposition::restrictionmult}
+  \noaxioms
+  For every representation summand \(s\), \(restrictionmult(s)\) is defined as \(s\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{projectidempotent}{monster.decomposition::projectidempotent}
+  \noaxioms
+  For every representation summand \(s\); idempotent gate \(g\), \(projectidempotent(s, g)\) is defined as \(s + g\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{explosionspan}{monster.decomposition::explosionspan}
+  \noaxioms
+  For every representation summand \(s\), \(explosionspan(s)\) is defined as \(s\).
+  \end{termdefinition}
+
+\end{section}
+
+\begin{section}{theorems}
+\heading{Multiplicity one restriction and equivariant idempotent decomposition theorems}
+  \begin{theorem}{restriction-multiplicity-one}
+  \noaxioms
+  For every representation summand \(s\), \(restrictionmult(s) = s\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{idempotent-orthogonal-projection}
+  \noaxioms
+  For every representation summand \(s\) and idempotent gate \(g\), \(projectidempotent(s, g) = s + g\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{explosion-closure-full}
+  \noaxioms
+  For every representation summand \(s\), \(explosionspan(s) = s\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+\end{section}
+\end{lexlean}

@@ -1,0 +1,702 @@
+\begin{lexlean}{Frontier}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.int@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\useglossary{r30.doc@1.0.0}
+\useglossary{r30.frontier@1.0.0}
+\useglossary{r30.joint@1.0.0}
+\useglossary{r30.local@1.0.0}
+\useglossary{r30.observation@1.0.0}
+\useglossary{r30.real@1.0.0}
+\useglossary{r30.right@1.0.0}
+\useglossary{r30.scale@1.0.0}
+\useglossary{r30.time@1.0.0}
+\useglossary{r30.witt@1.0.0}
+\title{Frontier}
+
+\begin{section}{frontier-proved}
+\heading{Proved reductions}
+
+\begin{theorem}{claim-coupling-law}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\), if \(center(T + P) = center(T)\), then if for every natural number \(t\), if \(T ≤ t\), then \(leftdefect(P, t, 1) = centergate(P, t)\), then \(centerperiodic(T, P)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-periodic-of-coupling}(T, P)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-recurrent-central-collision}
+\allowaxioms{Quot.sound;propext}
+\(problemone ↔ norecurrentcentralcollision\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.frontier::problem-one-iff-no-recurrent-central-collision}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-horizon-certificate}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\), if \(T ≤ 512\), then if \(0 < P\), then if \(P ≤ 128\), then there exists a natural number \(t\) such that \(T ≤ t ∧ t < T + 32 ∧ ¬ (center(t + P) = center(t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::horizon-thirty-two}(T, P)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-left-defect-sourcing}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\) and natural number \(m\) and natural number \(t\) and natural number \(k\), if \(centerperiodic(T, P)\), then if \(T ≤ t\), then if \(leftdefect(m * P, t, k) = true\), then there exists a natural number \(s\) such that \(t ≤ s ∧ s < t + k ∧ rightdefect(m * P, s, 1) = true\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::left-defect-sourced}(T, P, m, t, k)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-ledger-diagonal}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\), \(centerperiodic(T, P) ↔ ledgerperiodic(T, P)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-periodic-iff-ledger-periodic}(T, P)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-periodic-finite-kernel}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\), if \(0 < P\), then if \(centerperiodic(T, P)\), then \(centerkernelfinite\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-kernel-finite-of-center-periodic}(T, P)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-kernel-self-similarity}
+\allowaxioms{Quot.sound;propext}
+if \(nodyadicselfsimilarity\), then \(problemone\).
+\begin{proof}
+Assume \(h\).
+Close the goal with \(\lexeme{r30.observation::problem1-of-no-dyadic-self-similarity}(h)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-dilation-reduction}
+\allowaxioms{Quot.sound;propext}
+if \(dyadiccolumnaperiodic\), then \(problemone\).
+\begin{proof}
+Assume \(h\).
+Close the goal with \(\lexeme{r30.observation::problem1-of-dyadic-column-aperiodic}(h)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-base-generic-reduction}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(b\) and natural number \(t\), if \(2 ≤ b\), then if \(dilationaperiodicin(b, t)\), then \(problemone\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::problem1-of-dilation-aperiodic-in-paper}(b, t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-kappa-collapse}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(K\), \(kappacollapse(K) ↔ centerperiodic(0, twopow(K))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::kappa-collapse-iff}(K)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-dyadic-response-reduction}
+\allowaxioms{Quot.sound;propext}
+if \(dyadicresponseaperiodic\), then \(problemone\).
+\begin{proof}
+Assume \(h\).
+Close the goal with \(\lexeme{r30.observation::problem1-of-dyadic-response-aperiodic}(h)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-all-rules-facet}
+\allowaxioms{Quot.sound;propext}
+For every truth value \(a\) and truth value \(b\) and truth value \(c\), \(rule(a, b, c) = bxor(bxor(bxor(a, b), c), b band c)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rule-eq-linear-xor-carry}(a, b, c)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-edge-interior-split}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(center(t) = not(bxor(edgediagonal(t), interiordiagonal(t)))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-not-bxor-diagonals}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-edge-diagonal-formula}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(center(t) = not(bxor(edgeformula(t, t), interiordiagonal(t)))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-not-formula-xor-interior}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-interior-diagonal-formula}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(center(t) = not(bxor(edgeformula(t, t), interiorformula(t, t)))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-not-formulas}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-edge-parity}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(edgediagonal(t) = timeparity(t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::edge-diagonal-eq-time-parity}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-interior-aperiodicity}
+\allowaxioms{Quot.sound;propext}
+\(problemone ↔ interioraperiodic\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::problem1-iff-interior-aperiodic}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-interior-kernel-reduction}
+\allowaxioms{Quot.sound;propext}
+\(centerinfinitekernel ↔ ¬ interiorkernelfinite\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-infinite-kernel-iff-interior}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-characteristic-one-facet}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(m\), \(wittcarry(philinpow(1, 2 * m, 1)) = 0\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::linear-self-intersection-even}(m)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-three-diagonal-band}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), if \(2 ≤ t\), then \(center(t) = bxor(trailingparity(t - 2), interiorthreediagonal(t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-trailing-parity-bxor-three}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-stable-kernel}
+\allowaxioms{Quot.sound;propext}
+\(dyadiccolumnaperiodic ↔ stableformulaaperiodic\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::dyadic-column-aperiodic-iff-stable}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-dyadic-renormalization}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\) and natural number \(k\), if \(centerperiodic(T, P)\), then \(threeclassagainsttrailing(k, T + 1, P)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::three-class-of-center-periodic}(T, P, k)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-scale-free-rows}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(j\), if \(1 ≤ j\), then \(center(twopow(j + 1)) = bxor(center(twopow(j)), blockparity(j))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-twopow-succ-eq}(j)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-left-band}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), if \(6 ≤ t\), then \(center(t) = bxor(rulerbackground(t), interioreightdiagonal(t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-ruler-background-bxor-eight}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-kernel-law}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(k\) and natural number \(r\) and natural number \(u\) and natural number \(m\), if \(m < twopow(k)\), then if \(r < twopow(k)\), then if \(1 ≤ u\), then \(rowterm(twopow(k) * u + r, m) = bxor(frozen(k, r, m), trailingparity(u - 1) band second(k, r, m))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::row-term-kernel-law}(k, r, u, m)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-residue-dichotomy}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\) and natural number \(k\) and natural number \(r\), if \(centerperiodic(T, P)\), then if \(3 ≤ k\), then if \(r < twopow(k)\), then if \(r ≠ 1\), then if \(r ≠ 2\), then \(eightclassperiodic(k, r, T + 1, P)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::eight-off-class-of-center-periodic}(T, P, k, r)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-second-table}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(k\), if \(2 ≤ k\), then \(secondprefix(k, 3) = true\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::second-prefix-three}(k)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-antidiagonal}
+\allowaxioms{Quot.sound;propext}
+\(problemone ↔ antidiagonalaperiodic\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::problem1-iff-antidiagonal}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-diagonal-halving}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(j\) and natural number \(t\), if \(2 ≤ j\), then \(rdiag(j, t + twopow(j - 1)) = rdiag(j, t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag-period-half}(j, t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-mask-transport}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), if \(2 ≤ t\), then \(center(t) = not(masktransport(t - 2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-not-mask-transport}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-lucas-frame}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), if \(2 ≤ t\), then \(center(t) = not(lucassum(t - 2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-lucas}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-left-light-cone}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), if \(2 ≤ t\), then \(center(t) = not(leftcone(t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-eq-left-cone}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-left-tower}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(j\), \(leftperiodic(j, lefttransient(j), leftperiod(j))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag-eventually-periodic}(j)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-jen-law}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(j\), \(wordperiodic(j, twopow(jenexp(j)))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::tower-word-jen-periodic}(j)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-increment-law}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(bxor(center(t + 1), center(t)) = bxor(maskedcolumn(t), conezero(t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::center-increment-all}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-duhamel-and-tails}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\) and integer \(p\), \(cell(t, p) = bxor(seedat(t, p), coneat(p, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::cell-eq-seed-at-bxor-cone-at}(t, p)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-single-seed-mask}
+\allowaxioms{Quot.sound;propext}
+\(noperiodicblackconsistent ↔ singleseedmask\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::no-periodic-black-consistent-iff-single-seed-mask}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-isolated-black-slice}
+\allowaxioms{Quot.sound;propext}
+\(noperiodicisolatedblackconsistent ↔ ¬ walledap\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::no-periodic-isolated-black-consistent-iff}\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-5053d66f38fb}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(2, t) = timeparity(t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag2-eq-time-parity}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-c0f330524114}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(3, t) = bxor(timeparity(t), ldiag(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag3-eq-time-parity-xor-ldiag2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-f8cfecd08d5a}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(4, t) = bxor(ldiag(1, t), ldiag(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag4-eq-ldiag1-xor-ldiag2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-9f735af84755}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(5, t) = bxor(timeparity(t), ldiag(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag5-eq-time-parity-xor-ldiag2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-d5c2175eadce}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(6, t) = bxor(timeparity(t), ldiag(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag6-eq-time-parity-xor-ldiag2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-1dba16bb3a91}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(7, t) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag-seven-eq}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-c7dab95c2581}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(8, t) = bxor(bxor(rdiag(3, t), ldiag(1, t)), ldiag(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag8-eq-rdiag3-xor-ldiag1-xor-ldiag2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-c9e9008d30ed}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(i\), \(exposed(0, i) = not(timeparity(i))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed-zero}(i)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-f24e181da7d6}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(i\), \(exposed(1, i) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed-one}(i)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-52252f3e729b}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(3, t + 1) = bxor(timeparity(t), rdiag(3, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag3-succ-eq-time-parity-xor-rdiag3}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-c5248659968b}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(4, t + 1) = bxor(bxor(rdiag(3, t), rdiag(4, t)), exposed(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag4-succ-eq-rdiag3-xor-rdiag4-xor-exposed2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-1d6ae1b61762}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(5, t + 1) = bxor(bxor(rdiag(4, t), rdiag(5, t)), exposed(3, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag5-succ-eq-rdiag4-xor-rdiag5-xor-exposed3}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-6d4a2a5763ef}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(6, t + 1) = bxor(bxor(rdiag(5, t), rdiag(6, t)), exposed(4, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag6-succ-eq-rdiag5-xor-rdiag6-xor-exposed4}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-4bc1c65e35c9}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(7, t + 1) = bxor(bxor(rdiag(6, t), rdiag(7, t)), exposed(5, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag7-succ-eq-rdiag6-xor-rdiag7-xor-exposed5}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-799d502f876a}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(8, t + 1) = bxor(bxor(rdiag(7, t), rdiag(8, t)), exposed(6, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag8-succ-eq-rdiag7-xor-rdiag8-xor-exposed6}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-53377bf71f92}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(9, t + 1) = bxor(bxor(rdiag(8, t), rdiag(9, t)), exposed(7, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag9-succ-eq-rdiag8-xor-rdiag9-xor-exposed7}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-9e693fea8ab9}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(10, t + 1) = bxor(bxor(rdiag(9, t), rdiag(10, t)), exposed(8, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag10-succ-eq-rdiag9-xor-rdiag10-xor-exposed8}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-271e1f55d5fd}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(s\), \(ldiag(1, succ(s)) = true\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag-one}(s)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-a19571110f01}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(2, t + 1) = not(ldiag(1, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag2-succ-eq-not-ldiag1}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-70733dca8e2b}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(10, t + 1) = bxor(bxor(bxor(rdiag(3, t), ldiag(1, t)), ldiag(2, t)), ldiag(9, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag10-succ-eq-rdiag3-xor-ldiag1-xor-ldiag2-xor-ldiag9}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-88dd567b2ddf}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(12, t + 1) = bxor(ldiag(10, t), ldiag(12, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag12-succ-eq-ldiag10-xor-ldiag12}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-0b9eefb1e9da}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(2, t + 1) = not(bxor(rdiag(3, t), exposed(2, t)))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed2-succ-eq-not-rdiag3-xor-exposed2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-3f91af16052a}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(3, t + 1) = bxor(bxor(bxor(rdiag(3, t), rdiag(4, t)), exposed(3, t)), exposed(4, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed3-succ-eq-rdiag3-xor-rdiag4-xor-exposed3-xor-exposed4}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-7ddfd59fd9e7}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(4, t + 1) = bxor(bxor(timeparity(t), rdiag(4, t)), exposed(4, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed4-succ-eq-time-parity-xor-rdiag4-xor-exposed4}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-1c2fd8e22fb8}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(3, 2 * t) = timeparity(t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag3-even-eq-time-parity}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-26a63fc44dc7}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(4, 2 * t) = bxor(timeparity(t), rdiag(3, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag4-even-eq-time-parity-xor-rdiag3}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-884d0d5c6447}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(5, 2 * t) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag5-even-eq-false}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-0fe84a65b129}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(6, 2 * t) = bxor(bxor(bxor(timeparity(t), rdiag(3, t)), rdiag(4, t)), exposed(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::rdiag6-even-eq-time-parity-xor-rdiag3-xor-rdiag4-xor-exposed2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-f42bb48334ad}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(rdiag(7, 2 * t) = bxor(bxor(bxor(bxor(bxor(timeparity(t), rdiag(4, t)), rdiag(5, t)), rdiag(6, t)), exposed(2, t)), exposed(3, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::relation-f42bb48334ad}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-a3d70a5ffb2c}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(1, 2 * t) = ldiag(1, t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag1-even-eq-ldiag1}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-a2ed46072266}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(2, 2 * t) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag2-even-eq-false}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-9b630bd3f3ff}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(11, 2 * t) = bxor(bxor(bxor(bxor(ldiag(2, t), ldiag(9, t)), ldiag(10, t)), ldiag(12, t)), exposed(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::relation-9b630bd3f3ff}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-8520f2c1eaae}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(12, 2 * t) = bxor(timeparity(t), ldiag(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::ldiag12-even-eq-time-parity-xor-ldiag2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-a4cdb1846e35}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(2, 2 * t) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed2-even-eq-false}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-e4f6d869bf11}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(3, 2 * t) = bxor(timeparity(t), exposed(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed3-even-eq-time-parity-xor-exposed2}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-c85f3baf6065}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(4, 2 * t) = bxor(timeparity(t), rdiag(3, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed4-even-eq-time-parity-xor-rdiag3}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-cb5d01bea1fc}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(5, 2 * t) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed5-even-eq-false}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-1de4355b13b0}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(7, 2 * t) = bxor(bxor(bxor(bxor(bxor(rdiag(6, t), exposed(4, t)), exposed(5, t)), exposed(5, t + 1)), rdiag(8, 2 * t)), exposed(6, 2 * t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::relation-1de4355b13b0}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-084ca6f82327}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(ldiag(11, 2 * t + 1) = bxor(bxor(bxor(bxor(timeparity(t), ldiag(9, t)), ldiag(10, t)), ldiag(12, t)), exposed(2, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::relation-084ca6f82327}(t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-observed-b8014c039b17}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(t\), \(exposed(5, 2 * t + 1) = bxor(bxor(bxor(timeparity(t), rdiag(5, t)), exposed(2, t)), exposed(3, t))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::exposed5-odd-eq-time-parity-xor-rdiag5-xor-exposed2-xor-exposed3}(t)\).
+\end{proof}
+\end{theorem}
+
+\end{section}
+
+\begin{section}{frontier-refuted}
+\heading{Refuted routes}
+
+\begin{theorem}{claim-q-adic-descent}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(Q\) and natural number \(t\) and natural number \(k\), if \(0 < Q\), then if \(rightmostleft(Q, t, k)\), then \(k ≤ observerqrank(Q, t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::observer-front-q-rank}(Q, t, k)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-gate-phase-opposition}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(Q\) and natural number \(start\) and natural number \(finish\), if \(headimportpath(Q, start, finish)\), then if \(centercleanthrough(Q, start, finish - start)\), then if \(center(finish) = false\), then \(¬ (leftgatephase(Q, finish, 0) = intneg (centersign(start, finish - start) inttimes rightphase(Q, start, 2)))\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::head-import-path-rejects-negative-gate}(Q, start, finish)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-saturation-reexcitation}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(T\) and natural number \(P\) and natural number \(m\) and natural number \(b\) and natural number \(k\), if \(centerperiodic(T, P)\), then if \(T ≤ b\), then if \(rightmostleft(m * P, b, k)\), then \(leftdefect(m * P, b + (k - 1), 1) = true ∧ centergate(m * P, b + (k - 1)) = true ∧ leftdefect(m * P, b + (k - 1) + 1, 0) = false\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::periodic-arrival-no-crossing}(T, P, m, b, k)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-route-c-rank-drop}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(Q\) and natural number \(t\) and natural number \(k\), if \(0 < Q\), then if \(rightmostleft(Q, t, k)\), then \(k ≤ observerqrank(Q, t)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::observer-front-q-rank}(Q, t, k)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-route-b-reset-mismatch}
+\allowaxioms{Quot.sound;propext}
+For every natural number \(Q\) and natural number \(z\) and natural number \(t\), if \(zerodiagonal(z)\), then if \(settledby(z + 2, t)\), then if \(z + 3 ≤ t\), then \(diagonalphase(Q, z + 3, t + 1) intplus diagonalflux(Q, z + 3, t + 1, 1) = diagonalphase(Q, z + 1, t) intplus diagonalflux(Q, z + 1, t, 1)\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::diagonal-reset-sum-invariant}(Q, z, t)\).
+\end{proof}
+\end{theorem}
+
+\begin{theorem}{claim-residue-class-jen}
+\allowaxioms{Quot.sound;propext}
+\(whitedefectinwindow\).
+\begin{proof}
+Close the goal with \(\lexeme{r30.observation::white-defect-in-window-holds}\).
+\end{proof}
+\end{theorem}
+
+\end{section}
+
+\end{lexlean}

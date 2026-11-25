@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "tzolkinspan"
+category = "function"
+signature = "(pi ((explicit x (const mayan.calendar::calendardigit))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "LongCountCalendar"
+component = "tzolkinspan"
+
+[[form]]
+id = "tzolkinspan"
+channel = "math"
+surface = "tzolkinspan"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name tzolkinspan) (paren (slot 0)))"

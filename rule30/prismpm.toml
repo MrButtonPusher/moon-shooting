@@ -1,0 +1,9 @@
+spec = "prismpm/project/1"
+project = "Rule30"
+lexlean_project = "rule30-api/prism.toml"
+build_root = "rule30-api/.prism"
+
+[limits]
+max_holo_bytes = 67108864
+max_entities = 100000
+max_diagnostics = 256

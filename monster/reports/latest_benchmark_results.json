@@ -1,0 +1,34 @@
+{
+  "timestamp": "2026-11-25T07:22:18.746512",
+  "benchmarks": [
+    {
+      "id": "BENCH-01",
+      "name": "Conway Tensor Contraction (98,304 dims)",
+      "duration_ms": 0.004186003934592009,
+      "throughput_ops_sec": 2348397219306.036,
+      "status": "PASSED"
+    },
+    {
+      "id": "BENCH-02",
+      "name": "Griess Space Idempotent Filtering (196,884 dims)",
+      "duration_ms": 0.007438997272402048,
+      "throughput_ops_sec": 1323323512500.9414,
+      "status": "PASSED"
+    },
+    {
+      "id": "BENCH-03",
+      "name": "E8 Weyl Root Reflections (240 roots)",
+      "duration_ms": 0.0031459785532206297,
+      "throughput_ops_sec": 61030295264.868866,
+      "status": "PASSED"
+    },
+    {
+      "id": "BENCH-04",
+      "name": "Rule 30 Witt Spatial Carry Evolution (2000 steps)",
+      "duration_ms": 0.6397889810614288,
+      "throughput_ops_sec": 3126030.705752295,
+      "status": "PASSED"
+    }
+  ],
+  "verdict": "PASSED"
+}

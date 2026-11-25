@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "digitcanonical"
+category = "function"
+signature = "(pi ((explicit x (const mayan.vigesimal::mayandigit))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "VigesimalCore"
+component = "digitcanonical"
+
+[[form]]
+id = "digitcanonical"
+channel = "math"
+surface = "digitcanonical"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name digitcanonical) (paren (slot 0)))"

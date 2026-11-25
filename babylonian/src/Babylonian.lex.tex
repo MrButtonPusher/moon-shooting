@@ -1,0 +1,33 @@
+\begin{lexlean}{Babylonian}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Foundation.Library.V1.Model}
+\title{Natural number}
+\begin{semanticmodule}
+definition{name: identity, parameters: [value : Nat], result: Nat, body: value}
+
+definition{
+  name: acceptance,
+  parameters: [],
+  result: Bool,
+  body: (prim equal (identity 42) 42 : Bool)
+}
+
+definition{
+  name: babylonianLibrary,
+  parameters: [],
+  result: Foundation.Library.V1.Model::NativeLibrary,
+  body: (record Foundation.Library.V1.Model::NativeLibrary {
+    profile := "prismpm/native-library/1",
+    name := "Babylonian Mathematics and Multiplicity Framework",
+    cargoName := "babylonian-multiplicity",
+    cargoVersion := "0.1.0",
+    cargoDescription := "Formal synthesis of Babylonian sexagesimal computation and Multiplicity Theory",
+    cargoRepository := "https://github.com/UOR-Foundation/PrismPM",
+    cargoHomepage := "https://github.com/UOR-Foundation/PrismPM",
+    exportRoots := (cons "Babylonian.Babylonian.acceptance" (cons "Babylonian.Babylonian.identity" (nil String))),
+    acceptanceRoots := (cons "Babylonian.Babylonian.acceptance" (nil String))
+  })
+}
+\end{semanticmodule}
+\end{lexlean}

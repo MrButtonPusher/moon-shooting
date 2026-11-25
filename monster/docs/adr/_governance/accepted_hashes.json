@@ -1,0 +1,13 @@
+{
+  "ADR-0001-adopt-append-only-adr-practice.md": "0b59d1e3d34e19828701fdf9e8d0153be8b578e850e32de99701f6ade3d8a031",
+  "ADR-0002-dual-plane-architecture.md": "2cbb3e71e59aa86381d8300f798a7cffc6197aa392e70b33bd85e48792c93624",
+  "ADR-0003-provenance-basis-taxonomy.md": "e23b768125e457ac9062a5ef464760bb93a181d8ce5b7f98179b8beba83b585f",
+  "ADR-0004-conway-monster-2b-centralizer-bridge.md": "460d38aaf698535199898edb5b03665926a8d77ba01854c13219ff5de0f21f3d",
+  "ADR-0005-multiplicity-one-restriction-decomposition.md": "78016ea43806e793e4e3f8d069291ab0cdb0133c85ed609c5d5c8ea6424e9f6b",
+  "ADR-0006-uor-atlas-e8-resonance-projection.md": "3a1d5a5ed70faca33d0facb3ba0e5e4c955edea777a99f830282f6c5e3674c26",
+  "ADR-0007-f1-surface-witt-vector-dynamics.md": "1c6fa9e3c2ad294e60c9ec00ca3d40fa72d296ce3402db7223421e39e5785472",
+  "ADR-0008-production-test-harness-benchmarks-ci-cd.md": "d59ad918917fcab05e9918a4791ee3e800078e0a446925dd70535bb3bb718d9a",
+  "ADR-0009-trr-milestones-production-implementation.md": "f3804fa6eae716e601f509c5b09cb1154089639c4412da63acf2930780a67611",
+  "ADR-0010-rust-kani-model-checker-harness.md": "1a946362279ee88fb2fc0dca91727a6eff3b905f13c74237dcf1e8c632d564da",
+  "ADR-9999-foundry-surface-monster.md": "072864881465b4774dd28eec865f6e508b57804cb0998ee28ab40a54217171e3"
+}

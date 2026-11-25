@@ -1,0 +1,18 @@
+spec = "lexlean/entry/1"
+id = "digitstring"
+category = "type-noun"
+signature = "(sort (type 0))"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "VigesimalCore"
+component = "digitstring"
+
+[[form]]
+id = "digitstring"
+channel = "text"
+surface = "Mayan digit string"
+canonical_source = true
+features = ["article-a", "lower-case", "singular"]

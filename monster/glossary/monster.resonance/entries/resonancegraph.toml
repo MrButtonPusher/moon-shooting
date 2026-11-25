@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "resonancegraph"
+category = "function"
+signature = "(pi ((explicit x (const monster.resonance::vertexorbit))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "E8ResonanceGraph"
+component = "resonancegraph"
+
+[[form]]
+id = "resonancegraph"
+channel = "math"
+surface = "resonancegraph"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name resonancegraph) (paren (slot 0)))"

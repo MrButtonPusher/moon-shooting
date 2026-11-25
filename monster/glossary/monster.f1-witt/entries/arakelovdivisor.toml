@@ -1,0 +1,18 @@
+spec = "lexlean/entry/1"
+id = "arakelovdivisor"
+category = "type-noun"
+signature = "(sort (type 0))"
+surface_arity = 0
+frame = "atom"
+
+[denotation]
+kind = "document"
+module = "F1WittKinematics"
+component = "arakelovdivisor"
+
+[[form]]
+id = "arakelovdivisor"
+channel = "text"
+surface = "arakelov divisor"
+canonical_source = true
+features = ["article-a", "lower-case", "singular"]

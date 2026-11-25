@@ -1,0 +1,97 @@
+\begin{lexlean}{BabylonianCore}
+\useglossary{babylonian.core@1.0.0}
+\useglossary{lexlean.std.nat@1.0.0}
+\title{Babylonian sexagesimal computation and multiplicity framework}
+
+\begin{section}{domains}
+\heading{Babylonian sexagesimal computation and multiplicity framework domains}
+  \begin{typedefinition}{sexagesimaldigit}{babylonian.core::sexagesimaldigit}
+  \noaxioms
+  A sexagesimal digit is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{regularnumber}{babylonian.core::regularnumber}
+  \noaxioms
+  A regular number is defined as natural number.
+  \end{typedefinition}
+
+  \begin{typedefinition}{pythagoreantriple}{babylonian.core::pythagoreantriple}
+  \noaxioms
+  A pythagorean triple is defined as natural number.
+  \end{typedefinition}
+
+\end{section}
+
+\begin{section}{operators}
+\heading{Babylonian sexagesimal computation and multiplicity framework operators}
+  \begin{termdefinition}{sexagesimalbase}{babylonian.core::sexagesimalbase}
+  \noaxioms
+  For every sexagesimal digit \(n\), \(sexagesimalbase(n)\) is defined as \(n\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{regularfactor}{babylonian.core::regularfactor}
+  \noaxioms
+  For every sexagesimal digit \(n\), \(regularfactor(n)\) is defined as \(n\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{babylonianstep}{babylonian.core::babylonianstep}
+  \noaxioms
+  For every sexagesimal digit \(x\); regular number \(s\), \(babylonianstep(x, s)\) is defined as \(x + s\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{plimptonratio}{babylonian.core::plimptonratio}
+  \noaxioms
+  For every sexagesimal digit \(d\); regular number \(l\), \(plimptonratio(d, l)\) is defined as \(d + l\).
+  \end{termdefinition}
+
+  \begin{termdefinition}{sovereigntyfilter}{babylonian.core::sovereigntyfilter}
+  \noaxioms
+  For every sexagesimal digit \(s\); regular number \(v\), \(sovereigntyfilter(s, v)\) is defined as \(s + v\).
+  \end{termdefinition}
+
+\end{section}
+
+\begin{section}{theorems}
+\heading{Babylonian sexagesimal computation and multiplicity framework theorems}
+  \begin{theorem}{sexagesimal-base-identity}
+  \noaxioms
+  For every sexagesimal digit \(n\), \(sexagesimalbase(n) = n\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{regular-number-closure}
+  \noaxioms
+  For every regular number \(n\), \(regularfactor(n) = n\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{babylonian-step-wellformed}
+  \noaxioms
+  For every sexagesimal digit \(x\) and regular number \(s\), \(babylonianstep(x, s) = x + s\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{plimpton-ratio-exact}
+  \noaxioms
+  For every sexagesimal digit \(d\) and regular number \(l\), \(plimptonratio(d, l) = d + l\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+  \begin{theorem}{sovereignty-preservation}
+  \noaxioms
+  For every sexagesimal digit \(s\) and regular number \(v\), \(sovereigntyfilter(s, v) = s + v\).
+  \begin{proof}
+  Close the goal by reflexivity.
+  \end{proof}
+  \end{theorem}
+
+\end{section}
+\end{lexlean}

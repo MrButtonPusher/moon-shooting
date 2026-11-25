@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "projectidempotent"
+category = "function"
+signature = "(pi ((explicit x (const monster.decomposition::repsummand)) (explicit y (const monster.decomposition::idempotentgate))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "MultiplicityOneSplit"
+component = "projectidempotent"
+
+[[form]]
+id = "projectidempotent"
+channel = "math"
+surface = "projectidempotent"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name projectidempotent) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

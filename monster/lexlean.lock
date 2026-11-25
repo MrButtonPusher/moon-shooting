@@ -1,0 +1,97 @@
+spec = "lexlean/lock/3"
+language = "1.0"
+compiler_semantics = "blake3:fe8a55baee71f49857d4ff8e41462241778c38c6a55ad291c3aa6e9f900c7ae7"
+project_config_kappa = "blake3:f0e69b63dc910b7a633bf429053e5d44cae2c7ab1fd80d84bcb0523075075e5a"
+lean_toolchain = "leanprover/lean4:v4.32.2"
+
+[[workspace_file]]
+path = "lake-manifest.json"
+kappa = "blake3:7011d8fb434888c6d3c2b812f843532f12e274374ff29d3c698db6d3dd0ab64f"
+
+[[workspace_file]]
+path = "lakefile.toml"
+kappa = "blake3:ca4e2e67f6d13a8eada1b1d8b37061465a86e2e93050ba15bcaa299f400ae2b4"
+
+[[workspace_file]]
+path = "lean-toolchain"
+kappa = "blake3:a97821a267801086f27c546268ed08ab29cf5a2d15de1258094c5f95ace394aa"
+
+[[package]]
+id = "lexlean.core"
+version = "1.0.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_kappa = "blake3:c52aac6ad8da8eaa47e1dd7889bc753b429d63edd302a8f29b0543ffa9c81749"
+manifest_kappa = "blake3:2a3d21dc3ee623e0ca321b370300231414630b9df5c081589ccb7feb369fd64a"
+imports = []
+
+[[package]]
+id = "lexlean.std.int"
+version = "1.0.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_kappa = "blake3:009d77b67df20e833dee0e6bc01358f4bacdb0b26e33ccc95a260393de6deeac"
+manifest_kappa = "blake3:b2a8b75a359c8b8e9865c2f8ba865e2ad026d99ba245a108ec4deb6eaa9e70d4"
+imports = ["lexlean.core@1.0.0"]
+
+[[package]]
+id = "lexlean.std.nat"
+version = "1.0.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_kappa = "blake3:a90c4b1f2cade8d1dc83cf60a5d27c548b3248efb70f97a841e7b82a7c4c6e32"
+manifest_kappa = "blake3:89745bca9a2e17a97ff6c8f215009f40a59d8511dda4c49bef2a178f0fdc70a5"
+imports = ["lexlean.core@1.0.0"]
+
+[[package]]
+id = "lexlean.uor.atlas"
+version = "1.0.0"
+kind = "builtin"
+source = "embedded"
+revision = "compiler-semantics"
+tree_kappa = "blake3:2a0944f50d1dcbff11f46d79ad62eb4dc4111ff61c79c971a087b2da1f6813f7"
+manifest_kappa = "blake3:5e94f8662f15f9a5878e851b7ea5b9b6b123d59e87d291c9964a8246ee36d29c"
+imports = ["lexlean.core@1.0.0", "lexlean.std.int@1.0.0", "lexlean.std.nat@1.0.0"]
+
+[[package]]
+id = "monster.bridge"
+version = "1.0.0"
+kind = "path"
+source = "glossary/monster.bridge"
+revision = "none"
+tree_kappa = "blake3:3decd784d494ce775ddff7703dfcbb54da68fbd4413d9c2ade8257935d8c60bd"
+manifest_kappa = "blake3:fdf1374c41914ba8f1408e59d396930ca1f8c7ed67378c7ad386434533fa38c3"
+imports = ["lexlean.core@1.0.0", "lexlean.std.nat@1.0.0"]
+
+[[package]]
+id = "monster.decomposition"
+version = "1.0.0"
+kind = "path"
+source = "glossary/monster.decomposition"
+revision = "none"
+tree_kappa = "blake3:53f478557105b215e24802796bf3ec54351fe40ce2764607b278bc0ed9c4c6b6"
+manifest_kappa = "blake3:5a1bb8f33020b808a2eb6e414cfb38811fca52755df14fe28bd22a876cf63805"
+imports = ["lexlean.core@1.0.0", "lexlean.std.nat@1.0.0"]
+
+[[package]]
+id = "monster.f1-witt"
+version = "1.0.0"
+kind = "path"
+source = "glossary/monster.f1-witt"
+revision = "none"
+tree_kappa = "blake3:6f39062b41fafa422a59ac1c675b3fb7ae9cda937acdc05f7eab1ca23d0550a2"
+manifest_kappa = "blake3:5c3cf82bead1313d057d843ea6eb6e5142e9ed1e77e6a43a2d1cf66d41b8daf5"
+imports = ["lexlean.core@1.0.0", "lexlean.std.nat@1.0.0"]
+
+[[package]]
+id = "monster.resonance"
+version = "1.0.0"
+kind = "path"
+source = "glossary/monster.resonance"
+revision = "none"
+tree_kappa = "blake3:82d920fd44816d1b83d31cf299939db24d742bf325f604ce5504db1e2ef183c3"
+manifest_kappa = "blake3:15712b65cdf2e5c0b2983d0e76a3e1018165cfb0a06b41cdf3bf673866aab47a"
+imports = ["lexlean.core@1.0.0", "lexlean.std.nat@1.0.0"]

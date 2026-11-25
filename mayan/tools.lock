@@ -1,0 +1,8 @@
+spec = "mayan/tools-lock/1"
+lean = "leanprover/lean4:v4.32.2"
+lexlean = "0.4.4"
+lexlean_language = "1.2"
+lexlean_semantics = "blake3:5248555c24cb0990b4ed7b20b0780d94e5a83812fc9bad8b1de307649d998fd8"
+lexlean_cli_default_semantics = "blake3:fe8a55baee71f49857d4ff8e41462241778c38c6a55ad291c3aa6e9f900c7ae7"
+prismpm = "0.5.0"
+python_min = "3.10"

@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "primeoperator"
+category = "function"
+signature = "(pi ((explicit x (const babylonian.multiplicity::primeindex)) (explicit y (const babylonian.multiplicity::spectralstate))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "MultiplicityOperator"
+component = "primeoperator"
+
+[[form]]
+id = "primeoperator"
+channel = "math"
+surface = "primeoperator"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name primeoperator) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

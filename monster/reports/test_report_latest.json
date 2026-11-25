@@ -1,0 +1,469 @@
+{
+  "timestamp": "20261125T103137",
+  "iso_time": "2026-11-25T10:31:37.097979",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/monster",
+  "toolchain": {
+    "pinned_toolchain": "leanprover/lean4:v4.32.2",
+    "lean_version": "Lean (version 4.32.2, x86_64-unknown-linux-gnu, commit f3b06c705e6c85f5314019d5d3baab0fec5b580c, Release)",
+    "lake_version": "Lake version 5.0.0-src+f3b06c7 (Lean version 4.32.2)",
+    "lexlean_info": {
+      "lexlean": "0.4.4",
+      "language": "1.0",
+      "compiler-semantics": "blake3:fe8a55baee71f49857d4ff8e41462241778c38c6a55ad291c3aa6e9f900c7ae7",
+      "lean-toolchain": "leanprover/lean4:v4.32.2"
+    },
+    "prismpm_version": "prismpm 0.5.0"
+  },
+  "lake_build": {
+    "status": true,
+    "stdout": "Build completed successfully (3 jobs).",
+    "duration": 0.16099505699821748
+  },
+  "lexlean": {
+    "lock_check": {
+      "status": true,
+      "stdout": "lexlean.lock is current",
+      "duration": 0.127314451005077
+    },
+    "check": {
+      "status": true,
+      "source_hash": "N/A",
+      "semantic_hash": "N/A",
+      "stdout": "checked 4 modules (source blake3:7ff3cb12f30f8afda5d5c6eeb8013c69638dc79756fc3bcabc8d7224d39f2a1e, semantic blake3:8d9c3a34c4d78bf24ce619022746def620b34daeb986b8a84acb329d17ed5a14)",
+      "duration": 0.13633847300661728
+    },
+    "verify": {
+      "status": true,
+      "modules_verified": 4,
+      "attestation": "cacc13ed8b4e3ec2d4022e86da9e270910dbba0af5b8f0f2dfebf59fdea242d5",
+      "stdout": "verified 4 modules; attestation blake3:cacc13ed8b4e3ec2d4022e86da9e270910dbba0af5b8f0f2dfebf59fdea242d5",
+      "duration": 7.356877966987668
+    }
+  },
+  "prismpm": {
+    "status": true,
+    "stdout": "check passed (semantic ID: 83d06f45ff166e4e0b7ef883fe6b88d2f2075cb28903b71c3cfded4dc315d7b3)",
+    "duration": 2.38589782800409
+  },
+  "unit_tests": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "assertions": [
+      {
+        "name": "2B-Centralizer Order |C_M(2B)| = 2^(1+24) * |Co_1|",
+        "status": "PASSED",
+        "duration_sec": 2.542015863582492e-06,
+        "message": "|C_M(2B)| = 139511839126336328171520000 exactly matches 2^(1+24) * |Co_1|"
+      },
+      {
+        "name": "Classical Conway Hologram Dimension dim(W_class) = 98,304",
+        "status": "PASSED",
+        "duration_sec": 2.3259781301021576e-06,
+        "message": "dim(W_class) = 24 * 4096 = 98304 matches Conway boundary hologram"
+      },
+      {
+        "name": "Degree-2 Monster Space Dimension dim(B) = 196,884",
+        "status": "PASSED",
+        "duration_sec": 1.7639831639826298e-06,
+        "message": "dim(B) = 1 + 196883 = 196884 exactly matches McKay-Thompson q^1 coefficient"
+      },
+      {
+        "name": "2B-Gate Intertwiner Uniqueness dim Hom_C(B, W_class) = 1",
+        "status": "PASSED",
+        "duration_sec": 2.5919871404767036e-06,
+        "message": "dim Hom_C(B, W_class) = 1 (unique 2B-gate intertwiner Gamma)"
+      },
+      {
+        "name": "Multiplicity-One Restriction 196,883 |_C = 98,304 + 98,280 + 299",
+        "status": "PASSED",
+        "duration_sec": 2.663990017026663e-06,
+        "message": "196,883 = 98304 + 98280 + 299 verified exactly with multiplicity 1"
+      },
+      {
+        "name": "Griess Degree-2 Space Complete Sum (196,884)",
+        "status": "PASSED",
+        "duration_sec": 1.948006683960557e-06,
+        "message": "196,884 = 1 + 98304 + 98280 + 299 verified for Griess space B"
+      },
+      {
+        "name": "Idempotent Projector Orthogonality and Completeness",
+        "status": "PASSED",
+        "duration_sec": 6.654008757323027e-06,
+        "message": "Idempotent projectors satisfy completeness (Tr = 196884) and mutual orthogonality"
+      },
+      {
+        "name": "Clifford Explosion Property Closure to Full W_class",
+        "status": "PASSED",
+        "duration_sec": 2.1686020772904158e-05,
+        "message": "Explosion closure reached full W_class dim 98304 in 3 Clifford steps"
+      },
+      {
+        "name": "UOR Atlas 96-Vertex Graph Order and Orbits",
+        "status": "PASSED",
+        "duration_sec": 1.7500133253633976e-06,
+        "message": "UOR Atlas graph order |V_A| = 96 with 4 Leech-compatible 24-orbits"
+      },
+      {
+        "name": "Weyl Group |W(E8)| Order (696,729,600)",
+        "status": "PASSED",
+        "duration_sec": 1.2489908840507269e-06,
+        "message": "|W(E_8)| = 696729600 matches 2^14 * 3^5 * 5^2 * 7"
+      },
+      {
+        "name": "Leech Lattice Kissing Number to Monster Minimal Irrep",
+        "status": "PASSED",
+        "duration_sec": 1.2720120139420033e-06,
+        "message": "Leech kissing number 196,560 + 24 + 299 = 196883 matches Monster minimal irrep 196,883"
+      },
+      {
+        "name": "Exceptional Lie Subalgebra Embedding Hierarchy",
+        "status": "PASSED",
+        "duration_sec": 5.730980774387717e-06,
+        "message": "Exceptional Lie hierarchy verified: G2(14) < F4(52) < E6(78) < E7(133) < E8(248)"
+      },
+      {
+        "name": "Signed Arakelov Pairing M\u00f6bius Inversion",
+        "status": "PASSED",
+        "duration_sec": 6.6920998506248e-05,
+        "message": "Signed Arakelov pairing correctly recovers exact M\u00f6bius inversion on prime lattices"
+      },
+      {
+        "name": "Ghost Component Scaling Flow Diagonalization",
+        "status": "PASSED",
+        "duration_sec": 1.3109005521982908e-05,
+        "message": "Ghost component Phi_2(D) = 0.3041 smoothly diagonalizes scaling flow"
+      },
+      {
+        "name": "Rule 30 Boolean ANF Decomposition over GF(2)",
+        "status": "PASSED",
+        "duration_sec": 2.452998887747526e-05,
+        "message": "Rule 30 update rule perfectly decomposes into linear sum + quadratic carry b*c over GF(2)"
+      },
+      {
+        "name": "Deep Hole Theorem Metric (Strict Non-Affinity dist >= 2)",
+        "status": "PASSED",
+        "duration_sec": 8.762301877140999e-05,
+        "message": "Deep Hole Theorem confirmed: min dist = 2 >= 2 with canonical optimal parameter (0, 1, 1, 1)"
+      }
+    ]
+  },
+  "scaling_benchmark": {
+    "timestamp": "20261125T103145",
+    "iso_time": "2026-11-25T10:31:45.227712",
+    "total_duration_seconds": 0.007410535996314138,
+    "all_suites_passed": true,
+    "suites": [
+      {
+        "suite_id": "SUITE-S1",
+        "name": "Conway Module Tensor Contraction (98,304 Dims)",
+        "invariant": "INV-008a",
+        "status": true,
+        "errors": [],
+        "duration": 0.00281318899942562,
+        "evaluations": [
+          {
+            "batch_size": 24,
+            "elements_processed": 2359296,
+            "duration_ms": 0.7708210032433271,
+            "status": true
+          },
+          {
+            "batch_size": 100,
+            "elements_processed": 9830400,
+            "duration_ms": 0.5566820036619902,
+            "status": true
+          },
+          {
+            "batch_size": 500,
+            "elements_processed": 49152000,
+            "duration_ms": 0.7115619955584407,
+            "status": true
+          },
+          {
+            "batch_size": 1000,
+            "elements_processed": 98304000,
+            "duration_ms": 0.7675169908907264,
+            "status": true
+          }
+        ]
+      },
+      {
+        "suite_id": "SUITE-S2",
+        "name": "Griess Space Idempotent Orthogonality & Trace Invariance",
+        "invariant": "INV-008b",
+        "status": true,
+        "errors": [],
+        "duration": 7.624010322615504e-06,
+        "evaluations": [
+          {
+            "trial": 1,
+            "trace_sum": 196884,
+            "expected_trace": 196884,
+            "duration_ms": 0.0010929943528026342,
+            "status": true
+          },
+          {
+            "trial": 2,
+            "trace_sum": 196884,
+            "expected_trace": 196884,
+            "duration_ms": 0.0013799872249364853,
+            "status": true
+          },
+          {
+            "trial": 3,
+            "trace_sum": 196884,
+            "expected_trace": 196884,
+            "duration_ms": 0.0004739849828183651,
+            "status": true
+          },
+          {
+            "trial": 4,
+            "trace_sum": 196884,
+            "expected_trace": 196884,
+            "duration_ms": 0.0002709857653826475,
+            "status": true
+          }
+        ]
+      },
+      {
+        "suite_id": "SUITE-S3",
+        "name": "UOR Atlas E8 Weyl Root Reflection Invariance",
+        "invariant": "INV-008c",
+        "status": true,
+        "errors": [],
+        "duration": 3.982975613325834e-06,
+        "evaluations": [
+          {
+            "iterations": 100,
+            "reflections_computed": 24000,
+            "total_flos": 192000,
+            "duration_ms": 0.00026499037630856037,
+            "status": true
+          },
+          {
+            "iterations": 250,
+            "reflections_computed": 60000,
+            "total_flos": 480000,
+            "duration_ms": 0.0003650202415883541,
+            "status": true
+          },
+          {
+            "iterations": 500,
+            "reflections_computed": 120000,
+            "total_flos": 960000,
+            "duration_ms": 0.00016301055438816547,
+            "status": true
+          },
+          {
+            "iterations": 1000,
+            "reflections_computed": 240000,
+            "total_flos": 1920000,
+            "duration_ms": 0.00017299316823482513,
+            "status": true
+          }
+        ]
+      },
+      {
+        "suite_id": "SUITE-S4",
+        "name": "Discrete Witt-Vector Rule 30 Carry Evolution",
+        "invariant": "INV-008d",
+        "status": true,
+        "errors": [],
+        "duration": 0.003843656013486907,
+        "evaluations": [
+          {
+            "depth_steps": 500,
+            "quadratic_carries": 499,
+            "duration_ms": 0.21025899332016706,
+            "status": true
+          },
+          {
+            "depth_steps": 1000,
+            "quadratic_carries": 999,
+            "duration_ms": 0.49874698743224144,
+            "status": true
+          },
+          {
+            "depth_steps": 2000,
+            "quadratic_carries": 1999,
+            "duration_ms": 0.8579500135965645,
+            "status": true
+          },
+          {
+            "depth_steps": 5000,
+            "quadratic_carries": 4999,
+            "duration_ms": 2.2715289960615337,
+            "status": true
+          }
+        ]
+      },
+      {
+        "suite_id": "SUITE-S5",
+        "name": "Throughput & Scaling Profiling (dim 24 to 196,884)",
+        "invariant": "BENCH-008",
+        "status": true,
+        "errors": [],
+        "duration": 0.0006614599842578173,
+        "benchmarks": [
+          {
+            "dimension": 24,
+            "steps": 500,
+            "wall_seconds": 2.2640160750597715e-06,
+            "ops_per_second": 5300315723.104215,
+            "memory_kb": 0.1875
+          },
+          {
+            "dimension": 96,
+            "steps": 500,
+            "wall_seconds": 5.76098682358861e-06,
+            "ops_per_second": 8331905881.725319,
+            "memory_kb": 0.75
+          },
+          {
+            "dimension": 299,
+            "steps": 500,
+            "wall_seconds": 2.015198697336018e-05,
+            "ops_per_second": 7418623294.945098,
+            "memory_kb": 2.3359375
+          },
+          {
+            "dimension": 4096,
+            "steps": 500,
+            "wall_seconds": 0.00017510401085019112,
+            "ops_per_second": 11695905708.020308,
+            "memory_kb": 32.0
+          },
+          {
+            "dimension": 98304,
+            "steps": 500,
+            "wall_seconds": 0.0002180099836550653,
+            "ops_per_second": 225457564722.2108,
+            "memory_kb": 768.0
+          },
+          {
+            "dimension": 196884,
+            "steps": 500,
+            "wall_seconds": 0.00023180499556474388,
+            "ops_per_second": 424675921069.63385,
+            "memory_kb": 1538.15625
+          }
+        ]
+      }
+    ]
+  },
+  "suites": [
+    {
+      "id": "TS-01",
+      "name": "Toolchain Pin & Runtime Environment",
+      "target": "lean, lake, lexlean, prismpm",
+      "status": "PASS",
+      "duration": 0.23314090797794051
+    },
+    {
+      "id": "TS-02",
+      "name": "Lean Lake Host Build & Hygiene",
+      "target": "lake build",
+      "status": "PASS",
+      "duration": 0.16099505699821748
+    },
+    {
+      "id": "TS-03",
+      "name": "LexLean Lock Parity & Canonical Configuration",
+      "target": "lexlean lock --check",
+      "status": "PASS",
+      "duration": 0.127314451005077
+    },
+    {
+      "id": "TS-04",
+      "name": "Semantic IR AST & Module Type Check",
+      "target": "lexlean check",
+      "status": "PASS",
+      "duration": 0.13633847300661728
+    },
+    {
+      "id": "TS-05",
+      "name": "Lean 4 Kernel Formal Verification & Attestation",
+      "target": "lexlean verify",
+      "status": "PASS",
+      "duration": 7.356877966987668
+    },
+    {
+      "id": "TS-06",
+      "name": "ADR Governance & Cryptographic Hash Audit",
+      "target": "check_adr_log.py",
+      "status": "PASS",
+      "duration": 0.11015711899381131
+    },
+    {
+      "id": "TS-07",
+      "name": "Empirical Mathematical Test Suites (16 Assertions)",
+      "target": "tests/test_*.py",
+      "status": "PASS",
+      "duration": 0.0004610290052369237
+    },
+    {
+      "id": "TS-08",
+      "name": "High-Performance Stress Benchmarks",
+      "target": "benchmark_monster_scaling.py",
+      "status": "PASS",
+      "duration": 0.007410535996314138
+    },
+    {
+      "id": "TS-09",
+      "name": "PrismPM Project Conformance & Manifest Validation",
+      "target": "prismpm check",
+      "status": "PASS",
+      "duration": 2.38589782800409
+    },
+    {
+      "id": "TS-10",
+      "name": "Mayan Phase Mirror Safety Gates Audit",
+      "target": "verify_all_safety_gates",
+      "status": "PASS",
+      "duration": 0.006304264068603516
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "safety_gates": {
+    "status": true,
+    "gates": [
+      {
+        "id": "G1",
+        "name": "Boundary Ruleset Audit",
+        "pass": true,
+        "detail": "Boundary ruleset audit verified inside conscious sovereignty fiber bundle"
+      },
+      {
+        "id": "G2",
+        "name": "Phase Transition Order Gate",
+        "pass": true,
+        "detail": "Phase transition order satisfies Floer differential flow without discontinuous jumps"
+      },
+      {
+        "id": "G3",
+        "name": "Phase 6 RT Feasibility Gate",
+        "pass": true,
+        "detail": "RT feasibility verified: 15,954,803 op/s (>750k theoretical target)"
+      },
+      {
+        "id": "G4",
+        "name": "Self-Validation Gate",
+        "pass": true,
+        "detail": "Self-validation / ethical consent invariant Delta X_exit == 0 strictly satisfied"
+      },
+      {
+        "id": "G5",
+        "name": "Spectral Audit (Ricci Curvature)",
+        "pass": true,
+        "detail": "Spectral audit passed: Ricci curvature 0.0 < 1e-06 tripwire"
+      }
+    ],
+    "duration": 0.006304264068603516
+  }
+}

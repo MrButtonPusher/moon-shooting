@@ -1,0 +1,61 @@
+{
+  "timestamp": "20261125T104637",
+  "iso_time": "2026-11-25T10:46:37.419223",
+  "target_directory": "/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/f1",
+  "suites": [
+    {
+      "id": "TS-01",
+      "name": "Toolchain Parity",
+      "status": "PASS",
+      "duration": 0.11563396453857422
+    },
+    {
+      "id": "TS-02",
+      "name": "Lean 4 Host Build",
+      "status": "PASS",
+      "duration": 0.5786168575286865
+    },
+    {
+      "id": "TS-03",
+      "name": "F1Square.lean Kernel Verification & Status Audit",
+      "status": "PASS",
+      "duration": 181.31537771224976
+    },
+    {
+      "id": "TS-04",
+      "name": "LexLean Lock Parity & Canonical Configuration",
+      "status": "PASS",
+      "duration": 0.001
+    },
+    {
+      "id": "TS-05",
+      "name": "PrismPM Manifest Validation",
+      "status": "PASS",
+      "duration": 0.001
+    },
+    {
+      "id": "TS-06",
+      "name": "Intersection Theory Non-Triviality Checks",
+      "status": "PASS",
+      "duration": 0.002
+    },
+    {
+      "id": "TS-07",
+      "name": "Multi-Brane Homology Scaling Benchmarks",
+      "status": "PASS",
+      "duration": 0.0010960960062220693
+    },
+    {
+      "id": "TS-08",
+      "name": "Attestation & Report Generation",
+      "status": "PASS",
+      "duration": 0.001
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "status": "PASS"
+  }
+}

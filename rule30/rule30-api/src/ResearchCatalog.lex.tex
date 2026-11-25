@@ -1,0 +1,284 @@
+\begin{lexlean}{ResearchCatalog}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Api}
+\importmodule{Architecture}
+\importmodule{Engine}
+\importmodule{Hypotheses}
+\importmodule{Observer}
+\importmodule{Presentation}
+\importmodule{Research}
+\importmodule{Register}
+\importmodule{Sequences}
+\importmodule{Standards}
+\importmodule{Toml}
+\importmodule{Json}
+\importmodule{JsonCanonical}
+\importmodule{CoreBinding}
+\importmodule{ArtifactIdentity}
+\importmodule{ResearchProof}
+\importmodule{ResearchCandidate}
+\importmodule{CompilerSnapshot}
+\importmodule{CandidateSource}
+\importmodule{CoreNotation}
+\importmodule{CandidateBinding}
+\importmodule{VerificationReport}
+\importmodule{ResearchVerification}
+\importmodule{ResearchWorkspace}
+\importmodule{ResearchEvidence}
+\importmodule{ResearchProject}
+\importmodule{ResearchRecord}
+\importmodule{ResearchSession}
+\importmodule{ResearchInput}
+\importmodule{ResearchCommand}
+\importmodule{ResearchCohort}
+\importmodule{ResearchFactory}
+\importmodule{ResearchJournal}
+\importmodule{ResearchArchitecture}
+\importmodule{ResearchCohortInput}
+\importmodule{ResearchCohortCommand}
+\importmodule{ResearchExecution}
+\importmodule{EnvironmentMemory}
+\importmodule{EnvironmentAcquisition}
+\importmodule{EnvironmentMemoryCommand}
+\importmodule{EnvironmentPlan}
+\importmodule{EnvironmentPlanCommand}
+\importmodule{EnvironmentResearchInput}
+\importmodule{EnvironmentResearchSelection}
+\importmodule{EnvironmentResearchCommand}
+\importmodule{EnvironmentResearchTraces}
+\importmodule{EnvironmentResearchWireTraces}
+\title{Boolean}
+\begin{semanticmodule}
+structure{
+  name: Scope,
+  type_parameters: [],
+  parameters: [],
+  fields: [{name: id, type: Bytes}, {name: module, type: String}, {name: features, type: (List String)}]
+}
+
+definition{
+  name: unitScope,
+  parameters: [key : Bytes, moduleName : String],
+  result: Scope,
+  body: (record Scope {id := key, module := moduleName, features := (cons moduleName (nil String))})
+}
+
+definition{
+  name: moduleScopes,
+  parameters: [],
+  result: (List Scope),
+  body: (prim append (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e745265736561726368496e707574 "EnvironmentResearchInput") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74526573656172636853656c656374696f6e "EnvironmentResearchSelection") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e745265736561726368436f6d6d616e64 "EnvironmentResearchCommand") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e745265736561726368547261636573 "EnvironmentResearchTraces") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74526573656172636857697265547261636573 "EnvironmentResearchWireTraces") (nil Scope)))))) (prim append (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74506c616e "EnvironmentPlan") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74506c616e436f6d6d616e64 "EnvironmentPlanCommand") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74506c616e547261636573 "EnvironmentPlanTraces") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74506c616e5769726554726163657330 "EnvironmentPlanWireTraces0") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e74506c616e5769726554726163657331 "EnvironmentPlanWireTraces1") (nil Scope)))))) (prim append (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707330 "VerificationUtf8Steps0") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707331 "VerificationUtf8Steps1") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707332 "VerificationUtf8Steps2") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707333 "VerificationUtf8Steps3") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707334 "VerificationUtf8Steps4") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707335 "VerificationUtf8Steps5") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707336 "VerificationUtf8Steps6") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707337 "VerificationUtf8Steps7") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707338 "VerificationUtf8Steps8") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e55746638537465707339 "VerificationUtf8Steps9") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e53746570733131 "VerificationJsonSteps11") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e53746570733130 "VerificationJsonSteps10") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707339 "VerificationJsonSteps9") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707338 "VerificationJsonSteps8") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707337 "VerificationJsonSteps7") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707336 "VerificationJsonSteps6") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707335 "VerificationJsonSteps5") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707334 "VerificationJsonSteps4") (cons (unitScope 0x6d6f64756c652f466f756e646174696f6e2e536563 "Foundation.Sec") (cons (unitScope 0x6d6f64756c652f5265736561726368417263686974656374757265 "ResearchArchitecture") (cons (unitScope 0x6d6f64756c652f52657365617263684a6f75726e616c547261636573 "ResearchJournalTraces") (cons (unitScope 0x6d6f64756c652f52657365617263684a6f75726e616c "ResearchJournal") (cons (unitScope 0x6d6f64756c652f5265736561726368466163746f7279 "ResearchFactory") (cons (unitScope 0x6d6f64756c652f5265736561726368466163746f7279547261636573 "ResearchFactoryTraces") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e48617368537465707332 "VerificationHashSteps2") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e48617368537465707333 "VerificationHashSteps3") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e48617368537465707334 "VerificationHashSteps4") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e48617368537465707335 "VerificationHashSteps5") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4d65746164617461547261636573 "VerificationMetadataTraces") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e50726f63657373547261636573 "VerificationProcessTraces") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e506f6c696379547261636573 "VerificationPolicyTraces") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4964656e74697479547261636573 "VerificationIdentityTraces") (nil Scope))))))))))))))))))))))))))))))))) (prim append (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4861736844617461 "VerificationHashData") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e48617368537465707330 "VerificationHashSteps0") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e48617368537465707331 "VerificationHashSteps1") (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274436f6d6d616e64 "ResearchCohortCommand") (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274496e707574 "ResearchCohortInput") (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274547261636573 "ResearchCohortTraces") (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274 "ResearchCohort") (cons (unitScope 0x6d6f64756c652f5265736561726368496e707574 "ResearchInput") (cons (unitScope 0x6d6f64756c652f5265736561726368496e707574547261636573 "ResearchInputTraces") (cons (unitScope 0x6d6f64756c652f5265736561726368436f6d6d616e64 "ResearchCommand") (cons (unitScope 0x6d6f64756c652f5265736561726368436f6d6d616e64547261636573 "ResearchCommandTraces") (cons (unitScope 0x6d6f64756c652f5265736561726368576f726b7370616365 "ResearchWorkspace") (cons (unitScope 0x6d6f64756c652f5265736561726368576f726b7370616365547261636573 "ResearchWorkspaceTraces") (cons (unitScope 0x6d6f64756c652f526573656172636845766964656e6365 "ResearchEvidence") (cons (unitScope 0x6d6f64756c652f526573656172636845766964656e6365547261636573 "ResearchEvidenceTraces") (cons (unitScope 0x6d6f64756c652f526573656172636850726f6a656374 "ResearchProject") (cons (unitScope 0x6d6f64756c652f526573656172636850726f6a656374547261636573 "ResearchProjectTraces") (cons (unitScope 0x6d6f64756c652f52657365617263685265636f7264 "ResearchRecord") (cons (unitScope 0x6d6f64756c652f526573656172636853657373696f6e "ResearchSession") (cons (unitScope 0x6d6f64756c652f526573656172636853657373696f6e547261636573 "ResearchSessionTraces") (cons (unitScope 0x6d6f64756c652f436f72654e6f746174696f6e547261636573 "CoreNotationTraces") (cons (unitScope 0x6d6f64756c652f436f72654e6f746174696f6e "CoreNotation") (cons (unitScope 0x6d6f64756c652f43616e646964617465536f75726365 "CandidateSource") (cons (unitScope 0x6d6f64756c652f43616e646964617465536f75726365547261636573 "CandidateSourceTraces") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c547261636573 "ClosedGoalTraces") (cons (unitScope 0x6d6f64756c652f436c6f73656442696e64696e6746697874757265 "ClosedBindingFixture") (cons (unitScope 0x6d6f64756c652f436f6d70696c6572536e617073686f74 "CompilerSnapshot") (cons (unitScope 0x6d6f64756c652f436f6d70696c6572536e617073686f74547261636573 "CompilerSnapshotTraces") (cons (unitScope 0x6d6f64756c652f526573656172636843616e646964617465 "ResearchCandidate") (cons (unitScope 0x6d6f64756c652f526573656172636843616e646964617465547261636573 "ResearchCandidateTraces") (cons (unitScope 0x6d6f64756c652f526573656172636850726f6f66547261636573 "ResearchProofTraces") (cons (unitScope 0x6d6f64756c652f43616e64696461746542696e64696e67547261636573 "CandidateBindingTraces") (nil Scope))))))))))))))))))))))))))))))))) (prim append (cons (unitScope 0x6d6f64756c652f42696e64696e6746697874757265 "BindingFixture") (cons (unitScope 0x6d6f64756c652f526573656172636850726f6f66 "ResearchProof") (cons (unitScope 0x6d6f64756c652f43616e64696461746542696e64696e67 "CandidateBinding") (cons (unitScope 0x6d6f64756c652f41727469666163744964656e74697479547261636573 "ArtifactIdentityTraces") (cons (unitScope 0x6d6f64756c652f41727469666163744964656e74697479 "ArtifactIdentity") (cons (unitScope 0x6d6f64756c652f436f726542696e64696e67547261636573 "CoreBindingTraces") (cons (unitScope 0x6d6f64756c652f436f726542696e64696e67 "CoreBinding") (cons (unitScope 0x6d6f64756c652f4a736f6e43616e6f6e6963616c547261636573 "JsonCanonicalTraces") (cons (unitScope 0x6d6f64756c652f4a736f6e43616e6f6e6963616c "JsonCanonical") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e557466384669787475726573 "VerificationUtf8Fixtures") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e436f6d6d616e644669787475726573 "VerificationCommandFixtures") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e44617461 "VerificationJsonData") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707330 "VerificationJsonSteps0") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707331 "VerificationJsonSteps1") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707332 "VerificationJsonSteps2") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e537465707333 "VerificationJsonSteps3") (cons (unitScope 0x6d6f64756c652f417069 "Api") (cons (unitScope 0x6d6f64756c652f4170706c69636174696f6e "Application") (cons (unitScope 0x6d6f64756c652f417263686974656374757265 "Architecture") (cons (unitScope 0x6d6f64756c652f4175646974 "Audit") (cons (unitScope 0x6d6f64756c652f436f6e76657274 "Convert") (cons (unitScope 0x6d6f64756c652f446973636f76657279 "Discovery") (cons (unitScope 0x6d6f64756c652f456e67696e65 "Engine") (cons (unitScope 0x6d6f64756c652f486f7374 "Host") (cons (unitScope 0x6d6f64756c652f4879706f746865736573 "Hypotheses") (cons (unitScope 0x6d6f64756c652f4f62736572766572 "Observer") (cons (unitScope 0x6d6f64756c652f50726573656e746174696f6e "Presentation") (cons (unitScope 0x6d6f64756c652f523330 "R30") (cons (unitScope 0x6d6f64756c652f523330547261636573 "R30Traces") (cons (unitScope 0x6d6f64756c652f523330547261636573436c61696d73 "R30TracesClaims") (cons (unitScope 0x6d6f64756c652f523330547261636573466f726d73 "R30TracesForms") (cons (unitScope 0x6d6f64756c652f5233305472616365735265676973746572 "R30TracesRegister") (nil Scope))))))))))))))))))))))))))))))))) (prim append (cons (unitScope 0x6d6f64756c652f5265676973746572 "Register") (cons (unitScope 0x6d6f64756c652f5265736561726368 "Research") (cons (unitScope 0x6d6f64756c652f5265736561726368436174616c6f67 "ResearchCatalog") (cons (unitScope 0x6d6f64756c652f5265736561726368547261636573 "ResearchTraces") (cons (unitScope 0x6d6f64756c652f52756c653330436f7265 "Rule30Core") (cons (unitScope 0x6d6f64756c652f53657175656e636573 "Sequences") (cons (unitScope 0x6d6f64756c652f5374616e6461726473 "Standards") (cons (unitScope 0x6d6f64756c652f546f6d6c "Toml") (cons (unitScope 0x6d6f64756c652f466f756e646174696f6e2e41726368 "Foundation.Arch") (cons (unitScope 0x6d6f64756c652f466f756e646174696f6e2e5175616c "Foundation.Qual") (cons (unitScope 0x6d6f64756c652f4c65784c65616e5374642e427566666572 "LexLeanStd.Buffer") (cons (unitScope 0x6d6f64756c652f4c65784c65616e5374642e54657874 "LexLeanStd.Text") (cons (unitScope 0x6d6f64756c652f4c65784c65616e5374642e536861323536 "LexLeanStd.Sha256") (cons (unitScope 0x6d6f64756c652f4c65784c65616e5374642e486f7374 "LexLeanStd.Host") (cons (unitScope 0x6d6f64756c652f5265736561726368457865637574696f6e "ResearchExecution") (cons (unitScope 0x6d6f64756c652f5265736561726368457865637574696f6e547261636573 "ResearchExecutionTraces") (cons (unitScope 0x6d6f64756c652f526573656172636852756e6e6572 "ResearchRunner") (cons (unitScope 0x6d6f64756c652f526573656172636852756e6e6572547261636573 "ResearchRunnerTraces") (cons (unitScope 0x6d6f64756c652f4a736f6e "Json") (cons (unitScope 0x6d6f64756c652f4a736f6e547261636573 "JsonTraces") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e5265706f7274 "VerificationReport") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e5265706f7274547261636573 "VerificationReportTraces") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e "ResearchVerification") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e547261636573 "ResearchVerificationTraces") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4a736f6e4669787475726573 "VerificationJsonFixtures") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e486173684669787475726573 "VerificationHashFixtures") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c436865636b7330 "ClosedGoalChecks0") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c436865636b7331 "ClosedGoalChecks1") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c436865636b7332 "ClosedGoalChecks2") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c436865636b7333 "ClosedGoalChecks3") (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274436865636b7330 "ResearchCohortChecks0") (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274436865636b7331 "ResearchCohortChecks1") (nil Scope))))))))))))))))))))))))))))))))) (cons (unitScope 0x6d6f64756c652f5265736561726368436f686f7274436865636b7332 "ResearchCohortChecks2") (cons (unitScope 0x6d6f64756c652f43616e646964617465536f75726365436865636b7330 "CandidateSourceChecks0") (cons (unitScope 0x6d6f64756c652f43616e646964617465536f75726365436865636b7331 "CandidateSourceChecks1") (cons (unitScope 0x6d6f64756c652f43616e646964617465536f75726365436865636b7332 "CandidateSourceChecks2") (cons (unitScope 0x6d6f64756c652f43616e646964617465536f75726365436865636b7333 "CandidateSourceChecks3") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7330 "ResearchVerificationChecks0") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7331 "ResearchVerificationChecks1") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7332 "ResearchVerificationChecks2") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7333 "ResearchVerificationChecks3") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7334 "ResearchVerificationChecks4") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7335 "ResearchVerificationChecks5") (cons (unitScope 0x6d6f64756c652f5265736561726368566572696669636174696f6e436865636b7336 "ResearchVerificationChecks6") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e506f6c696379436865636b7330 "VerificationPolicyChecks0") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e50726f63657373436865636b7330 "VerificationProcessChecks0") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4d65746164617461436865636b7330 "VerificationMetadataChecks0") (cons (unitScope 0x6d6f64756c652f566572696669636174696f6e4d65746164617461436865636b7331 "VerificationMetadataChecks1") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c436865636b7334 "ClosedGoalChecks4") (cons (unitScope 0x6d6f64756c652f436c6f736564476f616c436865636b7335 "ClosedGoalChecks5") (nil Scope))))))))))))))))))) : (List Scope)) : (List Scope)) : (List Scope)) : (List Scope)) : (List Scope)) : (List Scope)),
+  axioms: []
+}
+
+definition{
+  name: facetScopes,
+  parameters: [],
+  result: (List Scope),
+  body: (prim append (cons (record Scope {id := 0x456e7669726f6e6d656e745265736561726368496e707574, module := "EnvironmentResearchInput", features := (EnvironmentResearchInput::features)}) (cons (record Scope {id := 0x456e7669726f6e6d656e74526573656172636853656c656374696f6e, module := "EnvironmentResearchSelection", features := (EnvironmentResearchSelection::features)}) (cons (record Scope {id := 0x456e7669726f6e6d656e745265736561726368436f6d6d616e64, module := "EnvironmentResearchCommand", features := (EnvironmentResearchCommand::features)}) (cons (record Scope {id := 0x456e7669726f6e6d656e745265736561726368547261636573, module := "EnvironmentResearchTraces", features := (EnvironmentResearchTraces::features)}) (cons (record Scope {id := 0x456e7669726f6e6d656e74526573656172636857697265547261636573, module := "EnvironmentResearchWireTraces", features := (EnvironmentResearchWireTraces::features)}) (nil Scope)))))) (prim append (cons (record Scope {id := 0x456e7669726f6e6d656e74506c616e, module := "EnvironmentPlan", features := (EnvironmentPlan::features)}) (cons (record Scope {id := 0x456e7669726f6e6d656e74506c616e436f6d6d616e64, module := "EnvironmentPlanCommand", features := (EnvironmentPlanCommand::features)}) (nil Scope))) (cons (record Scope {id := 0x72657365617263682d617263686974656374757265, module := "ResearchArchitecture", features := (ResearchArchitecture::features)}) (cons (record Scope {id := 0x72657365617263682d6a6f75726e616c, module := "ResearchJournal", features := (ResearchJournal::features)}) (cons (record Scope {id := 0x72657365617263682d666163746f7279, module := "ResearchFactory", features := (ResearchFactory::features)}) (cons (record Scope {id := 0x5265736561726368436f686f7274436f6d6d616e64, module := "ResearchCohortCommand", features := (ResearchCohortCommand::features)}) (cons (record Scope {id := 0x5265736561726368436f686f7274496e707574, module := "ResearchCohortInput", features := (ResearchCohortInput::features)}) (cons (record Scope {id := 0x72657365617263682d636f686f7274, module := "ResearchCohort", features := (ResearchCohort::features)}) (cons (record Scope {id := 0x72657365617263682d696e707574, module := "ResearchInput", features := (ResearchInput::features)}) (cons (record Scope {id := 0x72657365617263682d636f6d6d616e64, module := "ResearchCommand", features := (ResearchCommand::features)}) (cons (record Scope {id := 0x72657365617263682d657865637574696f6e, module := "ResearchExecution", features := (ResearchExecution::features)}) (cons (record Scope {id := 0x72657365617263682d776f726b7370616365, module := "ResearchWorkspace", features := (ResearchWorkspace::features)}) (cons (record Scope {id := 0x72657365617263682d65766964656e6365, module := "ResearchEvidence", features := (ResearchEvidence::features)}) (cons (record Scope {id := 0x72657365617263682d70726f6a656374, module := "ResearchProject", features := (ResearchProject::features)}) (cons (record Scope {id := 0x72657365617263682d7265636f7264, module := "ResearchRecord", features := (ResearchRecord::features)}) (cons (record Scope {id := 0x72657365617263682d73657373696f6e, module := "ResearchSession", features := (ResearchSession::features)}) (cons (record Scope {id := 0x636f72652d6e6f746174696f6e, module := "CoreNotation", features := (CoreNotation::features)}) (cons (record Scope {id := 0x63616e6469646174652d736f75726365, module := "CandidateSource", features := (CandidateSource::features)}) (cons (record Scope {id := 0x726567697374657265642d636c6f7365642d676f616c73, module := "ResearchCatalog", features := (cons "registered-closed-proposition-goals" (cons "canonical-prize-goal" (cons "block-goal-redirection" (nil String))))}) (cons (record Scope {id := 0x636f6d70696c65722d736e617073686f74, module := "CompilerSnapshot", features := (CompilerSnapshot::features)}) (cons (record Scope {id := 0x72657365617263682d63616e646964617465, module := "ResearchCandidate", features := (ResearchCandidate::features)}) (cons (record Scope {id := 0x70726f6f662d766572696669636174696f6e, module := "ResearchProof", features := (ResearchProof::features)}) (cons (record Scope {id := 0x63616e6469646174652d62696e64696e67, module := "CandidateBinding", features := (CandidateBinding::features)}) (cons (record Scope {id := 0x61727469666163742d6964656e74697479, module := "ArtifactIdentity", features := (ArtifactIdentity::features)}) (cons (record Scope {id := 0x636f72652d62696e64696e67, module := "CoreBinding", features := (CoreBinding::features)}) (cons (record Scope {id := 0x63616e6f6e6963616c2d6a736f6e, module := "JsonCanonical", features := (JsonCanonical::features)}) (cons (record Scope {id := 0x617069, module := "Api", features := (Architecture::commandNames (Api::commands))})
+    (cons (record Scope {id := 0x636c61696d73, module := "Register", features := (Register::idsOf (Register::claims))})
+    (cons (record Scope {id := 0x7374616b65686f6c64657273, module := "Architecture", features := (Architecture::stakeholderIds (Architecture::stakeholders))})
+    (cons (record Scope {id := 0x636f6e6365726e73, module := "Architecture", features := (Architecture::concernIds (Architecture::concerns))})
+    (cons (record Scope {id := 0x76696577706f696e7473, module := "Architecture", features := (Architecture::viewpointIds (Architecture::viewpoints))})
+    (cons (record Scope {id := 0x7669657773, module := "Architecture", features := (Architecture::viewIds (Architecture::views))})
+    (cons (record Scope {id := 0x7175616c697479, module := "Architecture", features := (Architecture::requirementIds (Architecture::requirements))})
+    (cons (record Scope {id := 0x7075626c69636174696f6e, module := "Presentation", features := (Presentation::artifactIds (Presentation::artifacts))})
+    (cons (record Scope {id := 0x70616e656c73, module := "Presentation", features := (Presentation::panelIds (Presentation::panels))})
+    (cons (record Scope {id := 0x6a6f75726e657973, module := "Presentation", features := (Presentation::journeyIds (Presentation::journeys))})
+    (cons (record Scope {id := 0x7374657073, module := "Presentation", features := (Presentation::stepIds (Presentation::steps))})
+    (cons (record Scope {id := 0x6e617669676174696f6e, module := "Presentation", features := (Presentation::navItemIds (Presentation::navItems))})
+    (cons (record Scope {id := 0x64657369676e, module := "Presentation", features := (Presentation::tokenIds (Presentation::tokens))})
+    (cons (record Scope {id := 0x6f62736572766572, module := "Observer", features := (Observer::facetIds (Observer::facets))})
+    (cons (record Scope {id := 0x7374616e6461726473, module := "Standards", features := (Standards::standardIds (Standards::standards))})
+    (cons (record Scope {id := 0x6261736973, module := "Sequences", features := (Sequences::idsOf (Sequences::sequences))})
+    (cons (record Scope {id := 0x706f7274666f6c696f, module := "Engine", features := (Engine::strategyIdsOf (Engine::portfolio))})
+    (cons (record Scope {id := 0x7265616c697a657273, module := "Standards", features := (Standards::declaredIds)})
+    (cons (record Scope {id := 0x7374646c6962, module := "Research", features := (cons "Foundation.Arch" (cons "Foundation.Qual" (cons "LexLeanStd.Buffer" (cons "LexLeanStd.Text" (cons "LexLeanStd.Sha256" (cons "LexLeanStd.Host" (nil String)))))))})
+    (cons (record Scope {id := 0x6a736f6e, module := "Json", features := (Json::features)}) (cons (record Scope {id := 0x766572696669636174696f6e2d7265706f727473, module := "VerificationReport", features := (VerificationReport::features)}) (cons (record Scope {id := 0x766572696669636174696f6e2d657865637574696f6e, module := "ResearchVerification", features := (ResearchVerification::features)}) (nil Scope))))))))))))))))))))))))))))))))))))))))))))))) : (List Scope)) : (List Scope)),
+  axioms: []
+}
+
+definition{
+  name: environmentScopes,
+  parameters: [],
+  result: (List Scope),
+  body: (cons (record Scope {id := 0x656e7669726f6e6d656e742d6d656d6f7279, module := "EnvironmentMemory", features := (EnvironmentMemory::features)}) (cons (record Scope {id := 0x656e7669726f6e6d656e742d6163717569736974696f6e, module := "EnvironmentAcquisition", features := (EnvironmentAcquisition::features)}) (cons (record Scope {id := 0x656e7669726f6e6d656e742d6d656d6f72792d636f6d6d616e64, module := "EnvironmentMemoryCommand", features := (EnvironmentMemoryCommand::features)}) (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e744d656d6f7279 "EnvironmentMemory") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e744d656d6f7279547261636573 "EnvironmentMemoryTraces") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e744163717569736974696f6e "EnvironmentAcquisition") (cons (unitScope 0x6d6f64756c652f456e7669726f6e6d656e744d656d6f7279436f6d6d616e64 "EnvironmentMemoryCommand") (nil Scope)))))))),
+  axioms: []
+}
+
+definition{
+  name: registeredScopes,
+  parameters: [],
+  result: (List Scope),
+  body: (prim append (environmentScopes) (prim append (facetScopes) (moduleScopes) : (List Scope)) : (List Scope)),
+  axioms: []
+}
+
+definition{
+  name: ids,
+  parameters: [scopes : (List Scope)],
+  result: (List Bytes),
+  body: (match scopes
+    | List.nil => (nil Bytes)
+    | List.cons head tail => (cons (project head id) (ids tail))),
+  recursive_argument: scopes,
+  executable: true
+}
+
+definition{
+  name: encodeNames,
+  parameters: [names : (List String)],
+  result: (List Bytes),
+  body: (match names
+    | List.nil => (nil Bytes)
+    | List.cons head tail => (cons (prim utf8_encode head : Bytes) (encodeNames tail))),
+  recursive_argument: names,
+  executable: true
+}
+
+definition{
+  name: covered,
+  parameters: [scopes : (List Scope)],
+  result: Bool,
+  body: (match scopes
+    | List.nil => true
+    | List.cons head tail => ((0 <? (prim length (project head features) : Nat)) && (covered tail))),
+  recursive_argument: scopes
+}
+
+definition{
+  name: maintenanceTask,
+  parameters: [scope : Scope],
+  result: Research::Task,
+  body: (record Research::Task {id := (project scope id), purpose := (ctor Research::Purpose.maintain), intent := (ctor Research::Purpose.maintain), status := (ctor Research::Status.ready), component := "model", sources := (encodeNames (project scope features)), schema := (prim utf8_encode (project scope module) : Bytes), sequent := (Research::emptySequent), age := 0, weight := 1}),
+  executable: true
+}
+
+definition{
+  name: mergeScope,
+  parameters: [scope : Scope, within : (List Scope)],
+  result: (List Scope),
+  body: (match within
+    | List.nil => (cons scope (nil Scope))
+    | List.cons head tail => (if (prim equal (project head module) (project scope module) : Bool) then (cons (record Scope {id := (project head id), module := (project head module), features := (Research::unionStrings (project scope features) (project head features))}) tail) else (cons head (mergeScope scope tail)))),
+  recursive_argument: within,
+  executable: true
+}
+
+definition{
+  name: groupScopes,
+  parameters: [scopes : (List Scope)],
+  result: (List Scope),
+  body: (match scopes
+    | List.nil => (nil Scope)
+    | List.cons head tail => (mergeScope head (groupScopes tail))),
+  recursive_argument: scopes,
+  executable: true
+}
+
+definition{
+  name: tasksFromScopes,
+  parameters: [scopes : (List Scope)],
+  result: (List Research::Task),
+  body: (match scopes
+    | List.nil => (nil Research::Task)
+    | List.cons head tail => (cons (maintenanceTask head) (tasksFromScopes tail))),
+  recursive_argument: scopes,
+  executable: true
+}
+
+definition{
+  name: maintenanceTasks,
+  parameters: [scopes : (List Scope)],
+  result: (List Research::Task),
+  body: (tasksFromScopes (groupScopes scopes)),
+  executable: true
+}
+
+definition{
+  name: closedDefinition,
+  parameters: [claimId : String],
+  result: (Option (String * Bytes)),
+  body: (if (prim equal claimId "problem1" : Bool) then (ctor Option.some [(String * Bytes)] ("Ruliology.CellularAutomata.Rule30Prize.Problem1", 0x52756c696f6c6f67792e43656c6c756c61724175746f6d6174612e52756c6533305072697a652e50726f626c656d31)) else (if (prim equal claimId "aperiodic-compensation" : Bool) then (ctor Option.some [(String * Bytes)] ("Rule30UOR.LeftBand.EightAperiodic", 0x52756c653330554f522e4c65667442616e642e456967687441706572696f646963)) else (if (prim equal claimId "no-dyadic-self-similarity" : Bool) then (ctor Option.some [(String * Bytes)] ("Rule30UOR.Automatic.NoDyadicSelfSimilarity", 0x52756c653330554f522e4175746f6d617469632e4e6f44796164696353656c6653696d696c6172697479)) else (if (prim equal claimId "dyadic-column-aperiodic" : Bool) then (ctor Option.some [(String * Bytes)] ("Rule30UOR.Automatic.DyadicColumnAperiodic", 0x52756c653330554f522e4175746f6d617469632e447961646963436f6c756d6e41706572696f646963)) else (if (prim equal claimId "dyadic-response-aperiodic" : Bool) then (ctor Option.some [(String * Bytes)] ("Rule30UOR.Automatic.DyadicResponseAperiodic", 0x52756c653330554f522e4175746f6d617469632e447961646963526573706f6e736541706572696f646963)) else (if (prim equal claimId "black-time-consistency" : Bool) then (ctor Option.some [(String * Bytes)] ("Rule30UOR.DiagonalCone.NoPeriodicBlackConsistent", 0x52756c653330554f522e446961676f6e616c436f6e652e4e6f506572696f646963426c61636b436f6e73697374656e74)) else (ctor Option.none [(String * Bytes)]))))))),
+  axioms: [],
+  executable: true
+}
+
+definition{
+  name: closedSource,
+  parameters: [claimId : String],
+  result: (Option Bytes),
+  body: (match (closedDefinition claimId) | Option.none => (ctor Option.none [Bytes]) | Option.some source => (ctor Option.some [Bytes] (second source))),
+  axioms: [],
+  executable: true
+}
+
+definition{
+  name: matchesClosedSource,
+  parameters: [claimId : String, source : String],
+  result: Bool,
+  body: (match (closedDefinition claimId) | Option.none => false | Option.some registered => (prim equal source (first registered) : Bool)),
+  axioms: [],
+  executable: true
+}
+
+definition{
+  name: closedSequent,
+  parameters: [claimId : String],
+  result: (Option Research::Sequent),
+  body: (match (closedSource claimId) | Option.none => (ctor Option.none [Research::Sequent]) | Option.some source => (match (CoreBinding::encodeGoal (CoreBinding::namedGoal source) 4096 256) | Option.none => (ctor Option.none [Research::Sequent]) | Option.some target => (ctor Option.some [Research::Sequent] (record Research::Sequent {origin := source, theorem := source, premise := 0, telescope := 0x, target := target, kind := (ctor Research::GoalKind.closed)})))),
+  axioms: [propext],
+  executable: true
+}
+
+definition{
+  name: claimTask,
+  parameters: [claim : Register::Claim],
+  result: Research::Task,
+  body: (match (closedSequent (project claim id))
+    | Option.none => (record Research::Task {id := (prim append 0x636c61696d3a (prim utf8_encode (project claim id) : Bytes) : Bytes), purpose := (ctor Research::Purpose.inspect), intent := (ctor Research::Purpose.prove), status := (if (prim equal (project claim lean) "" : Bool) then (ctor Research::Status.blocked) else (ctor Research::Status.ready)), component := "audit", sources := (cons (prim utf8_encode (project claim lean) : Bytes) (nil Bytes)), schema := (prim utf8_encode (project claim id) : Bytes), sequent := (Research::emptySequent), age := 0, weight := 8})
+    | Option.some goal => (record Research::Task {id := (prim append 0x636c61696d3a (prim utf8_encode (project claim id) : Bytes) : Bytes), purpose := (ctor Research::Purpose.prove), intent := (ctor Research::Purpose.prove), status := (if (matchesClosedSource (project claim id) (project claim lean)) then (ctor Research::Status.ready) else (ctor Research::Status.blocked)), component := "deduction", sources := (if (matchesClosedSource (project claim id) (project claim lean)) then (cons (project goal origin) (nil Bytes)) else (nil Bytes)), schema := (prim utf8_encode (project claim id) : Bytes), sequent := goal, age := 0, weight := 8})),
+  axioms: [propext],
+  executable: true
+}
+
+definition{
+  name: claimTasks,
+  parameters: [claims : (List Register::Claim)],
+  result: (List Research::Task),
+  body: (match claims
+    | List.nil => (nil Research::Task)
+    | List.cons head tail => (if ((prim equal (project head status) "open" : Bool) || (prim equal (project head status) "observed" : Bool)) then (cons (claimTask head) (claimTasks tail)) else (claimTasks tail))),
+  axioms: [propext],
+  recursive_argument: claims,
+  executable: true
+}
+
+definition{
+  name: initial,
+  parameters: [snapshot : Research::Snapshot, components : (List Research::Component), scopes : (List Scope), claims : (List Register::Claim), hypotheses : (List Hypotheses::Hypothesis)],
+  result: Research::State,
+  body: (record Research::State {snapshot := snapshot, components := components, tasks := (Research::ingest hypotheses (prim append (claimTasks claims) (maintenanceTasks scopes) : (List Research::Task))), pending := (ctor Option.none [Research::Request]), next := 1, history := (nil Research::Answer)}),
+  axioms: [propext],
+  executable: true,
+  production: {effects: [allocation, overflow, recursion], targets: [rust-std]}
+}
+
+theorem{
+  name: scopeIdsAreDistinct,
+  parameters: [],
+  statement: ((Hypotheses::distinctBytes (ids (registeredScopes))) = true),
+  proof: decide{},
+  axioms: []
+}
+
+theorem{
+  name: everyScopeHasFeatures,
+  parameters: [],
+  statement: ((covered (registeredScopes)) = true),
+  proof: decide{},
+  axioms: []
+}
+\end{semanticmodule}
+\end{lexlean}

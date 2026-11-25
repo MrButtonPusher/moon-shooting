@@ -1,0 +1,28 @@
+\begin{lexlean}{VerificationUtf8Fixtures}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Toml}
+\importmodule{VerificationJsonData}
+\importmodule{VerificationUtf8Steps1}
+\importmodule{VerificationUtf8Steps9}
+\title{Boolean}
+\begin{semanticmodule}
+
+theorem{
+  name: commandUtf8,
+  parameters: [],
+  statement: ((Toml::validFrom (VerificationJsonData::commandBytes) 0 406) = true),
+  proof: apply{theorem: VerificationUtf8Steps1::commandUtf8Rest0, arguments: []},
+  axioms: [propext]
+}
+
+theorem{
+  name: reportUtf8,
+  parameters: [],
+  statement: ((Toml::validFrom (VerificationJsonData::reportBytes) 0 1861) = true),
+  proof: apply{theorem: VerificationUtf8Steps9::reportUtf8Rest0, arguments: []},
+  axioms: [propext]
+}
+
+\end{semanticmodule}
+\end{lexlean}

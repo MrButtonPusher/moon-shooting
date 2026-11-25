@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "weylclosure"
+category = "function"
+signature = "(pi ((explicit x (const monster.resonance::vertexorbit)) (explicit y (const monster.resonance::weylreflection))) (const lexlean.std.nat::nat))"
+surface_arity = 2
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "E8ResonanceGraph"
+component = "weylclosure"
+
+[[form]]
+id = "weylclosure"
+channel = "math"
+surface = "weylclosure"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name weylclosure) (paren (seq (slot 0) (token comma) (space) (slot 1))))"

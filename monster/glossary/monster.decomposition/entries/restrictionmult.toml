@@ -1,0 +1,21 @@
+spec = "lexlean/entry/1"
+id = "restrictionmult"
+category = "function"
+signature = "(pi ((explicit x (const monster.decomposition::repsummand))) (const lexlean.std.nat::nat))"
+surface_arity = 1
+frame = "call"
+
+[denotation]
+kind = "document"
+module = "MultiplicityOneSplit"
+component = "restrictionmult"
+
+[[form]]
+id = "restrictionmult"
+channel = "math"
+surface = "restrictionmult"
+canonical_source = true
+features = []
+
+[render]
+math = "(seq (operator-name restrictionmult) (paren (slot 0)))"

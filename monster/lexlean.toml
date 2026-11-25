@@ -1,0 +1,47 @@
+spec = "lexlean/project/2"
+name = "monster"
+language = "1.0"
+module_prefix = "Monster"
+source_roots = ["spec/adr/0004", "spec/adr/0005", "spec/adr/0006", "spec/adr/0007"]
+entrypoints = ["spec/adr/0004/ConwayMonsterBridge.lex.tex", "spec/adr/0005/MultiplicityOneSplit.lex.tex", "spec/adr/0006/E8ResonanceGraph.lex.tex", "spec/adr/0007/F1WittKinematics.lex.tex"]
+build_root = ".lexlean"
+lockfile = "lexlean.lock"
+lean_workspace = "."
+lean_toolchain = "leanprover/lean4:v4.32.2"
+
+[[lexicon_source]]
+package = "lexlean.std.nat"
+kind = "builtin"
+
+[[lexicon_source]]
+package = "monster.bridge"
+kind = "path"
+path = "glossary/monster.bridge"
+
+[[lexicon_source]]
+package = "monster.decomposition"
+kind = "path"
+path = "glossary/monster.decomposition"
+
+[[lexicon_source]]
+package = "monster.f1-witt"
+kind = "path"
+path = "glossary/monster.f1-witt"
+
+[[lexicon_source]]
+package = "monster.resonance"
+kind = "path"
+path = "glossary/monster.resonance"
+
+[limits]
+max_file_bytes = 4194304
+max_total_source_bytes = 67108864
+max_primitive_atoms = 2000000
+max_token_lattice_edges = 4000000
+max_parse_states = 4000000
+max_ir_nodes = 2000000
+max_scope_depth = 1024
+max_import_depth = 128
+max_diagnostics = 256
+max_child_output_bytes = 16777216
+child_timeout_ms = 300000

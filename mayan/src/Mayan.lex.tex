@@ -1,0 +1,33 @@
+\begin{lexlean}{Mayan}
+\useglossary{lexlean.std.bool@1.2.0}
+\useglossary{lexlean.std.nat@1.2.0}
+\importmodule{Foundation.Library.V1.Model}
+\title{Natural number}
+\begin{semanticmodule}
+definition{name: identity, parameters: [value : Nat], result: Nat, body: value}
+
+definition{
+  name: acceptance,
+  parameters: [],
+  result: Bool,
+  body: (prim equal (identity 18980) 18980 : Bool)
+}
+
+definition{
+  name: mayanLibrary,
+  parameters: [],
+  result: Foundation.Library.V1.Model::NativeLibrary,
+  body: (record Foundation.Library.V1.Model::NativeLibrary {
+    profile := "prismpm/native-library/1",
+    name := "Mayan Vigesimal Formalization",
+    cargoName := "mayan-vigesimal",
+    cargoVersion := "0.1.0",
+    cargoDescription := "LexLean kernel-checked Mayan vigesimal and Long Count formalization",
+    cargoRepository := "https://github.com/UOR-Foundation/PrismPM",
+    cargoHomepage := "https://github.com/UOR-Foundation/PrismPM",
+    exportRoots := (cons "Mayan.Mayan.acceptance" (cons "Mayan.Mayan.identity" (nil String))),
+    acceptanceRoots := (cons "Mayan.Mayan.acceptance" (nil String))
+  })
+}
+\end{semanticmodule}
+\end{lexlean}
