@@ -61,3 +61,4 @@ deep.log
 .DS_Store
 *.swp
 *~
+.audit_turn_count
