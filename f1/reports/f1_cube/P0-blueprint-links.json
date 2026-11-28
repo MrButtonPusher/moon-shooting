@@ -1,0 +1,70 @@
+{
+  "schema": "uor/f1-cube-blueprint-links/v1",
+  "blueprint": "docs/blueprint/blueprint.tex",
+  "checked_at": "2026-11-28T15:52:57+00:00",
+  "labels": [
+    "def:affine-cube",
+    "def:cycle-foundations",
+    "def:face-lattice",
+    "def:toric-cube",
+    "thm:cube-equivalence",
+    "thm:smoke"
+  ],
+  "targets": [
+    {
+      "label": "def:affine-cube",
+      "kind": "definition",
+      "target": "F1Cube/Arithmetic/SpecZProduct.lean",
+      "state": "resolved"
+    },
+    {
+      "label": "def:toric-cube",
+      "kind": "definition",
+      "target": "F1Cube/Toric/NormalFan.lean",
+      "state": "resolved"
+    },
+    {
+      "label": "thm:cube-equivalence",
+      "kind": "theorem",
+      "target": "F1Cube/Equivalence/Cube.lean",
+      "state": "resolved"
+    },
+    {
+      "label": "def:face-lattice",
+      "kind": "definition",
+      "target": "F1Cube/Integration/Faces.lean",
+      "state": "resolved"
+    },
+    {
+      "label": "def:cycle-foundations",
+      "kind": "definition",
+      "target": "F1Cube/Cycles/Fundamentals.lean",
+      "state": "resolved"
+    },
+    {
+      "label": "thm:smoke",
+      "kind": "theorem",
+      "target": "F1Cube/Smoke.lean",
+      "state": "resolved"
+    }
+  ],
+  "dependencies": {
+    "def:affine-cube": [],
+    "def:toric-cube": [],
+    "thm:cube-equivalence": [
+      "def:affine-cube",
+      "def:toric-cube"
+    ],
+    "def:face-lattice": [
+      "def:affine-cube",
+      "def:toric-cube"
+    ],
+    "def:cycle-foundations": [
+      "def:face-lattice"
+    ],
+    "thm:smoke": []
+  },
+  "cycles": [],
+  "errors": [],
+  "rh_status": "NOT_EVALUATED"
+}

@@ -1,0 +1,7 @@
+{
+  "ADR-0001-adopt-append-only-verification-bound-adr-practice.md": "fe1890418514acf87aea1d75823387276e680f08b65ca92296f6e0dd11384eef",
+  "ADR-0002-adopt-claim-discipline-and-phase-gates.md": "aad65ab6d8181d327b9f96701fb3163f281adddb9702ba24428c4cd043b48aa6",
+  "ADR-0003-adopt-blueprint-driven-f1-cube-scaffolding.md": "0613c8744e923671adf45c8e9ef97e722aed3dfb3535eb16c64d8f1f66e5038d",
+  "ADR-0006-adopt-sorry-free-dual-layer-ci.md": "ec786eac62778deaf0a640bfa9f29dbb67456a23e9a8816ec0dffb57da006c8b",
+  "ADR-0007-adopt-versioned-release-and-maintenance.md": "7d9601755b9785390f6493175e30fce44a26d7314422d37426fdae42eac60d73"
+}

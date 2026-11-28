@@ -1,0 +1,35 @@
+{
+  "schema": "uor/f1-cube-tools/v1",
+  "generated": "2026-11-28",
+  "policy": "Auxiliary tool versions and governing file digests are recorded so a clean checkout can detect drift. Do not hand-edit generated reports.",
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.16.0",
+    "lake": "5.0.0-128a1e6",
+    "python": "3.15.2",
+    "uor": "v0.5.2",
+    "uor_rev": "392c7f91e202cf7d119997ac14497444416ed2ce",
+    "mathlib": "not_used"
+  },
+  "digests": {
+    "sha256:lean-toolchain": "38e1db7f371dcb49f3c83ddd2a7b9298c71455dc8f86e5605bb4c1e269863e45",
+    "sha256:lake-manifest.json": "f8f4eee70ee12dff42a323818078091136a1c3020aad62a4856684e578622f84",
+    "sha256:scripts/check_blueprint.py": "a155d9dfb1a54ff68bdc4e9ebae6bb3a32c9a5476c1095e3eb458d93c5c6ad92",
+    "sha256:docs/adr/_governance/check_adr_log.py": "e3c04a4e45812bbd485aec1729721734df1d93b319cbd2eaf64d6a3e57194155",
+    "sha256:docs/adr/_governance/check_phase_gates.py": "525494f9e031fd46517731b865dc65fa2a57668d488fba2fca46d33578335f7d",
+    "sha256:scripts/generate_f1cube_attestation.py": "1641a80ec3d3387b38c1cf1f4ece6673bd2ca765fa52b46f8e5a3052849b37d4",
+    "sha256:scripts/audit_f1cube.lean": "19a676edc16e808eb5004d5e4ca585daf821376d909235f824b6114efd56cce8",
+    "sha256:scripts/generate_f1cube_integration_attestation.py": "423204e0a8652de5633a318e3b80978c261f969c128feed6aec2761bd6221265",
+    "sha256:scripts/audit_f1cube_integration.lean": "a3c05fca4a7938a8bb102b22d8b8a72052a0dedf13a0cd7a0e69d71ac0c81170",
+    "sha256:F1Cube.lean": "529e4d820e36438fc08da6f94c3b72b07e0ce586d1024b13f0f1ad393db1ebdd",
+    "sha256:F1Cube/Smoke.lean": "489e943e34abf7eb8e33e50599ba04a18e5afba531d654859d7e96fc11d852cf",
+    "sha256:F1Cube/Arithmetic/SpecZProduct.lean": "7fcfbaac63b1c5868af97243f54cdbcb8e38b0647f4c84da8732b1c75028e47e",
+    "sha256:F1Cube/Toric/NormalFan.lean": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d",
+    "sha256:F1Cube/Equivalence/Cube.lean": "90042e0acaef5991bc969a753285bbf164c17a29d277b195d5aa751b93020edf",
+    "sha256:F1Cube/Integration.lean": "1eb22c09c9694e2b581b2a642bd8943c38e54e88048d4970e1403e1dff5dc483",
+    "sha256:F1Cube/Cycles.lean": "1ec736d9d6f45113d754f66d885dfb52f8dbdfeab2d7afd1c93eb2f1083f6198",
+    "sha256:F1Cube/Integration/Faces.lean": "94680e34778511d958cc9c6c80a87043f2f0307a3381b8d62a3e31811d37533e",
+    "sha256:F1Cube/Cycles/Fundamentals.lean": "8e7ef938931593d4aac5c591537dbc7689d17e582ee46224c7d7d5e09e85d5e3",
+    "sha256:tests/f1_cube/test_boundary_decomposition.py": "2b8fb7719a8de7488c06b690232e6ee24e614591b1c755ac0df11d94a1cffa69",
+    "sha256:tests/f1_cube/test_metamorphic_axes.py": "ad4ce611f3119ac55430fd391b5165976206295fbc598f1dcea244e308eb2fa7"
+  }
+}

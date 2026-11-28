@@ -1,0 +1,177 @@
+{
+  "schema": "uor/f1-cube-phase-gates/v1",
+  "generated": "2026-11-28",
+  "close_rule": "A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.",
+  "gates": [
+    {
+      "id": "P0",
+      "focus": "Blueprint & Scoping",
+      "adr": "ADR-0003",
+      "mathematical": [
+        {
+          "id": "P0-M1",
+          "description": "Blueprint defines affine AF1^3 and toric-polytope perspectives",
+          "path": "docs/blueprint/blueprint.tex"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "P0-E1",
+          "description": "Pinned Lean toolchain",
+          "path": "lean-toolchain"
+        },
+        {
+          "id": "P0-E2",
+          "description": "Smoke module green-build witness",
+          "path": "F1Cube/Smoke.lean"
+        },
+        {
+          "id": "P0-E3",
+          "description": "Blueprint lean/uses link report",
+          "path": "reports/f1_cube/P0-blueprint-links.json"
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "focus": "Core Formulation",
+      "adr": "ADR-0004",
+      "mathematical": [
+        {
+          "id": "P1-M1",
+          "description": "Arithmetic triple product defined",
+          "path": "F1Cube/Arithmetic/SpecZProduct.lean"
+        },
+        {
+          "id": "P1-M2",
+          "description": "Toric normal-fan model defined",
+          "path": "F1Cube/Toric/NormalFan.lean"
+        },
+        {
+          "id": "P1-M3",
+          "description": "Equivalence statement formalized",
+          "path": "F1Cube/Equivalence/Cube.lean"
+        },
+        {
+          "id": "P1-M4",
+          "description": "Mathematical adequacy review for the equivalence",
+          "path": "reviews/P1-adequacy.md"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "P1-E1",
+          "description": "Kernel attestation for the equivalence theorem",
+          "path": "reports/f1_cube/0004-Cube-verify.json"
+        },
+        {
+          "id": "P1-E2",
+          "description": "Claim register present and binding",
+          "path": "reports/f1_cube_claim_register.json"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "focus": "Integration & Theorems",
+      "adr": "ADR-0005",
+      "mathematical": [
+        {
+          "id": "P2-M1",
+          "description": "Face/edge/vertex lattice formalized",
+          "path": "F1Cube/Integration/Faces.lean"
+        },
+        {
+          "id": "P2-M2",
+          "description": "Foundational cycle and motive operations formalized",
+          "path": "F1Cube/Cycles/Fundamentals.lean"
+        },
+        {
+          "id": "P2-M3",
+          "description": "Mathematical adequacy review for integration",
+          "path": "reviews/P2-adequacy.md"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "P2-E1",
+          "description": "Kernel attestation for integration theorems",
+          "path": "reports/f1_cube/0005-Faces-verify.json"
+        },
+        {
+          "id": "P2-E2",
+          "description": "Boundary decomposition test",
+          "path": "tests/f1_cube/test_boundary_decomposition.py"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "focus": "Production Hardening",
+      "adr": "ADR-0006",
+      "mathematical": [
+        {
+          "id": "P3-M1",
+          "description": "Authoritative axiom and sorry gate",
+          "path": "scripts/honesty_audit.sh"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "P3-E1",
+          "description": "Fast local governance gate",
+          "path": ".githooks/pre-commit"
+        },
+        {
+          "id": "P3-E2",
+          "description": "Comprehensive cloud verification",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "id": "P3-E3",
+          "description": "Coverage threshold report",
+          "path": "reports/f1_cube/P3-coverage.json"
+        },
+        {
+          "id": "P3-E4",
+          "description": "Pre-commit timing report",
+          "path": "reports/f1_cube/P3-hook-timing.json"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "focus": "Release & Maintenance",
+      "adr": "ADR-0007",
+      "mathematical": [
+        {
+          "id": "P4-M1",
+          "description": "Formal conventions record",
+          "path": "CONVENTIONS.md"
+        },
+        {
+          "id": "P4-M2",
+          "description": "Decision index as authoritative DECISIONS record",
+          "path": "docs/adr/README.md"
+        },
+        {
+          "id": "P4-M3",
+          "description": "Deployed generated documentation entry point",
+          "path": "docs/blueprint/html/index.html"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "P4-E1",
+          "description": "Release evidence bundle",
+          "path": "reports/f1_cube/RELEASE_EVIDENCE.md"
+        },
+        {
+          "id": "P4-E2",
+          "description": "Dependency compatibility check",
+          "path": "reports/f1_cube/P4-dependency-check.json"
+        }
+      ]
+    }
+  ]
+}

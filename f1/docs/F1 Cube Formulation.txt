@@ -1,0 +1,58 @@
+Building on the analysis of the `UOR-Foundation/f1` repository and the industry best practices for formalized mathematical software, here is a phased plan for the production-grade integration and formulation of the F₁-cube (arithmetic 3-fold).
+
+This plan transitions from the existing 2-dimensional F₁-square to the 3-dimensional case, using a rigorous, blueprint-driven, and verifiable methodology.
+
+### 📋 Phased Production Plan for the F₁-Cube
+
+| Phase | Primary Focus | Key Deliverables | Completion Criteria |
+| :--- | :--- | :--- | :--- |
+| **Phase 0: Blueprint & Scoping** | Define the mathematical object and project architecture. | Formal `blueprint.tex`; project template initialization; pinned dependencies. | The blueprint is complete, reviewed, and all definitions are tagged with `\lean{}` names. The project builds "green" with a smoke-test file. |
+| **Phase 1: Core Formulation** | Formalize the fundamental components of the F₁-cube. | Formalized definition of the F₁-cube as a product `Spec(ℤ) ×_{𝔽₁} Spec(ℤ) ×_{𝔽₁} Spec(ℤ)`; formalization of the toric/polytope model. | All core definitions compile. The toric model (lattice `ℤ³` with central origin) is formally proven equivalent to the arithmetic model under the F₁-framework. |
+| **Phase 2: Integration & Theorems** | Connect the new 3D structure to the existing 2D F₁-square work. | Theorems relating the F₁-cube's faces, edges, and vertices to the F₁-square; formalization of the combinatorial skeleton. | Key structural theorems are proven. The `#print axioms` check confirms all results depend only on `[propext, Classical.choice, Quot.sound]`. |
+| **Phase 3: Production Hardening** | Implement industrial-strength CI/CD and verification pipelines. | Multi-stage CI (lint, build, test, formal verification); pre-commit hooks; dependency pinning; comprehensive test suite. | 100% of commits pass the full CI pipeline. Zero tolerance for `sorry` in production code. Test coverage for all core modules exceeds a defined threshold. |
+| **Phase 4: Release & Maintenance** | Package the formalization for public use and ensure long-term viability. | Versioned release (e.g., v1.0.0); generated documentation; a formal `CONVENTIONS.md` and `DECISIONS.md`. | A tagged release exists with a corresponding build artifact. The documentation is deployed to GitHub Pages. The project passes a dependency update compatibility check. |
+
+### 📐 Phase Details & Industry Best Practices
+
+#### Phase 0: Blueprint & Scoping
+This phase establishes the mathematical and technical foundation, preventing costly rework. The industry standard is a **blueprint-driven formalization project**, which separates mathematical prose from Lean code.
+
+*   **Mathematical Blueprint**: Create a LaTeX document (using the `leanblueprint` tool) that precisely defines the F₁-cube from both the **affine `AF₁³`** and **toric polytope** perspectives. Each definition and theorem must be tagged with `\lean{...}` and `\uses{...}` to map the logical dependency graph.
+*   **Project Scaffolding**: Initialize the repository using an established template (e.g., from the Lean community) that includes the standard `.github/workflows` directory for CI/CD. The repository layout should be modular, with separate directories for core definitions, theorems, and tests.
+*   **Dependency Pinning**: Pin the `lean-toolchain` and `lake-manifest.json` to specific, stable versions of Lean and Mathlib. This ensures reproducible builds, a critical practice for production software.
+
+#### Phase 1: Core Formulation
+This phase formalizes the two equivalent models of the F₁-cube.
+
+*   **Arithmetic Model**: Formally define the 3-fold `Spec(ℤ) ×_{𝔽₁} Spec(ℤ) ×_{𝔽₁} Spec(ℤ)` as an extension of the existing 2D F₁-square. The `UOR-Foundation/f1` repository provides the foundation for the 2D case; this phase generalizes it to three dimensions.
+*   **Toric/Polytope Model**: Formalize the F₁-cube as a toric variety whose fan is the normal fan of the standard 3-cube. The geometry is determined by rays from the central lattice point `(0,0,0)` in `ℤ³` through the cube's faces, edges, and vertices. This provides the **combinatorial skeleton**.
+*   **Equivalence Proof**: A central deliverable is a formal proof that the arithmetic and toric constructions yield isomorphic objects in the F₁-framework. This validates the dual perspectives described in the initial analysis.
+
+#### Phase 2: Integration & Theorems
+This phase builds the mathematical payload of the formalization.
+
+*   **Connecting Dimensions**: Prove theorems that explicitly relate the 3D F₁-cube to the 2D F₁-square. For example, formalize that the boundary of the F₁-cube decomposes into F₁-squares, and that the lattice of faces, edges, and vertices is a refinement of the square's structure.
+*   **Arithmetic 3-Folds**: Begin the formalization of higher-order algebraic cycles and motives, as outlined in the conceptual description. This is a significant undertaking, but formalizing the foundational definitions and basic operations is a key goal for production readiness.
+*   **Axiom Hygiene**: Adhere to a strict "house discipline" where every theorem file ends with `#print axioms` to audit its logical dependencies, ensuring results are constructive and do not rely on unproven assumptions.
+
+#### Phase 3: Production Hardening
+This phase applies industrial best practices for software quality and verification.
+
+*   **Dual-Layer CI/CD**: Implement a two-tiered verification system:
+    1.  **Fast Local Feedback**: Use `pre-commit` hooks that run in ~30 seconds to check formatting, linting, and a subset of fast tests. This prevents trivial errors from entering the commit history.
+    2.  **Comprehensive Cloud Verification**: Use GitHub Actions to run the full pipeline on every push and pull request. This includes a **full `lake build`**, execution of all tests, formal verification checks, and documentation builds.
+*   **Sorry-Free Gate**: Enforce a zero-tolerance policy for `sorry` (unproven assertions) in the main branch of the repository. Any new formalization should follow a "sorry-first" workflow (writing the proof structure with `sorry` and closing them one by one) but must be fully proven before merging.
+*   **Comprehensive Testing**: Develop a test suite that goes beyond simple compilation. This includes:
+    *   **Unit Tests**: Testing individual definitions and lemmas.
+    *   **Property-Based Tests**: Verifying algebraic properties (e.g., associativity, commutativity) of the formalized structures.
+    *   **Integration Tests**: Ensuring that the different modules (arithmetic, toric, combinatorial) interact correctly.
+
+#### Phase 4: Release & Maintenance
+This phase ensures the project is usable and sustainable.
+
+*   **Semantic Versioning**: Tag a release (e.g., `v1.0.0`) once the core formulation and integration phases are complete and pass all CI checks.
+*   **Documentation as Code**: Use a tool like **Lean Blueprint** to generate human-readable documentation from the formalization, ensuring the prose and code never diverge. Deploy this documentation automatically to GitHub Pages.
+*   **Governance**: Maintain a `CONVENTIONS.md` file that codifies the project's standards (e.g., exact arithmetic, axiom usage, testing requirements). Keep a `DECISIONS.md` log to record major architectural and mathematical choices.
+
+### 💎 Summary
+This phased plan moves the F₁-cube project from a conceptual idea to a production-grade, verifiable mathematical artifact. It leverages the existing `UOR-Foundation/f1` work as a 2D foundation and applies industry best practices from blueprint-driven formalization, rigorous CI/CD, and strict proof auditing. The completion of each phase provides a concrete, verifiable milestone toward a fully formalized and integrated 3-dimensional F₁-geometry.

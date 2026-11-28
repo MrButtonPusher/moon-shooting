@@ -1,0 +1,39 @@
+{
+  "schema": "uor/f1-cube-attestation/v1",
+  "adr": "ADR-0004",
+  "checked_at": "2026-11-28T15:53:03+00:00",
+  "audit_script": "scripts/audit_f1cube.lean",
+  "audit_script_sha256": "19a676edc16e808eb5004d5e4ca585daf821376d909235f824b6114efd56cce8",
+  "command": "lake env lean --tstack=16000000 scripts/audit_f1cube.lean",
+  "exit_code": 0,
+  "toolchain_digest": "38e1db7f371dcb49f3c83ddd2a7b9298c71455dc8f86e5605bb4c1e269863e45",
+  "theorems": [
+    {
+      "name": "UOR.Bridge.F1Cube.smoke_identity",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Arithmetic.f1c_arithmetic_axis_count",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Toric.f1c_toric_ray_count",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Equivalence.f1c_equivalence_bijective",
+      "axioms": []
+    }
+  ],
+  "allowed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_output": [],
+  "nonminimal_theorems": [],
+  "status": "AXIOM_CLEAN",
+  "equivalence_witness_asserted": false,
+  "rh_status": "NOT_EVALUATED",
+  "note": "Covers asserted Phase 1 scaffolding theorems only. CubeEquivalenceStatement remains unproved.",
+  "raw_output": "'UOR.Bridge.F1Cube.smoke_identity' does not depend on any axioms\n'UOR.Bridge.F1Cube.Arithmetic.f1c_arithmetic_axis_count' does not depend on any axioms\n'UOR.Bridge.F1Cube.Toric.f1c_toric_ray_count' does not depend on any axioms\n'UOR.Bridge.F1Cube.Equivalence.f1c_equivalence_bijective' does not depend on any axioms\n"
+}

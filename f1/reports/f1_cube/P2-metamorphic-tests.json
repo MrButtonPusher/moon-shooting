@@ -1,0 +1,163 @@
+{
+  "schema": "uor/f1-cube-metamorphic-tests/v1",
+  "checked_at": "2026-11-28T15:53:04+00:00",
+  "status": "PASS",
+  "source": {
+    "sha256:F1Cube/Toric/NormalFan.lean": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d"
+  },
+  "checks": [
+    {
+      "name": "ray_data_parsed",
+      "passed": true,
+      "detail": "26 rays parsed"
+    },
+    {
+      "name": "kind_distribution_baseline",
+      "passed": true,
+      "detail": "{'face': 6, 'edge': 12, 'vertex': 8}"
+    },
+    {
+      "name": "baseline_plane_counts",
+      "passed": true,
+      "detail": "{(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_012_plane_counts",
+      "passed": true,
+      "detail": "perm=(0, 1, 2), counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_012_incidence_mapping",
+      "passed": true,
+      "detail": "xy=1 maps to axis 2=1"
+    },
+    {
+      "name": "permutation_021_plane_counts",
+      "passed": true,
+      "detail": "perm=(0, 2, 1), counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_021_incidence_mapping",
+      "passed": true,
+      "detail": "xy=1 maps to axis 1=1"
+    },
+    {
+      "name": "permutation_102_plane_counts",
+      "passed": true,
+      "detail": "perm=(1, 0, 2), counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_102_incidence_mapping",
+      "passed": true,
+      "detail": "xy=1 maps to axis 2=1"
+    },
+    {
+      "name": "permutation_120_plane_counts",
+      "passed": true,
+      "detail": "perm=(1, 2, 0), counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_120_incidence_mapping",
+      "passed": true,
+      "detail": "xy=1 maps to axis 1=1"
+    },
+    {
+      "name": "permutation_201_plane_counts",
+      "passed": true,
+      "detail": "perm=(2, 0, 1), counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_201_incidence_mapping",
+      "passed": true,
+      "detail": "xy=1 maps to axis 0=1"
+    },
+    {
+      "name": "permutation_210_plane_counts",
+      "passed": true,
+      "detail": "perm=(2, 1, 0), counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "permutation_210_incidence_mapping",
+      "passed": true,
+      "detail": "xy=1 maps to axis 0=1"
+    },
+    {
+      "name": "sign_flip_axis_0_plane_counts",
+      "passed": true,
+      "detail": "axis=0, counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "sign_flip_axis_0_incidence_mapping",
+      "passed": true,
+      "detail": "axis 0=1 maps to axis 0=-1"
+    },
+    {
+      "name": "sign_flip_axis_1_plane_counts",
+      "passed": true,
+      "detail": "axis=1, counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "sign_flip_axis_1_incidence_mapping",
+      "passed": true,
+      "detail": "axis 1=1 maps to axis 1=-1"
+    },
+    {
+      "name": "sign_flip_axis_2_plane_counts",
+      "passed": true,
+      "detail": "axis=2, counts={(0, 1): 9, (0, -1): 9, (1, 1): 9, (1, -1): 9, (2, 1): 9, (2, -1): 9}"
+    },
+    {
+      "name": "sign_flip_axis_2_incidence_mapping",
+      "passed": true,
+      "detail": "axis 2=1 maps to axis 2=-1"
+    }
+  ],
+  "baseline_plane_counts": {
+    "0:1": 9,
+    "0:-1": 9,
+    "1:1": 9,
+    "1:-1": 9,
+    "2:1": 9,
+    "2:-1": 9
+  },
+  "permutations_tested": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      0
+    ]
+  ],
+  "sign_flips_tested": [
+    0,
+    1,
+    2
+  ],
+  "claim_status": "NOT_EVALUATED",
+  "rh_status": "NOT_EVALUATED",
+  "note": "Finite data-level metamorphic checks only; not a proof of geometric invariance."
+}

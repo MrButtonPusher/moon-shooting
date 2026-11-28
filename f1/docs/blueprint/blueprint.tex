@@ -1,0 +1,82 @@
+% F1-Cube production blueprint — Phase 0 scoping.
+% Source formulation: docs/F1 Cube Formulation.txt
+% Governance: docs/adr/ADR-0003-adopt-blueprint-driven-f1-cube-scaffolding.md
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+
+\title{Blueprint for the $\mathbb{F}_1$-Cube Arithmetic Three-Fold}
+\author{F1-Cube Formalization Programme}
+\date{2026-11-28}
+
+\begin{document}
+\maketitle
+
+\section{Scope and status}
+
+This blueprint separates mathematical prose from Lean declarations. It is the authoritative
+dependency map for the F1-cube programme. Every definition and theorem is tagged with
+\verb|\lean{}|; every theorem additionally declares \verb|\uses{}|. A target that names a
+planned module is \emph{not} a proof: it becomes a resolved link only when the module and its
+attestation exist.
+
+\textbf{Phase 0 review}: complete for scoping. The objects below are specified, not proved.
+The equivalence theorem remains $\texttt{NOT\_EVALUATED}$, and no RH implication is asserted.
+
+\section{Affine perspective}
+
+\begin{definition}\label{def:affine-cube}
+The affine $\mathbb{F}_1$-cube is the triple product
+$\operatorname{Spec}\mathbb{Z}\times_{\mathbb{F}_1}\operatorname{Spec}\mathbb{Z}
+\times_{\mathbb{F}_1}\operatorname{Spec}\mathbb{Z}$, extending the two-dimensional
+construction already present in the repository.
+\lean{F1Cube/Arithmetic/SpecZProduct.lean}
+\end{definition}
+
+\section{Toric / polytope perspective}
+
+\begin{definition}\label{def:toric-cube}
+The toric model is the normal-fan model of the standard $3$-cube in $\mathbb{Z}^3$.
+Its rays issue from the central lattice point $(0,0,0)$ through the faces, edges, and
+vertices, supplying the combinatorial skeleton.
+\lean{F1Cube/Toric/NormalFan.lean}
+\end{definition}
+
+\section{Equivalence (open)}
+
+\begin{theorem}\label{thm:cube-equivalence}
+The arithmetic and toric constructions yield isomorphic objects in the $\mathbb{F}_1$
+framework, via structure-preserving maps between the two models.
+\lean{F1Cube/Equivalence/Cube.lean}
+\uses{def:affine-cube,def:toric-cube}
+\end{theorem}
+
+\section{Integration and foundations (open)}
+
+\begin{definition}\label{def:face-lattice}
+The boundary of the cube decomposes into $\mathbb{F}_1$-squares, and its face/edge/vertex
+lattice refines the square structure.
+\lean{F1Cube/Integration/Faces.lean}
+\uses{def:affine-cube,def:toric-cube}
+\end{definition}
+
+\begin{definition}\label{def:cycle-foundations}
+Foundational higher-cycle and motive operations are introduced without smuggling any
+conclusion into the definitions.
+\lean{F1Cube/Cycles/Fundamentals.lean}
+\uses{def:face-lattice}
+\end{definition}
+
+\section{Phase 0 smoke witness}
+
+\begin{theorem}\label{thm:smoke}
+The scaffolded cube layer builds under the pinned toolchain and exposes at least one
+axiom-clean kernel theorem.
+\lean{F1Cube/Smoke.lean}
+\end{theorem}
+
+\section{Build and dependency pins}
+
+Lean: \texttt{leanprover/lean4:v4.16.0}. UOR-Framework: \texttt{v0.5.2}. Auxiliary tool
+versions and digests are recorded in \texttt{tools.lock}. No Mathlib dependency is added.
+
+\end{document}

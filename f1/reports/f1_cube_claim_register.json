@@ -1,0 +1,96 @@
+{
+  "schema": "uor/f1-cube-claim-register/v1",
+  "generated": "2026-11-28",
+  "source_plan": "docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md",
+  "source_formulation": "docs/F1 Cube Formulation.txt",
+  "rh_status": "NOT_EVALUATED",
+  "policy": {
+    "universal_claim_requires": ["kernel_attestation", "axiom_audit", "adequacy_review"],
+    "finite_agreement_is_not_proof": true,
+    "accepted_adr_bodies_are_immutable": true,
+    "axiom_subset": ["propext", "Quot.sound"]
+  },
+  "claims": [
+    {
+      "id": "F1C-001",
+      "statement": "The arithmetic triple product Spec Z x_{F_1} Spec Z x_{F_1} Spec Z is formally defined.",
+      "basis": "FRONTIER",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0004",
+      "formal_module": "F1Cube/Arithmetic/SpecZProduct.lean",
+      "tests": [],
+      "attestation": null,
+      "falsifiers": ["definition collapses dimension", "universal property fails"]
+    },
+    {
+      "id": "F1C-002",
+      "statement": "The toric normal-fan model of the standard 3-cube in Z^3 is formally defined.",
+      "basis": "FRONTIER",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0004",
+      "formal_module": "F1Cube/Toric/NormalFan.lean",
+      "tests": [],
+      "attestation": null,
+      "falsifiers": ["fan is not the normal fan of the cube", "central-origin rays are not reproduced"]
+    },
+    {
+      "id": "F1C-003",
+      "statement": "The arithmetic and toric cube models are equivalent in the F1 framework.",
+      "basis": "FRONTIER",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0004",
+      "formal_module": "F1Cube/Equivalence/Cube.lean",
+      "tests": [],
+      "attestation": null,
+      "falsifiers": ["no structure-preserving bijection", "face lattice mismatch"]
+    },
+    {
+      "id": "F1C-004",
+      "statement": "The F1-cube boundary decomposes into F1-squares with a face, edge, and vertex lattice.",
+      "basis": "FRONTIER",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0005",
+      "formal_module": "F1Cube/Integration/Faces.lean",
+      "tests": [
+        "tests/f1_cube/test_boundary_decomposition.py",
+        "tests/f1_cube/test_metamorphic_axes.py"
+      ],
+      "attestation": null,
+      "falsifiers": ["boundary face count mismatch", "incidence lattice fails refinement"]
+    },
+    {
+      "id": "F1C-005",
+      "statement": "Foundational higher-cycle and motive operations are formalized without smuggling.",
+      "basis": "FRONTIER",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0005",
+      "formal_module": "F1Cube/Cycles/Fundamentals.lean",
+      "tests": [],
+      "attestation": null,
+      "falsifiers": ["operations depend on the target conclusion", "axiom gate fails"]
+    },
+    {
+      "id": "F1C-006",
+      "statement": "All F1-cube public theorems are axiom-clean under the repository gate.",
+      "basis": "MEASURED",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0006",
+      "formal_module": "F1Cube/",
+      "tests": ["scripts/honesty_audit.sh"],
+      "attestation": null,
+      "falsifiers": ["axiom audit fails", "F1Cube theorem is absent from audit coverage"],
+      "note": "MEASURED for the existing F1Square/ layer only; not yet evaluated for F1Cube/."
+    },
+    {
+      "id": "F1C-007",
+      "statement": "The F1-cube yields an implication for the Riemann Hypothesis.",
+      "basis": "FRONTIER",
+      "status": "NOT_EVALUATED",
+      "adr": "ADR-0002",
+      "formal_module": null,
+      "tests": [],
+      "attestation": null,
+      "falsifiers": ["no precise bridge theorem", "critical-line conclusion unproved"]
+    }
+  ]
+}

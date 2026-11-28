@@ -26,3 +26,8 @@ require uor from git
 lean_lib F1Square where
   -- Root module: `F1Square.lean` at the repository root (default srcDir ".").
   -- Keeps the seed's `UOR.Bridge.F1Square` namespace, extending the `UOR` library.
+
+@[default_target]
+lean_lib F1Cube where
+  -- Root module: `F1Cube.lean` at the repository root (default srcDir ".").
+  -- Phase 0 smoke witness only; planned modules are mapped in docs/blueprint/blueprint.tex.

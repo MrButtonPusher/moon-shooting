@@ -7,8 +7,29 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$SCRIPT_DIR"
 
 echo "======================================================================"
-echo " [PRE-COMMIT] F1 Square Formal Verification & Invariant Gate"
+echo " [PRE-COMMIT] F1 Formal Verification & Invariant Gate"
 echo "======================================================================"
+
+# ADR-0001 governance gate: append-only log, basis tags, attestations,
+# accepted-body hashes, and claim register must conform before commit.
+echo " [PRE-COMMIT] ADR conformance gate"
+python3 docs/adr/_governance/check_adr_log.py
+
+# ADR-0002 claim discipline: regenerate the phase-gate report so current
+# evidence state is always visible. Open gates are reported, not silently passed.
+echo " [PRE-COMMIT] Claim and phase-gate report"
+python3 docs/adr/_governance/check_phase_gates.py
+
+# ADR-0003 blueprint gate: lean targets must resolve or be declared planned,
+# uses labels must exist, and the dependency graph must be acyclic.
+echo " [PRE-COMMIT] Blueprint link gate"
+python3 scripts/check_blueprint.py
+
+# ADR-0005 data-level falsifier checks: fast tests over cube/face/cycle scaffolding.
+# These are advisory evidence checks, not proof of geometry or claim promotion.
+echo " [PRE-COMMIT] F1Cube boundary and metamorphic data tests"
+python3 tests/f1_cube/test_boundary_decomposition.py
+python3 tests/f1_cube/test_metamorphic_axes.py
 
 # 2-Turn Anti-Drift Recursion Gate Check
 AUDIT_COUNTER_FILE=".audit_turn_count"

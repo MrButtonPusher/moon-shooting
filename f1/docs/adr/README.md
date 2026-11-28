@@ -1,0 +1,59 @@
+# F₁-Cube Decision Log (ADR Index)
+
+This directory is the authoritative, append-only decision record for the production-grade F₁-cube programme. Accepted bodies are hash-locked in [`_governance/accepted_hashes.json`](_governance/accepted_hashes.json). Corrections require a new sequentially numbered ADR with `supersedes`.
+
+**Master plan:** [`docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md`](../PLAN-F1-CUBE-PRODUCTION-GRADE.md) · **Source formulation:** [`docs/F1 Cube Formulation.txt`](<../F1%20Cube%20Formulation.txt>) · **Template:** [`TEMPLATE.md`](TEMPLATE.md)
+
+## Status summary
+
+| Status | Count |
+| :--- | ---: |
+| Accepted | 5 |
+| Proposed | 2 |
+| Superseded | 0 |
+
+## Decision log
+
+| ADR | Title | Workstream | Gate | Status | LexLean module | Attestation | Test suite |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [0001](ADR-0001-adopt-append-only-verification-bound-adr-practice.md) | Adopt an append-only, verification-bound ADR practice for the F1-cube | F1-Cube | PDR | Accepted | `none` | `none` | `check_adr_log.py` |
+| [0002](ADR-0002-adopt-claim-discipline-and-phase-gates.md) | Adopt claim discipline and phase gates for the F1-cube | F1-Cube | PDR | Accepted | `none` | `none` | `check_adr_log.py`, claim register |
+| [0003](ADR-0003-adopt-blueprint-driven-f1-cube-scaffolding.md) | Adopt blueprint-driven F1-cube scaffolding with pinned dependencies | F1-Cube | P0 | Accepted | `none` | `none` | `check_adr_log.py`, smoke build |
+| [0004](ADR-0004-adopt-dual-arithmetic-toric-formulation.md) | Adopt a dual arithmetic-toric formulation with an attested F1-cube equivalence gate | F1-Cube | P1 | Proposed | `F1Cube/Equivalence/Cube.lean` | `none` | `test_equivalence.py`, `test_face_lattice.py` |
+| [0005](ADR-0005-adopt-staged-integration-from-f1-cube-to-f1-square.md) | Adopt staged integration from the F1-cube to the F1-square with axiom-hygienic cycle foundations | F1-Cube | P2 | Proposed | `F1Cube/Integration/Faces.lean` | `none` | `test_boundary_decomposition.py`, `test_metamorphic_axes.py` |
+| [0006](ADR-0006-adopt-sorry-free-dual-layer-ci.md) | Adopt sorry-free dual-layer CI and comprehensive testing for production hardening | F1-Cube | P3 | Accepted | `none` | `none` | `honesty_audit.sh`, `run_tests.py` |
+| [0007](ADR-0007-adopt-versioned-release-and-maintenance.md) | Adopt versioned releases, documentation-as-code, and long-term maintenance controls | F1-Cube | P4 | Accepted | `none` | `none` | Release evidence bundle |
+
+## Governance
+
+- [`_governance/provenance.md`](_governance/provenance.md) — basis taxonomy and evidence standards.
+- [`_governance/gates.md`](_governance/gates.md) — P0–P4 mathematical and software exit criteria.
+- [`_governance/RAID.md`](_governance/RAID.md) — risks, issues, assumptions, and dependencies.
+- [`_governance/accepted_hashes.json`](_governance/accepted_hashes.json) — accepted-body digests.
+- [`_governance/check_adr_log.py`](_governance/check_adr_log.py) — required ADR and claim conformance checker.
+- [`_governance/phase_gates.json`](_governance/phase_gates.json) — machine-readable P0–P4 exit requirements.
+- [`_governance/check_phase_gates.py`](_governance/check_phase_gates.py) — phase-gate evaluator and report generator.
+- [`reports/f1_cube/PHASE_GATES_LATEST.md`](../../reports/f1_cube/PHASE_GATES_LATEST.md) — generated current gate state.
+- [`docs/blueprint/blueprint.tex`](../blueprint/blueprint.tex) — Phase 0 mathematical blueprint.
+- [`scripts/check_blueprint.py`](../../scripts/check_blueprint.py) — blueprint `lean`/`uses` gate.
+- [`reviews/P1-adequacy.md`](../../reviews/P1-adequacy.md) — Phase 1 adequacy review (`NOT_EVALUATED`).
+- [`reviews/P2-adequacy.md`](../../reviews/P2-adequacy.md) — Phase 2 adequacy review (`NOT_EVALUATED`).
+- [`reports/f1_cube/0005-Faces-verify.md`](../../reports/f1_cube/0005-Faces-verify.md) — generated Phase 2 attestation.
+
+## Phase-to-ADR map
+
+| Phase | Primary ADR | State |
+| :--- | :--- | :--- |
+| Governance | 0001, 0002 | Accepted |
+| Phase 0 — Blueprint & Scoping | 0003 | Accepted policy; implementation evidence pending |
+| Phase 1 — Core Formulation | 0004 | Proposed; equivalence `NOT_EVALUATED` |
+| Phase 2 — Integration & Theorems | 0005 | Proposed; structural theorems `NOT_EVALUATED` |
+| Phase 3 — Production Hardening | 0006 | Accepted policy; gates pending implementation |
+| Phase 4 — Release & Maintenance | 0007 | Accepted policy; release pending P0–P3 |
+
+## Non-negotiable
+
+- No theorem-shaped ADR is accepted without an existing attestation report.
+- No accepted ADR body is edited in place.
+- The RH bridge remains `NOT_EVALUATED`; finite tests never prove RH.
+- The repository axiom subset `{propext, Quot.sound}` is never weakened.

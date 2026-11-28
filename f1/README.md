@@ -6,7 +6,7 @@
 
 **An open mathematical research program, not a proof of the Riemann Hypothesis.** This repository records the proposed F₁ intersection-theory construction, its formalized parts, and the outstanding mathematical dependencies.
 
-[Research problem](#the-problem-in-one-paragraph) · [Repository evidence](#what-is-in-this-repository) · [Claim discipline](#the-epistemic-convention) · [Build](#building) · [Citation](#citation) · [License](#license)
+[Research problem](#the-problem-in-one-paragraph) · [Repository evidence](#what-is-in-this-repository) · [Claim discipline](#the-epistemic-convention) · [Governance](docs/adr/README.md) · [Contributing](CONTRIBUTING.md) · [Build](#building) · [Citation](#citation) · [License](#license)
 
 [![CI](https://github.com/UOR-Foundation/f1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/f1/actions/workflows/ci.yml)
 

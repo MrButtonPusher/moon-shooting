@@ -1,0 +1,107 @@
+{
+  "schema": "uor/f1-cube-phase-gate-report/v1",
+  "source_config": "docs/adr/_governance/phase_gates.json",
+  "checked_at": "2026-11-28T15:52:58+00:00",
+  "close_rule": "A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.",
+  "rh_status": "NOT_EVALUATED",
+  "gates": [
+    {
+      "id": "P0",
+      "focus": "Blueprint & Scoping",
+      "adr": "ADR-0003",
+      "adr_status": "Accepted",
+      "state": "CLOSED",
+      "mathematical_total": 1,
+      "mathematical_present": 1,
+      "evidence_total": 3,
+      "evidence_present": 3,
+      "missing_mathematical": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "P1",
+      "focus": "Core Formulation",
+      "adr": "ADR-0004",
+      "adr_status": "Proposed",
+      "state": "BLOCKED_BY_ADR",
+      "mathematical_total": 4,
+      "mathematical_present": 4,
+      "evidence_total": 2,
+      "evidence_present": 2,
+      "missing_mathematical": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "P2",
+      "focus": "Integration & Theorems",
+      "adr": "ADR-0005",
+      "adr_status": "Proposed",
+      "state": "BLOCKED_BY_ADR",
+      "mathematical_total": 3,
+      "mathematical_present": 3,
+      "evidence_total": 2,
+      "evidence_present": 2,
+      "missing_mathematical": [],
+      "missing_evidence": []
+    },
+    {
+      "id": "P3",
+      "focus": "Production Hardening",
+      "adr": "ADR-0006",
+      "adr_status": "Accepted",
+      "state": "OPEN",
+      "mathematical_total": 1,
+      "mathematical_present": 1,
+      "evidence_total": 4,
+      "evidence_present": 2,
+      "missing_mathematical": [],
+      "missing_evidence": [
+        {
+          "id": "P3-E3",
+          "description": "Coverage threshold report",
+          "path": "reports/f1_cube/P3-coverage.json"
+        },
+        {
+          "id": "P3-E4",
+          "description": "Pre-commit timing report",
+          "path": "reports/f1_cube/P3-hook-timing.json"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "focus": "Release & Maintenance",
+      "adr": "ADR-0007",
+      "adr_status": "Accepted",
+      "state": "OPEN",
+      "mathematical_total": 3,
+      "mathematical_present": 1,
+      "evidence_total": 2,
+      "evidence_present": 0,
+      "missing_mathematical": [
+        {
+          "id": "P4-M1",
+          "description": "Formal conventions record",
+          "path": "CONVENTIONS.md"
+        },
+        {
+          "id": "P4-M3",
+          "description": "Deployed generated documentation entry point",
+          "path": "docs/blueprint/html/index.html"
+        }
+      ],
+      "missing_evidence": [
+        {
+          "id": "P4-E1",
+          "description": "Release evidence bundle",
+          "path": "reports/f1_cube/RELEASE_EVIDENCE.md"
+        },
+        {
+          "id": "P4-E2",
+          "description": "Dependency compatibility check",
+          "path": "reports/f1_cube/P4-dependency-check.json"
+        }
+      ]
+    }
+  ]
+}

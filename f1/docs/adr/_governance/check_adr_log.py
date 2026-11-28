@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Conformance checker for the F1-Cube ADR decision log.
+
+Validates:
+- ADR numbers are contiguous from 0001 and each ADR cites an existing source plan
+- every ADR has the mandatory sections
+- provenance summaries match inline basis tags
+- theorem-shaped ADRs are Proposed until an attestation exists
+- non-theorem ADRs are Accepted
+- accepted ADR bodies are hash-locked, with no stale manifest entries
+- the claim register has the exact ID set, valid statuses/bases, linked tests,
+  attested PROVED claims, and an RH bridge fixed at NOT_EVALUATED
+- ADR index and root README Markdown links resolve
+
+Usage: python3 docs/adr/_governance/check_adr_log.py
+Exit 0 = conformant, 1 = violations found.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+from urllib.parse import unquote
+
+ROOT = Path(__file__).resolve().parents[3]
+ADR_DIR = Path(__file__).resolve().parents[1]
+MANIFEST = ADR_DIR / "_governance" / "accepted_hashes.json"
+
+REQUIRED_SECTIONS = [
+    "## Status",
+    "## Provenance",
+    "## Context and Problem Statement",
+    "## Decision Drivers",
+    "## Considered Alternatives",
+    "## Decision",
+    "## Consequences",
+    "### Positive",
+    "### Negative",
+    "### Neutral",
+    "## Verification",
+    "## Promotion Criteria",
+    "## Links",
+    "## Supersedes / Superseded by",
+]
+
+BASES = ("MEASURED", "MODEL", "FRONTIER")
+CLAIM_BASES = set(BASES)
+CLAIM_STATUSES = {"NOT_EVALUATED", "PROVED", "TESTED", "OPEN", "RETRACTED"}
+CLAIM_FIELDS = (
+    "id",
+    "statement",
+    "basis",
+    "status",
+    "adr",
+    "formal_module",
+    "tests",
+    "attestation",
+    "falsifiers",
+)
+
+
+def field(text: str, name: str) -> str:
+    match = re.search(rf"^{re.escape(name)}: (.+)$", text, re.M)
+    if not match:
+        return ""
+    value = match.group(1).strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
+
+
+def basis_counts(text: str) -> tuple[str, str, str]:
+    body = "\n".join(
+        line for line in text.splitlines() if "Basis summary:" not in line
+    )
+    return tuple(
+        str(len(re.findall(rf"\[{basis}\]", body))) for basis in BASES
+    )
+
+
+def check_link(doc: Path, raw: str) -> str | None:
+    target = unquote(raw.split("#", 1)[0])
+    if not target or target.startswith(("http://", "https://", "#", "mailto:")):
+        return None
+    if target.startswith("file://"):
+        path = Path(target[7:])
+    else:
+        path = (doc.parent / target).resolve()
+    if not path.exists():
+        return f"{doc.relative_to(ROOT)}: broken link {raw}"
+    return None
+
+
+def check() -> list[str]:
+    errors: list[str] = []
+    files = sorted(ADR_DIR.glob("ADR-*.md"))
+    if not files:
+        return ["no ADR files found in docs/adr/"]
+
+    numbers: list[int] = []
+    for path in files:
+        number_match = re.match(r"ADR-(\d{4})-", path.stem)
+        if number_match:
+            numbers.append(int(number_match.group(1)))
+        else:
+            errors.append(f"{path.name}: malformed ADR filename")
+    if numbers and sorted(numbers) != list(range(1, len(numbers) + 1)):
+        errors.append(f"ADR numbering is not contiguous from 0001: {sorted(numbers)}")
+
+    accepted_hashes: dict[str, str] = {}
+    if MANIFEST.exists():
+        try:
+            accepted_hashes = json.loads(MANIFEST.read_text())
+        except Exception as exc:
+            errors.append(f"malformed accepted_hashes.json: {exc}")
+
+    for path in files:
+        text = path.read_text()
+        name = path.name
+
+        for section in REQUIRED_SECTIONS:
+            if section not in text:
+                errors.append(f"{name}: missing section {section}")
+
+        plan = field(text, "source_plan")
+        if not plan:
+            errors.append(f"{name}: missing source_plan")
+        elif not (ROOT / plan).exists():
+            errors.append(f"{name}: missing source_plan file {plan}")
+
+        actual = basis_counts(text)
+        summary_match = re.search(
+            r"Basis summary: `MEASURED: (\d+)`, `MODEL: (\d+)`, `FRONTIER: (\d+)`",
+            text,
+        )
+        if not summary_match:
+            errors.append(f"{name}: missing or malformed basis summary")
+        elif summary_match.groups() != actual:
+            errors.append(
+                f"{name}: basis summary {summary_match.groups()} != inline {actual}"
+            )
+
+        status = field(text, "status")
+        module = field(text, "lexlean_module")
+        attestation = field(text, "attestation")
+        theorem_shaped = module not in ("none", "")
+
+        if theorem_shaped:
+            number_match = re.match(r"ADR-(\d{4})-", path.stem)
+            number = number_match.group(1) if number_match else ""
+            expected_attestation = f"reports/f1_cube/{number}-{module.split('/')[-1].removesuffix('.lean')}-verify.json"
+            if status == "Accepted" and attestation == "none":
+                errors.append(
+                    f"{name}: theorem-shaped ADR accepted without {expected_attestation}"
+                )
+            if status == "Accepted" and not (ROOT / expected_attestation).exists():
+                errors.append(
+                    f"{name}: missing attestation file {expected_attestation}"
+                )
+        elif status != "Accepted":
+            errors.append(f"{name}: non-theorem ADR should be Accepted, got {status}")
+
+        if status in ("Accepted", "Deprecated", "Superseded") and name in accepted_hashes:
+            digest = hashlib.sha256(text.encode()).hexdigest()
+            if accepted_hashes[name] != digest:
+                errors.append(f"{name}: accepted ADR body changed since manifest lock")
+
+    accepted_names = {
+        path.name for path in files if field(path.read_text(), "status") == "Accepted"
+    }
+    for name in sorted(accepted_names - set(accepted_hashes)):
+        errors.append(f"{name}: accepted ADR missing from accepted_hashes.json")
+    for name in sorted(set(accepted_hashes) - accepted_names):
+        errors.append(f"{name}: stale accepted_hashes.json entry for non-accepted ADR")
+
+    register = ROOT / "reports" / "f1_cube_claim_register.json"
+    if not register.exists():
+        errors.append("missing reports/f1_cube_claim_register.json")
+    else:
+        try:
+            data = json.loads(register.read_text())
+            if data.get("schema") != "uor/f1-cube-claim-register/v1":
+                errors.append(f"unexpected claim register schema {data.get('schema')!r}")
+            if data.get("rh_status") != "NOT_EVALUATED":
+                errors.append(f"claim register rh_status={data.get('rh_status')!r}, expected NOT_EVALUATED")
+            claims = data.get("claims", [])
+            ids = [claim.get("id") for claim in claims]
+            expected_ids = [f"F1C-{number:03d}" for number in range(1, 8)]
+            if ids != expected_ids:
+                errors.append(f"claim register IDs {ids} != expected {expected_ids}")
+            for claim in claims:
+                claim_id = claim.get("id", "unknown")
+                for key in CLAIM_FIELDS:
+                    if key not in claim:
+                        errors.append(f"claim {claim_id}: missing field {key}")
+                if claim.get("basis") not in CLAIM_BASES:
+                    errors.append(f"claim {claim_id}: invalid basis {claim.get('basis')!r}")
+                if claim.get("status") not in CLAIM_STATUSES:
+                    errors.append(f"claim {claim_id}: invalid status {claim.get('status')!r}")
+                if not claim.get("adr"):
+                    errors.append(f"claim {claim_id}: missing ADR link")
+                for test in claim.get("tests", []):
+                    if not (ROOT / test).exists():
+                        errors.append(f"claim {claim_id}: missing test file {test}")
+                attestation = claim.get("attestation")
+                if attestation and not (ROOT / attestation).exists():
+                    errors.append(f"claim {claim_id}: missing attestation {attestation}")
+                if claim.get("status") == "PROVED" and not attestation:
+                    errors.append(f"claim {claim_id}: PROVED without attestation")
+                if claim.get("status") == "TESTED" and not claim.get("tests"):
+                    errors.append(f"claim {claim_id}: TESTED without test links")
+                if claim_id == "F1C-007" and claim.get("status") != "NOT_EVALUATED":
+                    errors.append("claim F1C-007 (RH bridge) must stay NOT_EVALUATED")
+                if claim_id == "F1C-007" and attestation:
+                    errors.append("claim F1C-007 (RH bridge) must not have an attestation")
+        except Exception as exc:
+            errors.append(f"malformed claim register: {exc}")
+
+    for doc in (ROOT / "README.md", ADR_DIR / "README.md"):
+        if not doc.exists():
+            continue
+        for angle, plain in re.findall(
+            r"\]\((?:<([^>]+)>|([^)]+\.md))\)", doc.read_text()
+        ):
+            violation = check_link(doc, angle or plain)
+            if violation:
+                errors.append(violation)
+
+    return errors
+
+
+if __name__ == "__main__":
+    violations = check()
+    for violation in violations:
+        print(f"FAIL: {violation}")
+    if violations:
+        raise SystemExit(1)
+    print(f"OK: {len(list(ADR_DIR.glob('ADR-*.md')))} ADRs conformant")

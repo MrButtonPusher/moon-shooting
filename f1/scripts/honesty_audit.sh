@@ -17,7 +17,7 @@ lake build
 #     in scripts/audit_axioms.lean. This makes the audit's "every theorem" invariant self-enforcing:
 #     a newly added (or renamed) theorem that is not audited fails CI, so coverage cannot silently
 #     drift and a `sorry` cannot hide in an un-audited leaf lemma.
-declared_all="$(grep -rhoE '^(theorem|lemma) [A-Za-z_][A-Za-z0-9_'"'"']*' F1Square.lean F1Square/ \
+declared_all="$(grep -rhoE '^(theorem|lemma) [A-Za-z_][A-Za-z0-9_'"'"']*' F1Square.lean F1Square/ F1Cube.lean F1Cube/ \
   | sed -E 's/^(theorem|lemma) //' | sort)"
 # The coverage check matches on the leaf (short) name, so it is only sound if leaf names are unique.
 # Guard that invariant: if two proof-layer theorems share a short name, fully-qualified auditing is

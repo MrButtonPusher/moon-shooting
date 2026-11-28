@@ -1,0 +1,70 @@
+# Contributing under ADR-0001
+
+This repository uses an **append-only, verification-bound decision log** at [`docs/adr/`](docs/adr/README.md). ADR-0001 is the governing process decision; this file is the contributor-facing summary, not a new decision.
+
+## Non-negotiable rules
+
+1. **Append only.** Never edit an accepted ADR body. Corrections require a new sequentially numbered ADR that declares `supersedes`. Accepted digests are locked in [`accepted_hashes.json`](docs/adr/_governance/accepted_hashes.json).
+2. **Use the template.** Start from [`TEMPLATE.md`](docs/adr/TEMPLATE.md) and keep all required sections.
+3. **Tag every substantive claim** as `[MEASURED]`, `[MODEL]`, or `[FRONTIER]`, and make the frontmatter `Basis summary` match the inline counts exactly.
+4. **Theorem-shaped ADRs stay `Proposed`** until `lexlean_module` is attested by an existing report named in `attestation`. Non-theorem ADRs are `Accepted`.
+5. **Keep RH open.** No ADR, test, or documentation change may assert a Riemann Hypothesis proof or promote a finite numerical check into a universal claim.
+6. **Keep the axiom gate strict.** Do not reintroduce `Classical.choice` or weaken the `{propext, Quot.sound}` subset enforced by [`scripts/honesty_audit.sh`](scripts/honesty_audit.sh).
+
+## Adding or correcting an ADR
+
+1. Copy `docs/adr/TEMPLATE.md` to `docs/adr/ADR-NNNN-short-title.md` using the next free number.
+2. Fill the frontmatter and all sections; add the record to [`docs/adr/README.md`](docs/adr/README.md) and update its status counts.
+3. If the ADR is accepted and non-theorem, add its SHA-256 to `accepted_hashes.json`:
+
+   ```sh
+   sha256sum docs/adr/ADR-NNNN-short-title.md
+   ```
+
+4. If the ADR supersedes an earlier one, set `supersedes` in the new record and `superseded_by` in the new record only; the old accepted body remains byte-identical.
+5. Run the governance gate locally and make sure CI runs it too:
+
+   ```sh
+   python3 docs/adr/_governance/check_adr_log.py
+   ```
+
+## Claim promotion and phase gates (ADR-0002)
+
+The machine-readable register is [`reports/f1_cube_claim_register.json`](reports/f1_cube_claim_register.json). It is the only place where claim status changes.
+
+| Status | Meaning | Required evidence |
+| :--- | :--- | :--- |
+| `NOT_EVALUATED` | No evidence yet; the default for frontier claims. | None. |
+| `OPEN` | Statement is precise and falsifiers are named, but unproved. | Falsifiers and linked ADR. |
+| `TESTED` | Executable checks exist. | At least one existing test path; finite checks only. |
+| `PROVED` | Kernel-attested theorem. | Existing attestation file, axiom audit, adequacy review. |
+| `RETRACTED` | Claim withdrawn or superseded. | New ADR or recorded evidence in `note`. |
+
+Rules:
+
+1. Never promote `[FRONTIER]` to `[MEASURED]` without a kernel attestation.
+2. `F1C-007` (RH bridge) is permanently `NOT_EVALUATED` unless a separate audited proof is supplied; the checker rejects any attestation on it.
+3. Every claim keeps an ADR link, a basis, named falsifiers, and `tests`/`attestation` fields even when empty or `null`.
+4. Adequacy reviews live in [`reviews/`](reviews/README.md) and use the [review template](reviews/ADEQUACY_REVIEW_TEMPLATE.md).
+
+Phase gates are defined in [`phase_gates.json`](docs/adr/_governance/phase_gates.json) and evaluated by:
+
+```sh
+python3 docs/adr/_governance/check_phase_gates.py
+python3 docs/adr/_governance/check_phase_gates.py --strict  # blocks on any open gate
+```
+
+A gate closes only when its governing ADR is `Accepted` **and** every mathematical and evidence artifact exists. Open gates are advisory in normal runs; `--strict` is for release checks.
+
+## Automated enforcement
+
+- **Pre-commit:** ADR conformance runs first, then the phase-gate report is regenerated, then the existing test and honesty gates run.
+- **CI:** `.github/workflows/ci.yml` runs both governance checks on every push and pull request.
+- **ADR checker scope:** numbering, source-plan links, required sections, basis counts, attestation bindings, accepted-body hashes, manifest freshness, claim IDs/statuses/bases, test and attestation paths, RH bridge lock, and README links.
+- **Gate checker scope:** ADR acceptance state plus every mathematical and evidence requirement listed in `phase_gates.json`; outputs paired `PHASE_GATES_LATEST.md` / `.json` reports.
+- **Blueprint checker scope:** every `\lean{}` target resolves or is a declared P1/P2 requirement, every `\uses{}` label exists, and the dependency graph is acyclic; outputs `P0-blueprint-links.md` / `.json`.
+- **F1Cube attestation:** CI regenerates `reports/f1_cube/0004-Cube-verify.json` from `scripts/audit_f1cube.lean`. It certifies axiom hygiene of asserted Phase 1 theorems only; it never asserts that `CubeEquivalenceStatement` is inhabited.
+- **F1Cube integration attestation:** CI regenerates `reports/f1_cube/0005-Faces-verify.json` from `scripts/audit_f1cube_integration.lean`. It certifies all public F1Cube theorems through Phase 2, but never asserts boundary decomposition, lattice refinement, or a cycle-to-RH implication.
+- **F1Cube data-level tests:** `tests/f1_cube/` checks counts, incidence, and metamorphic relabeling over scaffolding data. These are falsifier checks, not geometric proofs; generated reports keep all claims `NOT_EVALUATED`.
+
+A governance failure is blocking. Do not bypass it by editing accepted history or by deleting a failing check.

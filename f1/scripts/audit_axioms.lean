@@ -11,6 +11,7 @@ This file is NOT part of the `F1Square` library target; it is run directly via `
 -/
 
 import F1Square
+import F1Cube
 
 open UOR.Bridge.F1Square
 
@@ -11081,3 +11082,20 @@ open UOR.Bridge.F1Square
 #print axioms Square.le_add_of_sub_le_al
 #print axioms Square.akSeq_close_sched
 #print axioms Square.anchorKernelLimit_source_eq_neg_CoupledForm
+
+-- F1Cube Phase 0 smoke witness (ADR-0003): trivial kernel identity, no geometry.
+#print axioms UOR.Bridge.F1Cube.smoke_identity
+
+-- F1Cube Phase 1 scaffolding (ADR-0004): asserted interface theorems only.
+#print axioms UOR.Bridge.F1Cube.Arithmetic.f1c_arithmetic_axis_count
+#print axioms UOR.Bridge.F1Cube.Toric.f1c_toric_ray_count
+#print axioms UOR.Bridge.F1Cube.Equivalence.f1c_equivalence_bijective
+
+-- F1Cube Phase 2 integration and cycle foundations (ADR-0005): data-level scaffolding.
+#print axioms UOR.Bridge.F1Cube.Integration.f1c_boundary_face_count
+#print axioms UOR.Bridge.F1Cube.Integration.f1c_face_projection_preserves_coordinates
+#print axioms UOR.Bridge.F1Cube.Integration.f1c_vertex_on_face_example
+#print axioms UOR.Bridge.F1Cube.Integration.f1c_square_crux_stays_none
+#print axioms UOR.Bridge.F1Cube.Cycles.f1c_cycleAppend_assoc
+#print axioms UOR.Bridge.F1Cube.Cycles.f1c_cycleEmpty_left
+#print axioms UOR.Bridge.F1Cube.Cycles.f1c_cycleEmpty_right

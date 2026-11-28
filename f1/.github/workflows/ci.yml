@@ -16,15 +16,46 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Append-only governance gate: ADR sections, basis tags, theorem attestation
+      # bindings, accepted-body hashes, and Markdown links must all conform.
+      - name: ADR conformance gate
+        run: python3 docs/adr/_governance/check_adr_log.py
+
+      # ADR-0002 phase-gate report: claims and gate evidence are published with
+      # every verification run. Open gates are visible; claim promotion is
+      # enforced by the ADR conformance gate above.
+      - name: Claim and phase-gate report
+        run: python3 docs/adr/_governance/check_phase_gates.py
+
+      # ADR-0003 blueprint gate: verify \lean{} / \uses{} links and emit the P0 report.
+      - name: Blueprint link gate
+        run: python3 scripts/check_blueprint.py
+
       # Installs the toolchain from `lean-toolchain`, resolves the pinned `uor`
       # dependency from `lake-manifest.json`, and runs `lake build`.
       - name: Build Lean library
         uses: leanprover/lean-action@v1
         with:
-          build-args: "F1Square"
+          build-args: "F1Square F1Cube"
 
       # Mechanized-honesty gate: the genuine-proof layer must be axiom-clean —
       # no `sorry` (sorryAx), no `native_decide` (Lean.ofReduceBool), no stray axioms.
       # `#print axioms` is authoritative; see scripts/honesty_audit.sh.
       - name: Mechanized-honesty audit
         run: bash scripts/honesty_audit.sh
+
+      # ADR-0004: regenerate the F1Cube axiom attestation from kernel output.
+      # The report explicitly does not assert that an equivalence witness exists.
+      - name: F1Cube axiom attestation
+        run: python3 scripts/generate_f1cube_attestation.py
+
+      # ADR-0005: regenerate the Phase 2 integration attestation from kernel output.
+      # The report explicitly does not assert boundary decomposition, refinement, or RH.
+      - name: F1Cube integration attestation
+        run: python3 scripts/generate_f1cube_integration_attestation.py
+
+      # Data-level falsifier checks only; they never promote a claim to PROVED.
+      - name: F1Cube boundary and metamorphic tests
+        run: |
+          python3 tests/f1_cube/test_boundary_decomposition.py
+          python3 tests/f1_cube/test_metamorphic_axes.py

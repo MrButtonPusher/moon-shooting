@@ -1,0 +1,84 @@
+{
+  "schema": "uor/f1-cube-boundary-tests/v1",
+  "checked_at": "2026-11-28T15:53:04+00:00",
+  "status": "PASS",
+  "sources": {
+    "sha256:F1Cube/Toric/NormalFan.lean": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d",
+    "sha256:F1Cube/Integration/Faces.lean": "94680e34778511d958cc9c6c80a87043f2f0307a3381b8d62a3e31811d37533e",
+    "sha256:F1Cube/Cycles/Fundamentals.lean": "8e7ef938931593d4aac5c591537dbc7689d17e582ee46224c7d7d5e09e85d5e3"
+  },
+  "checks": [
+    {
+      "name": "toric_ray_block_found",
+      "passed": true,
+      "detail": "737 chars"
+    },
+    {
+      "name": "cube_face_block_found",
+      "passed": true,
+      "detail": "174 chars"
+    },
+    {
+      "name": "standard_cube_ray_counts",
+      "passed": true,
+      "detail": "{'face': 6, 'edge': 12, 'vertex': 8}"
+    },
+    {
+      "name": "standard_cube_ray_total",
+      "passed": true,
+      "detail": "26 rays"
+    },
+    {
+      "name": "cube_face_axis_counts",
+      "passed": true,
+      "detail": "{'XY': 2, 'XZ': 2, 'YZ': 2}"
+    },
+    {
+      "name": "cube_face_total",
+      "passed": true,
+      "detail": "6 faces"
+    },
+    {
+      "name": "face_plane_incidence_counts",
+      "passed": true,
+      "detail": "{'xy=1': 9, 'xy=-1': 9, 'xz=1': 9, 'xz=-1': 9, 'yz=1': 9, 'yz=-1': 9}"
+    },
+    {
+      "name": "cross_plane_count_parity",
+      "passed": true,
+      "detail": "all three axes have equal +/- incidence counts"
+    },
+    {
+      "name": "vertex_incidence_example",
+      "passed": true,
+      "detail": "vertex (1,1,1) is incident with xy=1 in the source data"
+    },
+    {
+      "name": "asserted_theorem_names_present",
+      "passed": true,
+      "detail": "missing=[]"
+    },
+    {
+      "name": "attestation_axiom_clean",
+      "passed": true,
+      "detail": "status=AXIOM_CLEAN, expected=7 theorems"
+    }
+  ],
+  "ray_counts": {
+    "face": 6,
+    "edge": 12,
+    "vertex": 8
+  },
+  "face_incidence_counts": {
+    "xy=1": 9,
+    "xy=-1": 9,
+    "xz=1": 9,
+    "xz=-1": 9,
+    "yz=1": 9,
+    "yz=-1": 9
+  },
+  "attestation_status": "AXIOM_CLEAN",
+  "claim_status": "NOT_EVALUATED",
+  "rh_status": "NOT_EVALUATED",
+  "note": "Finite data-level falsifier checks only; not a proof of boundary decomposition."
+}
