@@ -154,8 +154,8 @@
     {
       "key": "sha256:docs/adr/_governance/branch-protection.md",
       "path": "docs/adr/_governance/branch-protection.md",
-      "expected": "2cb4ed7bb414563bc1f27cf9692be2e59050adbfc54b8cb5fa39571f97be47d7",
-      "actual": "2cb4ed7bb414563bc1f27cf9692be2e59050adbfc54b8cb5fa39571f97be47d7",
+      "expected": "1dc297f1f4243551040bdb781b137a05322421dae96878913312028a5b05f323",
+      "actual": "1dc297f1f4243551040bdb781b137a05322421dae96878913312028a5b05f323",
       "status": "MATCH"
     },
     {

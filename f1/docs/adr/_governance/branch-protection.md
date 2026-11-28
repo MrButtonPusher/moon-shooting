@@ -1,14 +1,14 @@
 # Branch protection requirement
 
-**Applies to:** default branch `main` of `MrButtonPusher/moon-shooting`  
-**Status:** `CLOSED` (verified by authenticated GitHub API on 2026-11-28)  
+**Applies to:** default branch `main` of `PrimeMateriaCommons/moon-shooting` (formerly `MrButtonPusher/moon-shooting`; GitHub redirects the old name to the current one)  
+**Status:** `CLOSED` (verified by authenticated GitHub API on 2026-11-28 at the canonical repository path)  
 **CI check name:** `CI`  
 **Workflow location:** GitHub only discovers workflows at the repository root, so [`../../../../.github/workflows/ci.yml`](../../../../.github/workflows/ci.yml) mirrors the authoritative [`f1/.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) with `working-directory: f1` and `lake-package-directory: f1`. The mirror reports the required `CI` context without moving F₁ production out of `f1/`.  
-**Visibility decision:** public, chosen by the repository owner on 2026-11-28. The earlier `403 — Upgrade to GitHub Pro or make this repository public` is resolved; `gh api repos/MrButtonPusher/moon-shooting --jq '.private'` returns `false`. The tradeoff (publication of the formulation document, claim register, and governance record) was accepted explicitly.
+**Visibility decision:** public, chosen by the repository owner on 2026-11-28. The earlier `403 — Upgrade to GitHub Pro or make this repository public` is resolved; `gh api repos/PrimeMateriaCommons/moon-shooting --jq '.private'` returns `false`. The tradeoff (publication of the formulation document, claim register, and governance record) was accepted explicitly. The repository transfer to `PrimeMateriaCommons` occurred after that decision and does not change it.
 
 ## Verified server-side settings
 
-`gh api repos/MrButtonPusher/moon-shooting/branches/main/protection` returned HTTP 200 with:
+`gh api repos/PrimeMateriaCommons/moon-shooting/branches/main/protection` returned HTTP 200 with:
 
 | Setting | Verified value |
 | :--- | :--- |

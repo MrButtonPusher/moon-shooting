@@ -25,7 +25,7 @@
     "sha256:FORBIDDEN_AXIOMS.md": "1a0fe810fbf2fb45baf914bf58a206a9b9add6a3d345c6b57aea07cc0b66ee4d",
     "sha256:NON_GOALS.md": "130bd53ad3a80d584516a0a3c0c6d68efc81f5b16184157e3797016593e1c90f",
     "sha256:docs/adr/README.md": "deeeba3f36d6c507aea6b2c6fd9f0e54055e8060e6f5e431abdc5b4b4565965f",
-    "sha256:docs/adr/_governance/branch-protection.md": "2cb4ed7bb414563bc1f27cf9692be2e59050adbfc54b8cb5fa39571f97be47d7",
+    "sha256:docs/adr/_governance/branch-protection.md": "1dc297f1f4243551040bdb781b137a05322421dae96878913312028a5b05f323",
     "sha256:docs/adr/_governance/check_adr_log.py": "38246697dede5fa86d664c2ddeb17b958d8d11c430061c5c9b2875cd4c24f7d9",
     "sha256:docs/adr/_governance/check_phase_gates.py": "de769b875118c3decaba0ea632fb602fc73dfd02657e089bee99f685e6a2aff9",
     "sha256:docs/adr/_governance/check_tools_lock.py": "1080cf71f215b6d6593c4aa7937157dd61da3fcc87d34f298b45ecaec5366160",
