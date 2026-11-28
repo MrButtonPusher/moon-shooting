@@ -8,5 +8,8 @@ ADR-0002 requires an adequacy review before any blueprint intention is promoted 
 | :--- | :--- | :--- |
 | P1 | [`P1-adequacy.md`](P1-adequacy.md) | Arithmetic and toric cube definitions and the equivalence statement. |
 | P2 | [`P2-adequacy.md`](P2-adequacy.md) | Face/edge/vertex lattice and foundational cycle operations. |
+| Governance | [`VOTE-ADR-0008.md`](VOTE-ADR-0008.md) | Joint registered-reviewer acceptance record for the ADR-0006 scope amendment. |
 
 Use [`ADEQUACY_REVIEW_TEMPLATE.md`](ADEQUACY_REVIEW_TEMPLATE.md) for new reviews. A review must name the claim ID, the Lean declarations inspected, the intended object, the hypothesis mapping, any known gap, and an explicit verdict. A missing review keeps its gate open even if the Lean code builds.
+
+ADR acceptance votes use [`_governance/voting.md`](../docs/adr/_governance/voting.md), not the adequacy template. A vote is valid only with signatures from both registered reviewers and a signed acceptance commit.

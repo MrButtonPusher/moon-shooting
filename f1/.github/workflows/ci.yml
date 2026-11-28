@@ -15,6 +15,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      # Signed gate tags are the compensating control for unavailable branch
+      # protection. Import the public half of the pinned reviewer registry.
+      - name: Import reviewer public keys
+        run: |
+          command -v gpg >/dev/null
+          git fetch --tags --force --quiet
+          gpg --batch --import governance/reviewer-keys.asc
 
       # Append-only governance gate: ADR sections, basis tags, theorem attestation
       # bindings, accepted-body hashes, and Markdown links must all conform.
@@ -25,6 +36,21 @@ jobs:
       # A change to any of them requires a new ADR and a same-change tools.lock update.
       - name: Tools lock verification
         run: python3 docs/adr/_governance/check_tools_lock.py
+
+      # Governance negative tests: fail-closed signature verification, strict
+      # OPEN-vs-BLOCKED semantics, non-ancestor tag rejection, deterministic
+      # bootstrap timestamp. Each uses a temporary tree and mutates nothing.
+      - name: Governance rule tests
+        run: |
+          python3 tests/governance/test_gpg_fail_closed.py
+          python3 tests/governance/test_strict_gate_semantics.py
+          python3 tests/governance/test_tag_chain_ancestry.py
+          python3 tests/governance/test_bootstrap_timestamp.py
+
+      # Signed-tag ancestry is checked on every run. Missing GPG or a missing
+      # required tag is a failure; only the post-vote tag is optional.
+      - name: Signed gate-tag chain check
+        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --optional p1-p2-closure
 
       # ADR-0002 phase-gate report: claims and gate evidence are published with
       # every verification run. Open gates are visible; claim promotion is

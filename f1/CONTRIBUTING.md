@@ -15,7 +15,7 @@ This repository uses an **append-only, verification-bound decision log** at [`do
 
 ## Governance authorization
 
-The CI/honesty/test wiring in this repository is implementation of the already-`Accepted` non-theorem decisions **ADR-0006** (dual-layer CI, axiom hygiene, comprehensive testing) and **ADR-0007** (versioned release and maintenance controls). It is not a new decision and is not implementation-before-acceptance. No accepted ADR body has been edited to record it; this section is the contributor-facing map.
+The CI/honesty/test wiring in this repository is implementation of the already-`Accepted` non-theorem decisions **ADR-0006** (dual-layer CI, axiom hygiene, comprehensive testing) and **ADR-0007** (versioned release and maintenance controls). The later governance, policy, reviewer-registry, claim-schema, and tag-chain artifacts are explicitly cited by **ADR-0008**, which amends ADR-0006's scope without editing its accepted body. It is therefore implementation under accepted decisions, not implementation-before-acceptance. No accepted ADR body has been edited; this section is the contributor-facing map.
 
 ## Adding or correcting an ADR
 
@@ -59,17 +59,21 @@ Phase gates are defined in [`phase_gates.json`](docs/adr/_governance/phase_gates
 
 ```sh
 python3 docs/adr/_governance/check_phase_gates.py
-python3 docs/adr/_governance/check_phase_gates.py --strict  # blocks on any open gate
+python3 docs/adr/_governance/check_phase_gates.py --strict  # blocks only on governance-blocked gates
 ```
 
-A gate closes only when its governing ADR is `Accepted` **and** every mathematical and evidence artifact exists. Open gates are advisory in normal runs; `--strict` is for release checks.
+A gate closes only when its governing ADR is `Accepted` **and** every mathematical and evidence artifact exists. `OPEN` is an explicit not-yet-started state: it warns under `--strict` but does not fail. Only `BLOCKED_BY_ADR` and `BLOCKED_BY_OTHER` fail strict mode. This keeps P3/P4 `OPEN` visible without making them look non-compliant after P1/P2 acceptance.
 
 ## Automated enforcement
 
 - **Pre-commit:** ADR conformance runs first, then the phase-gate report is regenerated, then the existing test and honesty gates run.
 - **CI:** `.github/workflows/ci.yml` runs the governance checks, the Lean builds, the honesty audit, both attestations, and the P2 data tests on every push and pull request.
-- **Tools lock:** `check_tools_lock.py` verifies every pinned file digest. Changing a pinned policy, checker, or audit script requires a new ADR and a same-change `tools.lock` update.
-- **Deterministic artifacts:** generators use `SOURCE_DATE_EPOCH` when set and otherwise the `tools.lock` generated date; every generator therefore behaves identically in pre-commit and CI without extra env setup. CI regenerates reports and fails on `git diff --exit-code -- reports/ tools.lock`, plus a `git status --porcelain` check scoped only to `reports/` and `tools.lock`, so committed reports must be byte-identical to regenerated output without failing on unrelated scratch files.
+- **Tools lock:** `check_tools_lock.py` verifies every pinned file digest. Changing a pinned policy, checker, audit script, reviewer registry, or public-key bundle requires a new ADR and a same-change `tools.lock` update. `REVIEWERS.md` and `governance/reviewer-keys.asc` are mandatory lock entries.
+- **Fail-closed claim promotion:** non-`NOT_EVALUATED` claims require a registered reviewer, a SHA-256-bound dated record, and a detached signature verified by `gpg` against that reviewer's registered fingerprint. Missing `gpg` is a CI failure, not a skip.
+- **Signed-tag chain:** CI fetches all tags, imports the pinned reviewer public keys, and runs `scripts/check_gate_tag_chain.py`. A required tag must exist, be annotated, have a verified reviewer signature, and point to an ancestor of HEAD. A non-ancestor tag fails even before signature checking.
+- **Governance rule tests:** `tests/governance/` negative-tests missing-GPG promotion, strict `OPEN` semantics, non-ancestor tags, and deterministic bootstrap timestamps. They run in both pre-commit and CI.
+- **Voting:** acceptance votes follow [`voting.md`](docs/adr/_governance/voting.md): two registered reviewers sign records, the acceptance commit and `accepted_hashes.json` land together, and a new signed tag extends the chain.
+- **Deterministic artifacts:** generators use `SOURCE_DATE_EPOCH` when set. Otherwise they read the `generated` field from the **committed** [`tools.lock`](tools.lock), so a fresh checkout is stable without extra env setup; a true bootstrap with no lock uses the fixed epoch `1970-01-01T00:00:00+00:00`. Pre-commit and CI use the same fallback. CI regenerates reports and fails on `git diff --exit-code -- reports/ tools.lock`, plus a `git status --porcelain` check scoped only to `reports/` and `tools.lock`, so committed reports must be byte-identical to regenerated output without failing on unrelated scratch files. `tests/governance/test_bootstrap_timestamp.py` proves all three paths.
 - **ADR checker scope:** numbering, source-plan links, required sections, basis counts, attestation bindings, accepted-body hashes, manifest freshness, claim IDs/statuses/bases, test and attestation paths, RH bridge lock, and README links.
 - **Gate checker scope:** ADR acceptance state plus every mathematical and evidence requirement listed in `phase_gates.json`; outputs paired `PHASE_GATES_LATEST.md` / `.json` reports.
 - **Blueprint checker scope:** every `\lean{}` target resolves or is a declared P1/P2 requirement, every `\uses{}` label exists, and the dependency graph is acyclic; outputs `P0-blueprint-links.md` / `.json`.

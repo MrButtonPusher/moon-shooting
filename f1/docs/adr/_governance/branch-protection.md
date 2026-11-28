@@ -9,7 +9,7 @@
 The pre-commit hook is a courtesy fast loop. The merge gate is the hosting platform's branch protection, which must require:
 
 - a pull request before merging;
-- the `CI` status check to pass, including ADR conformance, tools-lock verification, blueprint links, both Lean builds, the honesty audit, both attestations, the P2 tests, forbidden-marker check, and the byte-identical generated-artifact diff;
+- the `CI` status check to pass, including ADR conformance, tools-lock verification, governance rule tests, signed-tag chain verification, blueprint links, both Lean builds, the honesty audit, both attestations, the P2 tests, forbidden-marker check, and the byte-identical generated-artifact diff;
 - branches to be up to date before merging;
 - dismissal of stale approvals after new commits;
 - no direct pushes to `main`;
@@ -28,7 +28,9 @@ Until that external check succeeds and shows the required rules, branch protecti
 The generated-artifact diff check catches **forward drift** in the current tree. It does not detect a force-push that rewrites attestation history. The compensating control is a signed tag at each gate closure:
 
 - `p2-scaffold-closure` is signed on the commit that contains this governance wiring and all generated reports.
-- The signing key is `0DF0F0CBBCA15DF6`, registered in [`REVIEWERS.md`](../../REVIEWERS.md).
-- A force-push or history rewrite invalidates the tag or removes it; downstream phases must reference the tag's commit SHA before beginning.
+- The signing key is `0DF0F0CBBCA15DF6`, registered in [`REVIEWERS.md`](../../REVIEWERS.md); CI imports the pinned public bundle from [`governance/reviewer-keys.asc`](../../governance/reviewer-keys.asc).
+- CI fetches all tags and runs `scripts/check_gate_tag_chain.py` on every run. The tag must exist, be an annotated tag object, carry a verified signature from the registered gate-closure key, and point to a commit that is an ancestor of HEAD.
+- A force-push that drops or rewrites the tag fails the chain; a non-ancestor tag is rejected before signature checking. `tests/governance/test_tag_chain_ancestry.py` proves the negative case.
+- The post-vote tag `p1-p2-closure` is optional until acceptance and becomes checked by the same rule once present.
 
 This is **not** equivalent to server-side branch protection. It is a detection mechanism for history rewrite, and the residual risk stays explicitly `OPEN`.

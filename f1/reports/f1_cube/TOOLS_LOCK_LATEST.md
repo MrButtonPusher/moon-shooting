@@ -21,25 +21,37 @@
 | `FORBIDDEN_AXIOMS.md` | `MATCH` |
 | `NON_GOALS.md` | `MATCH` |
 | `REVIEWERS.md` | `MATCH` |
+| `docs/adr/ADR-0008-amend-adr-0006-governance-wiring-scope.md` | `MATCH` |
 | `docs/adr/README.md` | `MATCH` |
 | `docs/adr/_governance/branch-protection.md` | `MATCH` |
 | `docs/adr/_governance/check_adr_log.py` | `MATCH` |
 | `docs/adr/_governance/check_phase_gates.py` | `MATCH` |
 | `docs/adr/_governance/check_tools_lock.py` | `MATCH` |
 | `docs/adr/_governance/claim-register-schema.md` | `MATCH` |
+| `docs/adr/_governance/voting.md` | `MATCH` |
+| `governance/reviewer-keys.asc` | `MATCH` |
 | `lake-manifest.json` | `MATCH` |
 | `lean-toolchain` | `MATCH` |
+| `reviews/README.md` | `MATCH` |
+| `reviews/VOTE-ADR-0008.md` | `MATCH` |
+| `reviews/VOTE-ADR-0008.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0008.md.72F87038689194E2.asc` | `MATCH` |
 | `scripts/audit_axioms.lean` | `MATCH` |
 | `scripts/audit_f1cube.lean` | `MATCH` |
 | `scripts/audit_f1cube_integration.lean` | `MATCH` |
 | `scripts/check_blueprint.py` | `MATCH` |
 | `scripts/check_forbidden_markers.py` | `MATCH` |
+| `scripts/check_gate_tag_chain.py` | `MATCH` |
 | `scripts/check_propext_scope.py` | `MATCH` |
 | `scripts/generate_f1cube_attestation.py` | `MATCH` |
 | `scripts/generate_f1cube_integration_attestation.py` | `MATCH` |
 | `scripts/honesty_audit.sh` | `MATCH` |
 | `tests/f1_cube/test_boundary_decomposition.py` | `MATCH` |
 | `tests/f1_cube/test_metamorphic_axes.py` | `MATCH` |
+| `tests/governance/test_bootstrap_timestamp.py` | `MATCH` |
+| `tests/governance/test_gpg_fail_closed.py` | `MATCH` |
+| `tests/governance/test_strict_gate_semantics.py` | `MATCH` |
+| `tests/governance/test_tag_chain_ancestry.py` | `MATCH` |
 
 ## Errors
 

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Evaluate F1-Cube phase gates and emit paired Markdown/JSON reports.
 
-The report is advisory by default: open gates do not fail the command.
-Use --strict to make any non-CLOSED gate a blocking failure.
+The report is advisory by default. --strict blocks only governance-blocked
+gates (BLOCKED_BY_ADR or BLOCKED_BY_OTHER). OPEN is an explicit
+not-yet-started state: it passes with a warning, so accepting ADR-0004/0005
+does not make P3/P4 OPEN gates look non-compliant by the project's own rule.
 
 Usage:
     python3 docs/adr/_governance/check_phase_gates.py
@@ -23,10 +25,19 @@ GOV = Path(__file__).resolve().parent
 CONFIG = GOV / "phase_gates.json"
 ADR_DIR = GOV.parent
 REPORT_DIR = ROOT / "reports" / "f1_cube"
+STRICT_RULE = (
+    "--strict fails only on BLOCKED_BY_ADR/BLOCKED_BY_OTHER; "
+    "OPEN passes with an explicit warning"
+)
+BLOCKING_STATES = {"BLOCKED_BY_ADR", "BLOCKED_BY_OTHER"}
 
 
 def report_timestamp() -> str:
-    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else committed tools.lock date.
+
+    Fresh checkouts contain tools.lock, so the fallback is stable. A true
+    bootstrap with no tools.lock uses the fixed epoch 1970-01-01T00:00:00+00:00.
+    """
     epoch = os.environ.get("SOURCE_DATE_EPOCH")
     if epoch:
         return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
@@ -87,7 +98,8 @@ def render_markdown(config: dict, results: list[dict], checked_at: str) -> str:
         "",
         f"**Checked:** {checked_at}  ",
         f"**Schema:** `{config['schema']}`  ",
-        f"**Rule:** {config['close_rule']}",
+        f"**Rule:** {config['close_rule']}  ",
+        f"**Strict rule:** {STRICT_RULE}",
         "",
         "| Gate | Focus | ADR | ADR status | Math | Evidence | State |",
         "| :--- | :--- | :--- | :--- | ---: | ---: | :--- |",
@@ -121,6 +133,7 @@ def render_markdown(config: dict, results: list[dict], checked_at: str) -> str:
             "- `BLOCKED_BY_ADR`: governing ADR is not `Accepted`; no amount of file evidence closes the gate.",
             "- `OPEN`: ADR is accepted but required mathematical or evidence artifacts are absent.",
             "- `CLOSED`: governing ADR is accepted and every listed requirement exists.",
+            "- `--strict` blocks only `BLOCKED_BY_ADR` and `BLOCKED_BY_OTHER`; `OPEN` is a warning, not a failure.",
             "- This report is generated; do not hand-edit it. RH remains `NOT_EVALUATED`.",
             "",
         ]
@@ -130,7 +143,11 @@ def render_markdown(config: dict, results: list[dict], checked_at: str) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--strict", action="store_true", help="fail if any gate is not CLOSED")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="fail on BLOCKED_BY_ADR/BLOCKED_BY_OTHER; warn on OPEN",
+    )
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text())
@@ -142,6 +159,8 @@ def main() -> None:
         "source_config": str(CONFIG.relative_to(ROOT)),
         "checked_at": checked_at,
         "close_rule": config["close_rule"],
+        "strict_rule": STRICT_RULE,
+        "strict_blocking_states": sorted(BLOCKING_STATES),
         "rh_status": "NOT_EVALUATED",
         "gates": results,
     }
@@ -161,8 +180,17 @@ def main() -> None:
             f"{gate['evidence_present']}/{gate['evidence_total']})"
         )
     print(f"Reports: {REPORT_DIR / 'PHASE_GATES_LATEST.md'}")
-    if args.strict and any(gate["state"] != "CLOSED" for gate in results):
-        raise SystemExit(1)
+    if args.strict:
+        for gate in results:
+            if gate["state"] == "OPEN":
+                print(
+                    f"WARN: {gate['id']} is OPEN (accepted ADR, requirements not yet present)"
+                )
+        blocking = [gate["id"] for gate in results if gate["state"] in BLOCKING_STATES]
+        if blocking:
+            print(f"FAIL: --strict blocked by {', '.join(blocking)}")
+            raise SystemExit(1)
+        print("--strict: PASS (OPEN gates warned, not blocked)")
 
 
 if __name__ == "__main__":

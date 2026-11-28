@@ -2,7 +2,8 @@
 
 **Checked:** 2026-11-28T00:00:00+00:00  
 **Schema:** `uor/f1-cube-phase-gates/v1`  
-**Rule:** A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.
+**Rule:** A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.  
+**Strict rule:** --strict fails only on BLOCKED_BY_ADR/BLOCKED_BY_OTHER; OPEN passes with an explicit warning
 
 | Gate | Focus | ADR | ADR status | Math | Evidence | State |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- |
@@ -29,4 +30,5 @@
 - `BLOCKED_BY_ADR`: governing ADR is not `Accepted`; no amount of file evidence closes the gate.
 - `OPEN`: ADR is accepted but required mathematical or evidence artifacts are absent.
 - `CLOSED`: governing ADR is accepted and every listed requirement exists.
+- `--strict` blocks only `BLOCKED_BY_ADR` and `BLOCKED_BY_OTHER`; `OPEN` is a warning, not a failure.
 - This report is generated; do not hand-edit it. RH remains `NOT_EVALUATED`.

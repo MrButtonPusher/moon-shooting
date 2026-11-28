@@ -10,6 +10,9 @@ Validates:
 - accepted ADR bodies are hash-locked, with no stale manifest entries
 - the claim register has the exact ID set, valid statuses/bases, linked tests,
   attested PROVED claims, and an RH bridge fixed at NOT_EVALUATED
+- any non-NOT_EVALUATED claim has a registered reviewer, a SHA-256-bound record,
+  and a detached signature successfully verified by that reviewer's GPG key;
+  GPG absence is a failure, never a skip
 - ADR index and root README Markdown links resolve
 
 Usage: python3 docs/adr/_governance/check_adr_log.py
@@ -107,16 +110,58 @@ def check_link(doc: Path, raw: str) -> str | None:
     return None
 
 
-def reviewer_registry() -> dict[str, str]:
-    """Map reviewer identity -> key ID from the versioned REVIEWERS.md registry."""
+def reviewer_registry() -> dict[str, tuple[str, str]]:
+    """Map reviewer identity -> (key ID, fingerprint) from REVIEWERS.md."""
     if not REGISTRY.exists():
         return {}
-    registry: dict[str, str] = {}
-    for identity, key_id in re.findall(
-        r"^\|\s*([^|]+?)\s*\|\s*`([0-9A-Fa-f]+)`\s*\|", REGISTRY.read_text(), re.M
+    registry: dict[str, tuple[str, str]] = {}
+    pattern = (
+        r"^\|\s*([^|]+?)\s*\|\s*`([0-9A-Fa-f]+)`\s*\|\s*`([0-9A-Fa-f]+)`\s*\|"
+    )
+    for identity, key_id, fingerprint in re.findall(
+        pattern, REGISTRY.read_text(), re.M
     ):
-        registry[identity.strip()] = key_id.upper()
+        registry[identity.strip()] = (key_id.upper(), fingerprint.upper())
     return registry
+
+
+def verify_detached_signature(
+    signature: Path, record: Path, expected_fingerprint: str
+) -> tuple[bool, str]:
+    """Fail-closed signature verification bound to the registered reviewer key."""
+    gpg = shutil.which("gpg")
+    if not gpg:
+        return False, "GPG unavailable; non-NOT_EVALUATED claims require successful verification"
+    if not expected_fingerprint:
+        return False, "reviewer has no registered fingerprint"
+    try:
+        proc = subprocess.run(
+            [
+                gpg,
+                "--status-fd",
+                "1",
+                "--batch",
+                "--no-tty",
+                "--verify",
+                str(signature),
+                str(record),
+            ],
+            capture_output=True,
+            text=True,
+        )
+    except OSError as exc:
+        return False, f"GPG verification could not run: {exc}"
+    fingerprints = {
+        value.upper()
+        for value in re.findall(
+            r"^\[GNUPG:\] VALIDSIG ([0-9A-Fa-f]+)", proc.stdout, re.M
+        )
+    }
+    if proc.returncode != 0:
+        return False, "detached signature verification failed"
+    if expected_fingerprint not in fingerprints:
+        return False, "detached signature was not made by the registered reviewer key"
+    return True, ""
 
 
 def check() -> list[str]:
@@ -212,6 +257,15 @@ def check() -> list[str]:
             if data.get("rh_status") != "NOT_EVALUATED":
                 errors.append(f"claim register rh_status={data.get('rh_status')!r}, expected NOT_EVALUATED")
             claims = data.get("claims", [])
+            needs_gpg = any(
+                claim.get("evaluation_status") not in (None, "NOT_EVALUATED")
+                or claim.get("status") not in (None, "NOT_EVALUATED")
+                for claim in claims
+            )
+            if needs_gpg and not shutil.which("gpg"):
+                errors.append(
+                    "GPG unavailable: non-NOT_EVALUATED claim evaluations cannot fail open"
+                )
             ids = [claim.get("id") for claim in claims]
             expected_ids = [f"F1C-{number:03d}" for number in range(1, 8)]
             if ids != expected_ids:
@@ -289,7 +343,7 @@ def check() -> list[str]:
                         errors.append(
                             f"claim {claim_id}: reviewer {reviewer!r} is not in REVIEWERS.md"
                         )
-                    elif not reviewer_key or reviewer_key.upper() != registry[reviewer]:
+                    elif not reviewer_key or reviewer_key.upper() != registry[reviewer][0]:
                         errors.append(
                             f"claim {claim_id}: reviewer_key_id does not match REVIEWERS.md for {reviewer!r}"
                         )
@@ -323,16 +377,13 @@ def check() -> list[str]:
                         errors.append(
                             f"claim {claim_id}: missing evaluation_record_signature {signature!r}"
                         )
-                    elif record and (ROOT / record).exists() and shutil.which("gpg"):
-                        verified = subprocess.run(
-                            ["gpg", "--verify", str(ROOT / signature), str(ROOT / record)],
-                            capture_output=True,
-                            text=True,
+                    elif record and (ROOT / record).exists():
+                        expected_fingerprint = registry.get(reviewer, ("", ""))[1]
+                        verified, reason = verify_detached_signature(
+                            ROOT / signature, ROOT / record, expected_fingerprint
                         )
-                        if verified.returncode != 0:
-                            errors.append(
-                                f"claim {claim_id}: detached signature verification failed"
-                            )
+                        if not verified:
+                            errors.append(f"claim {claim_id}: {reason}")
 
                     if claim_id in GAP_LOCKED_CLAIMS:
                         if not gap_closure or not (ROOT / gap_closure).exists():

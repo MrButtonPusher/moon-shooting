@@ -3,6 +3,11 @@
   "source_config": "docs/adr/_governance/phase_gates.json",
   "checked_at": "2026-11-28T00:00:00+00:00",
   "close_rule": "A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.",
+  "strict_rule": "--strict fails only on BLOCKED_BY_ADR/BLOCKED_BY_OTHER; OPEN passes with an explicit warning",
+  "strict_blocking_states": [
+    "BLOCKED_BY_ADR",
+    "BLOCKED_BY_OTHER"
+  ],
   "rh_status": "NOT_EVALUATED",
   "gates": [
     {

@@ -33,6 +33,15 @@ python3 docs/adr/_governance/check_tools_lock.py
 echo " [PRE-COMMIT] Forbidden marker check"
 python3 scripts/check_forbidden_markers.py
 
+# Governance rule tests: fail-closed signatures, strict OPEN semantics, tag
+# ancestry, and deterministic bootstrap. The positive signed-tag chain check
+# runs in CI, where reviewer keys and all tags are fetched explicitly.
+echo " [PRE-COMMIT] Governance rule tests"
+python3 tests/governance/test_gpg_fail_closed.py
+python3 tests/governance/test_strict_gate_semantics.py
+python3 tests/governance/test_tag_chain_ancestry.py
+python3 tests/governance/test_bootstrap_timestamp.py
+
 # ADR-0005 data-level falsifier checks: fast tests over cube/face/cycle scaffolding.
 # These are advisory evidence checks, not proof of geometry or claim promotion.
 echo " [PRE-COMMIT] F1Cube boundary and metamorphic data tests"

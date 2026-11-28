@@ -8,7 +8,7 @@ This directory is the authoritative, append-only decision record for the product
 
 | Status | Count |
 | :--- | ---: |
-| Accepted | 5 |
+| Accepted | 6 |
 | Proposed | 2 |
 | Superseded | 0 |
 
@@ -23,6 +23,7 @@ This directory is the authoritative, append-only decision record for the product
 | [0005](ADR-0005-adopt-staged-integration-from-f1-cube-to-f1-square.md) | Adopt staged integration from the F1-cube to the F1-square with axiom-hygienic cycle foundations | F1-Cube | P2 | Proposed | `F1Cube/Integration/Faces.lean` | `none` | `test_boundary_decomposition.py`, `test_metamorphic_axes.py` |
 | [0006](ADR-0006-adopt-sorry-free-dual-layer-ci.md) | Adopt sorry-free dual-layer CI and comprehensive testing for production hardening | F1-Cube | P3 | Accepted | `none` | `none` | `honesty_audit.sh`, `run_tests.py` |
 | [0007](ADR-0007-adopt-versioned-release-and-maintenance.md) | Adopt versioned releases, documentation-as-code, and long-term maintenance controls | F1-Cube | P4 | Accepted | `none` | `none` | Release evidence bundle |
+| [0008](ADR-0008-amend-adr-0006-governance-wiring-scope.md) | Amend ADR-0006 to name governance and trust wiring in scope | F1-Cube | P3 | Accepted | `none` | `none` | `tests/governance/` |
 
 ## Governance
 
@@ -35,7 +36,11 @@ This directory is the authoritative, append-only decision record for the product
 - [`_governance/check_phase_gates.py`](_governance/check_phase_gates.py) — phase-gate evaluator and report generator.
 - [`_governance/check_tools_lock.py`](_governance/check_tools_lock.py) — mandatory digest verifier for audited tools and policies.
 - [`_governance/claim-register-schema.md`](_governance/claim-register-schema.md) — typed claim schema; evidence links never promote claims.
-- [`_governance/branch-protection.md`](_governance/branch-protection.md) — external merge-gate requirement (not verifiable from the working tree).
+- [`_governance/branch-protection.md`](_governance/branch-protection.md) — external merge-gate requirement, currently OPEN with signed-tag mitigation.
+- [`_governance/voting.md`](_governance/voting.md) — signed, tagged ADR acceptance procedure and quorum.
+- [`../../governance/reviewer-keys.asc`](../../governance/reviewer-keys.asc) — pinned public keys for the reviewer trust registry.
+- [`../../scripts/check_gate_tag_chain.py`](../../scripts/check_gate_tag_chain.py) — signed gate-tag existence, signature, and ancestry verifier.
+- [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, and deterministic bootstrap.
 - [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.
 - [`REVIEWERS.md`](../../REVIEWERS.md) — reviewer key registry for signed evaluation records and gate-closure tags.
 - [`NON_GOALS.md`](../../NON_GOALS.md) — binding boundaries that gates cannot expand.
@@ -50,7 +55,7 @@ This directory is the authoritative, append-only decision record for the product
 
 | Phase | Primary ADR | State |
 | :--- | :--- | :--- |
-| Governance | 0001, 0002 | Accepted |
+| Governance | 0001, 0002, 0008 | Accepted |
 | Phase 0 — Blueprint & Scoping | 0003 | Accepted policy; implementation evidence pending |
 | Phase 1 — Core Formulation | 0004 | Proposed; equivalence `NOT_EVALUATED` |
 | Phase 2 — Integration & Theorems | 0005 | Proposed; structural theorems `NOT_EVALUATED` |
