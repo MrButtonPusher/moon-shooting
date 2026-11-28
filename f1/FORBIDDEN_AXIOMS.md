@@ -1,6 +1,6 @@
 # Forbidden axioms and smuggling markers
 
-**Policy version:** `1.1.0`  
+**Policy version:** `1.2.0`  
 **Date:** 2026-11-28  
 **Scope:** all Lean sources in `F1Square.lean`, `F1Square/`, `F1Cube.lean`, `F1Cube/`, and the F1Cube audit files.  
 **Enforcement:** `scripts/check_forbidden_markers.py`, called by `scripts/honesty_audit.sh`, and the `#print axioms` gate in that same script.
@@ -74,10 +74,16 @@ A passing test, attestation, or finite computation never promotes a claim. Claim
 
 The following fully-qualified theorem names are the **only** declarations permitted to depend on `[propext]` without `Quot.sound`. Any other `[propext]`-only result fails `scripts/check_propext_scope.py`, which reads this section verbatim. Stale entries also fail, so the enumeration cannot drift.
 
+**Expected P3 growth:** GAP-1 and GAP-2 introduce new constructions (face strata, order maps, boundary decompositions). Quotient-backed datatypes remain baseline-allowed, but a new theorem may land in the narrower `[propext]`-only class. Every such addition is a **reviewed policy change under §5**: a new sequentially numbered ADR, an explicit fully-qualified name here, and a synchronized `tools.lock` update in the same change. It is never a convenience edit made to make an audit pass. A gap-closure record does not authorize an allowlist entry by itself.
+
 ```text
 UOR.Bridge.F1Cube.Cycles.f1c_cycleAppend_assoc
 UOR.Bridge.F1Cube.Cycles.f1c_cycleEmpty_left
 UOR.Bridge.F1Cube.Cycles.f1c_cycleEmpty_right
+UOR.Bridge.F1Cube.Refinement.cubeLe_antisymm
+UOR.Bridge.F1Cube.Refinement.f1c_face_lattice_refines_square
+UOR.Bridge.F1Cube.Refinement.projection_rank_monotone
+UOR.Bridge.F1Cube.Refinement.squareLe_antisymm
 UOR.Bridge.F1Square.Analysis.Fsum_num_nonneg
 UOR.Bridge.F1Square.Analysis.LipS_num_nonneg
 UOR.Bridge.F1Square.Analysis.LxQ_num_nonneg
@@ -186,4 +192,4 @@ UOR.Bridge.F1Square.Square.two_le_two_pow
 UOR.Bridge.F1Square.Template.int_sq_eq_zero
 ```
 
-Count: 109 theorem names. This list is pinned by SHA-256 in `tools.lock` through this policy file.
+Count: 113 theorem names. This list is pinned by SHA-256 in `tools.lock` through this policy file. The four GAP-1 names were added by ADR-0009.

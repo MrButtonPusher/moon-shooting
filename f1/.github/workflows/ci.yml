@@ -19,7 +19,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      # Signed gate tags are the compensating control for unavailable branch
+      # Signed gate tags are a history-rewrite detector alongside active branch
       # protection. Import the public half of the pinned reviewer registry.
       - name: Import reviewer public keys
         run: |
@@ -38,25 +38,32 @@ jobs:
         run: python3 docs/adr/_governance/check_tools_lock.py
 
       # Governance negative tests: fail-closed signature verification, strict
-      # OPEN-vs-BLOCKED semantics, non-ancestor tag rejection, deterministic
-      # bootstrap timestamp. Each uses a temporary tree and mutates nothing.
+      # OPEN-vs-BLOCKED semantics, ancestry-based tag acceptance/rejection,
+      # deterministic bootstrap timestamp, and no cached attestation without
+      # lake. Each uses a temporary tree and mutates nothing.
       - name: Governance rule tests
         run: |
           python3 tests/governance/test_gpg_fail_closed.py
           python3 tests/governance/test_strict_gate_semantics.py
           python3 tests/governance/test_tag_chain_ancestry.py
           python3 tests/governance/test_bootstrap_timestamp.py
+          python3 tests/governance/test_no_cached_attestation_without_lake.py
 
       # Vote records bind SHA-256 sidecars to detached signatures from every
       # active reviewer key. Missing GPG or a missing sidecar is a failure.
       - name: Vote-record hash and signature check
         run: python3 scripts/check_vote_records.py
 
+      # Gap closures reuse the vote-record hash/signature machinery and add
+      # gap-specific theorem, attestation, dependency, and verdict checks.
+      - name: Gap-closure record check
+        run: python3 scripts/check_gap_closures.py
+
       # Signed gate tags are checked on every run. Missing GPG or a missing
-      # required tag is a failure; only the post-vote tag is optional. The
-      # bootstrap alias is required so the tag chain matches voting.md.
+      # required tag is a failure. The bootstrap alias and the post-vote tag are
+      # both required so the chain matches the post-vote rule in voting.md.
       - name: Signed gate-tag chain check
-        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --optional p1-p2-closure
+        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --require p1-p2-closure
 
       # ADR-0002 phase-gate report: claims and gate evidence are published with
       # every verification run. Open gates are visible; claim promotion is
@@ -90,6 +97,12 @@ jobs:
       # The report explicitly does not assert boundary decomposition, refinement, or RH.
       - name: F1Cube integration attestation
         run: python3 scripts/generate_f1cube_integration_attestation.py
+
+      # GAP-1: regenerate the lattice-refinement axiom attestation from kernel output.
+      # This attests the proved refinement theorem only; it does not close the gap,
+      # prove boundary decomposition, or promote a claim.
+      - name: F1Cube GAP-1 refinement attestation
+        run: python3 scripts/generate_gap1_attestation.py
 
       # Data-level falsifier checks only; they never promote a claim to PROVED.
       - name: F1Cube boundary and metamorphic tests

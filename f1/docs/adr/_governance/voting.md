@@ -18,6 +18,7 @@ An ADR acceptance is not valid because a report says it happened. It is valid on
 - Quorum is **2 of 2** for acceptance of theorem-shaped ADRs. Partial or self-asserted consent is not acceptance.
 - A vote is a dated Markdown record in `reviews/` with a detached `.asc` signature made by that voter's registered key. A JSON name field is not a vote.
 - The two reviewer signatures are carried as signed vote records in the same acceptance commit. A Git commit carries a single commit signature, so the acceptance commit itself is signed by the designated release key `0DF0F0CBBCA15DF6`; the second voter's consent is its committed detached signature, not a second commit signature.
+- **Trust model:** GPG trust status (`U`, `T`, `F`, …) is **not** part of the acceptance criterion. The criterion is a valid signature from a fingerprint pinned in [`REVIEWERS.md`](../../REVIEWERS.md). A locally trusted but unpinned key never counts; an untrusted-but-valid pinned key always counts. This is why a fresh public-only keyring reports `U` and still passes.
 
 ## Pre-vote preconditions
 

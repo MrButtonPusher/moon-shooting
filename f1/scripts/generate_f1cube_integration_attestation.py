@@ -15,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -74,7 +75,14 @@ def parse(output: str) -> list[dict]:
     return theorems
 
 
+def require_lake() -> None:
+    """Fail closed: an attestation must come from the kernel, never cached output."""
+    if shutil.which("lake") is None:
+        raise SystemExit("FAIL: lake is unavailable; attestation cannot fall back to cached output")
+
+
 def main() -> None:
+    require_lake()
     proc = subprocess.run(
         ["lake", "env", "lean", "--tstack=16000000", str(AUDIT.relative_to(ROOT))],
         cwd=ROOT,

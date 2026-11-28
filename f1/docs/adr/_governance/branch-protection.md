@@ -1,36 +1,38 @@
 # Branch protection requirement
 
 **Applies to:** default branch `main` of `MrButtonPusher/moon-shooting`  
-**Status:** `OPEN — mitigated by signed gate-closure tags`  
+**Status:** `CLOSED` (verified by authenticated GitHub API on 2026-11-28)  
 **CI check name:** `CI`  
-**Mitigation:** signed tag `p2-scaffold-closure`, key `0DF0F0CBBCA15DF6` ([`REVIEWERS.md`](../../REVIEWERS.md))  
-**Verification attempted:** 2026-11-28 with authenticated `gh api repos/MrButtonPusher/moon-shooting/branches/main/protection`; response `403` — “Upgrade to GitHub Pro or make this repository public to enable this feature.”
+**Visibility decision:** public, chosen by the repository owner on 2026-11-28. The earlier `403 — Upgrade to GitHub Pro or make this repository public` is resolved; `gh api repos/MrButtonPusher/moon-shooting --jq '.private'` returns `false`. The tradeoff (publication of the formulation document, claim register, and governance record) was accepted explicitly.
 
-The pre-commit hook is a courtesy fast loop. The merge gate is the hosting platform's branch protection, which must require:
+## Verified server-side settings
 
-- a pull request before merging;
-- the `CI` status check to pass, including ADR conformance, tools-lock verification, governance rule tests, signed-tag chain verification, blueprint links, both Lean builds, the honesty audit, both attestations, the P2 tests, forbidden-marker check, and the byte-identical generated-artifact diff;
-- branches to be up to date before merging;
-- dismissal of stale approvals after new commits;
-- no direct pushes to `main`;
-- force pushes and branch deletion blocked, including for administrators.
+`gh api repos/MrButtonPusher/moon-shooting/branches/main/protection` returned HTTP 200 with:
 
-Local tooling can publish and check the required workflow, but it cannot attest to hosting settings. The read-only API check above was attempted and is blocked by the hosting plan, so the settings cannot be attested from this environment. Re-run the following with an account/plan that can read protection settings:
+| Setting | Verified value |
+| :--- | :--- |
+| `required_status_checks.strict` | `true` (branches must be up to date) |
+| `required_status_checks.contexts` | `["CI"]` |
+| `required_pull_request_reviews` | present; `dismiss_stale_reviews: true`, `required_approving_review_count: 0` |
+| `enforce_admins.enabled` | `true` |
+| `required_linear_history.enabled` | `true` |
+| `allow_force_pushes.enabled` | `false` |
+| `allow_deletions.enabled` | `false` |
 
-```sh
-gh api repos/MrButtonPusher/moon-shooting/branches/main/protection
-```
+The approving-review count is zero because GitHub does not allow self-approval and this repository currently has one authenticated maintainer identity; a pull request is still mandatory, and stale-review dismissal is active. If a second GitHub identity is added, raise this count to at least one in the same change that records the reviewer.
 
-Until that external check succeeds and shows the required rules, branch protection remains an open operational control. Do not describe pre-commit or CI as the merge guarantee in the meantime.
+The `CI` context covers ADR conformance, tools-lock verification, the governance negative tests, gap-closure verification, vote-record and tag-chain verification, blueprint links, both Lean builds, the honesty audit, both P2 attestations, the P2 tests, generated-artifact byte-identity, and the forbidden-marker gate. The pre-commit hook remains a courtesy fast loop, not the merge guarantee.
+
+## Residual: server-side required signatures
+
+`PUT /branches/main/protection/required_signatures` returns 404 on this plan, and the protection payload reports `required_signatures.enabled: false`. Server-side signature enforcement is therefore **not claimed**. The signature policy is stated explicitly in [`voting.md`](voting.md): acceptance requires a valid signature from a fingerprint pinned in [`REVIEWERS.md`](../../REVIEWERS.md), and GPG web-of-trust status is not part of the criterion. The acceptance commit is signed, every vote record carries detached signatures from all active reviewers, and the clean-clone public-only replay verifies all of them.
 
 ## Compensating control: signed gate-closure tags
 
 The generated-artifact diff check catches **forward drift** in the current tree. It does not detect a force-push that rewrites attestation history. The compensating control is a signed tag at each gate closure:
 
-- `p2-scaffold-closure` is signed on the commit that contains this governance wiring and all generated reports.
+- `p2-scaffold-closure`, `adr-0008-scope-acceptance`, and `p1-p2-closure` are annotated tags; all three are pushed and verified remotely.
 - The signing key is `0DF0F0CBBCA15DF6`, registered in [`REVIEWERS.md`](../../REVIEWERS.md); CI imports the pinned public bundle from [`governance/reviewer-keys.asc`](../../governance/reviewer-keys.asc).
-- CI fetches all tags and runs `scripts/check_gate_tag_chain.py` on every run. The tag must exist, be an annotated tag object, carry a verified signature from the registered gate-closure key, and point to a commit that is an ancestor of HEAD.
-- A force-push that drops or rewrites the tag fails the chain; a non-ancestor tag is rejected before signature checking. `tests/governance/test_tag_chain_ancestry.py` proves the negative case.
-- The post-vote tag `p1-p2-closure` is optional until acceptance and becomes checked by the same rule once present.
+- CI runs `scripts/check_gate_tag_chain.py` on every run. A tag must exist, be annotated, carry a verified signature from the registered key, and point to a commit that is an ancestor of HEAD. `tests/governance/test_tag_chain_ancestry.py` proves both directions: a non-ancestor is rejected, and an ancestor that is not equal to HEAD is accepted by the ancestry check.
 
-This is **not** equivalent to server-side branch protection. It is a detection mechanism for history rewrite, and the residual risk stays explicitly `OPEN`.
+With server-side protection now active, the tag chain is a history-rewrite detector in depth, not the only control. Force-push and deletion are independently blocked by GitHub.

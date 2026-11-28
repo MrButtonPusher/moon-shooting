@@ -8,7 +8,7 @@ This directory is the authoritative, append-only decision record for the product
 
 | Status | Count |
 | :--- | ---: |
-| Accepted | 8 |
+| Accepted | 9 |
 | Proposed | 0 |
 | Superseded | 0 |
 
@@ -24,6 +24,7 @@ This directory is the authoritative, append-only decision record for the product
 | [0006](ADR-0006-adopt-sorry-free-dual-layer-ci.md) | Adopt sorry-free dual-layer CI and comprehensive testing for production hardening | F1-Cube | P3 | Accepted | `none` | `none` | `honesty_audit.sh`, `run_tests.py` |
 | [0007](ADR-0007-adopt-versioned-release-and-maintenance.md) | Adopt versioned releases, documentation-as-code, and long-term maintenance controls | F1-Cube | P4 | Accepted | `none` | `none` | Release evidence bundle |
 | [0008](ADR-0008-amend-adr-0006-governance-wiring-scope.md) | Amend ADR-0006 to name governance and trust wiring in scope | F1-Cube | P3 | Accepted | `none` | `none` | `tests/governance/` |
+| [0009](ADR-0009-enumerate-gap1-propext-scope.md) | Enumerate the GAP-1 propext-only theorems in the axiom policy | F1-Cube | P3 | Accepted | `none` | `none` | `check_propext_scope.py` |
 
 ## Governance
 
@@ -36,12 +37,15 @@ This directory is the authoritative, append-only decision record for the product
 - [`_governance/check_phase_gates.py`](_governance/check_phase_gates.py) — phase-gate evaluator and report generator.
 - [`_governance/check_tools_lock.py`](_governance/check_tools_lock.py) — mandatory digest verifier for audited tools and policies.
 - [`_governance/claim-register-schema.md`](_governance/claim-register-schema.md) — typed claim schema; evidence links never promote claims.
-- [`_governance/branch-protection.md`](_governance/branch-protection.md) — external merge-gate requirement, currently OPEN with signed-tag mitigation.
+- [`_governance/branch-protection.md`](_governance/branch-protection.md) — external merge-gate requirement, CLOSED and verified by GitHub API; signed-tag chain retained as a rewrite detector.
 - [`_governance/voting.md`](_governance/voting.md) — signed, tagged ADR acceptance procedure and quorum.
 - [`../../governance/reviewer-keys.asc`](../../governance/reviewer-keys.asc) — pinned public keys for the reviewer trust registry.
 - [`../../scripts/check_gate_tag_chain.py`](../../scripts/check_gate_tag_chain.py) — signed gate-tag existence, signature, and ancestry verifier.
 - [`../../scripts/check_vote_records.py`](../../scripts/check_vote_records.py) — vote-record SHA-256 sidecar and detached-signature verifier.
-- [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, and deterministic bootstrap.
+- [`../../scripts/check_gap_closures.py`](../../scripts/check_gap_closures.py) — signed gap-closure verifier with theorem, attestation, and dependency checks.
+- [`_governance/gap-closure.md`](_governance/gap-closure.md) — gap-closure record format.
+- [`_governance/gap-1-design.md`](_governance/gap-1-design.md) — GAP-1 statement fixed before Lean work.
+- [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, deterministic bootstrap, and no cached attestation without lake.
 - [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.
 - [`REVIEWERS.md`](../../REVIEWERS.md) — reviewer key registry for signed evaluation records and gate-closure tags.
 - [`NON_GOALS.md`](../../NON_GOALS.md) — binding boundaries that gates cannot expand.
@@ -49,6 +53,7 @@ This directory is the authoritative, append-only decision record for the product
 - [`docs/blueprint/blueprint.tex`](../blueprint/blueprint.tex) — Phase 0 mathematical blueprint.
 - [`scripts/check_blueprint.py`](../../scripts/check_blueprint.py) — blueprint `lean`/`uses` gate.
 - [`../../reviews/VOTE-ADR-0004-0005.md`](../../reviews/VOTE-ADR-0004-0005.md) — joint registered-reviewer vote record for the P1/P2 acceptance.
+- [`../../reviews/VOTE-ADR-0009.md`](../../reviews/VOTE-ADR-0009.md) — joint registered-reviewer vote record for the GAP-1 axiom-scope amendment.
 - [`reviews/P1-adequacy.md`](../../reviews/P1-adequacy.md) — Phase 1 adequacy review (`NOT_EVALUATED`).
 - [`reviews/P2-adequacy.md`](../../reviews/P2-adequacy.md) — Phase 2 adequacy review (`NOT_EVALUATED`).
 - [`reports/f1_cube/0005-Faces-verify.md`](../../reports/f1_cube/0005-Faces-verify.md) — generated Phase 2 attestation.
@@ -57,7 +62,7 @@ This directory is the authoritative, append-only decision record for the product
 
 | Phase | Primary ADR | State |
 | :--- | :--- | :--- |
-| Governance | 0001, 0002, 0008 | Accepted |
+| Governance | 0001, 0002, 0008, 0009 | Accepted |
 | Phase 0 — Blueprint & Scoping | 0003 | Accepted policy; implementation evidence pending |
 | Phase 1 — Core Formulation | 0004 | Accepted re-scoped scaffold; equivalence `NOT_EVALUATED` |
 | Phase 2 — Integration & Theorems | 0005 | Accepted scaffold; structural theorems `NOT_EVALUATED` |

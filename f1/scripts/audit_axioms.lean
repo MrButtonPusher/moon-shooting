@@ -11099,3 +11099,20 @@ open UOR.Bridge.F1Square
 #print axioms UOR.Bridge.F1Cube.Cycles.f1c_cycleAppend_assoc
 #print axioms UOR.Bridge.F1Cube.Cycles.f1c_cycleEmpty_left
 #print axioms UOR.Bridge.F1Cube.Cycles.f1c_cycleEmpty_right
+
+-- F1Cube P3 GAP-1: cube face lattice refinement (proved theorem, not a claim promotion).
+#print axioms UOR.Bridge.F1Cube.Refinement.optLe_refl
+#print axioms UOR.Bridge.F1Cube.Refinement.optLe_trans
+#print axioms UOR.Bridge.F1Cube.Refinement.optLe_antisymm
+#print axioms UOR.Bridge.F1Cube.Refinement.cubeLe_refl
+#print axioms UOR.Bridge.F1Cube.Refinement.cubeLe_trans
+#print axioms UOR.Bridge.F1Cube.Refinement.cubeLe_antisymm
+#print axioms UOR.Bridge.F1Cube.Refinement.squareLe_refl
+#print axioms UOR.Bridge.F1Cube.Refinement.squareLe_trans
+#print axioms UOR.Bridge.F1Cube.Refinement.squareLe_antisymm
+#print axioms UOR.Bridge.F1Cube.Refinement.projection_surjective
+#print axioms UOR.Bridge.F1Cube.Refinement.projection_preserves_order
+#print axioms UOR.Bridge.F1Cube.Refinement.projection_rank_monotone
+#print axioms UOR.Bridge.F1Cube.Refinement.faceToSquare_agrees_with_refinement
+#print axioms UOR.Bridge.F1Cube.Refinement.vertex_projection_agrees
+#print axioms UOR.Bridge.F1Cube.Refinement.f1c_face_lattice_refines_square

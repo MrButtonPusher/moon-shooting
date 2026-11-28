@@ -39,11 +39,15 @@ python3 scripts/check_forbidden_markers.py
 echo " [PRE-COMMIT] Vote-record hash and signature check"
 python3 scripts/check_vote_records.py
 
+echo " [PRE-COMMIT] Gap-closure record check"
+python3 scripts/check_gap_closures.py
+
 echo " [PRE-COMMIT] Governance rule tests"
 python3 tests/governance/test_gpg_fail_closed.py
 python3 tests/governance/test_strict_gate_semantics.py
 python3 tests/governance/test_tag_chain_ancestry.py
 python3 tests/governance/test_bootstrap_timestamp.py
+python3 tests/governance/test_no_cached_attestation_without_lake.py
 
 # ADR-0005 data-level falsifier checks: fast tests over cube/face/cycle scaffolding.
 # These are advisory evidence checks, not proof of geometry or claim promotion.
