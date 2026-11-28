@@ -119,8 +119,8 @@
     {
       "key": "sha256:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "expected": "c91b84498107aefbeb13c392501542d2935864cfe312d334e2e77b43c2b0c2ee",
-      "actual": "c91b84498107aefbeb13c392501542d2935864cfe312d334e2e77b43c2b0c2ee",
+      "expected": "85f6d70110379103ee794b9292f52ed9329bdb426d3618951a8168ac7237ea05",
+      "actual": "85f6d70110379103ee794b9292f52ed9329bdb426d3618951a8168ac7237ea05",
       "status": "MATCH"
     },
     {
@@ -147,8 +147,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "315d8896c7bcb46aed3a9ebae08d7164daf34060051b2f9e4ec6882d6bba38ab",
-      "actual": "315d8896c7bcb46aed3a9ebae08d7164daf34060051b2f9e4ec6882d6bba38ab",
+      "expected": "5106fc9c1c8777deb4c30cf051eadaa19e2fb96bebae9af36f29f74629245ab8",
+      "actual": "5106fc9c1c8777deb4c30cf051eadaa19e2fb96bebae9af36f29f74629245ab8",
       "status": "MATCH"
     },
     {
@@ -189,8 +189,36 @@
     {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "5c44b42f3eef32cdf351d779f60ea52255f46da8a98f8fd6cb06132c584279a9",
-      "actual": "5c44b42f3eef32cdf351d779f60ea52255f46da8a98f8fd6cb06132c584279a9",
+      "expected": "02514f62f082d24dd13939b25a0663295ff1d3f6b968b9e8dd45142b7239357a",
+      "actual": "02514f62f082d24dd13939b25a0663295ff1d3f6b968b9e8dd45142b7239357a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0004-0005.md",
+      "path": "reviews/VOTE-ADR-0004-0005.md",
+      "expected": "f041984e08dc43aa6c5e1ef22107e3777938e7a454cce7326b3bba96c293ca55",
+      "actual": "f041984e08dc43aa6c5e1ef22107e3777938e7a454cce7326b3bba96c293ca55",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0004-0005.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/VOTE-ADR-0004-0005.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "900848088f852024466a8ce805091719ea985fbf16297b4f2c615bb714348108",
+      "actual": "900848088f852024466a8ce805091719ea985fbf16297b4f2c615bb714348108",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0004-0005.md.72F87038689194E2.asc",
+      "path": "reviews/VOTE-ADR-0004-0005.md.72F87038689194E2.asc",
+      "expected": "2d1556c63376f71aeaa267889f660d57ec5cb1500f6f289d3890b03845c5519d",
+      "actual": "2d1556c63376f71aeaa267889f660d57ec5cb1500f6f289d3890b03845c5519d",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0004-0005.md.sha256",
+      "path": "reviews/VOTE-ADR-0004-0005.md.sha256",
+      "expected": "7fc5e6ee3df8f118ab569384a36427a082ed9063233be2f1fd8083e61135f10f",
+      "actual": "7fc5e6ee3df8f118ab569384a36427a082ed9063233be2f1fd8083e61135f10f",
       "status": "MATCH"
     },
     {

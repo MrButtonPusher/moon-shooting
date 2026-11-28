@@ -8,8 +8,8 @@
 | Gate | Focus | ADR | ADR status | Math | Evidence | State |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- |
 | P0 | Blueprint & Scoping | ADR-0003 | Accepted | 1/1 | 3/3 | `CLOSED` |
-| P1 | Core Formulation | ADR-0004 | Proposed | 4/4 | 2/2 | `BLOCKED_BY_ADR` |
-| P2 | Integration & Theorems | ADR-0005 | Proposed | 3/3 | 2/2 | `BLOCKED_BY_ADR` |
+| P1 | Core Formulation | ADR-0004 | Accepted | 4/4 | 2/2 | `CLOSED` |
+| P2 | Integration & Theorems | ADR-0005 | Accepted | 3/3 | 2/2 | `CLOSED` |
 | P3 | Production Hardening | ADR-0006 | Accepted | 1/1 | 2/4 | `OPEN` |
 | P4 | Release & Maintenance | ADR-0007 | Accepted | 1/3 | 0/2 | `OPEN` |
 

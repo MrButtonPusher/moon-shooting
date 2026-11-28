@@ -8,8 +8,8 @@ This directory is the authoritative, append-only decision record for the product
 
 | Status | Count |
 | :--- | ---: |
-| Accepted | 6 |
-| Proposed | 2 |
+| Accepted | 8 |
+| Proposed | 0 |
 | Superseded | 0 |
 
 ## Decision log
@@ -19,8 +19,8 @@ This directory is the authoritative, append-only decision record for the product
 | [0001](ADR-0001-adopt-append-only-verification-bound-adr-practice.md) | Adopt an append-only, verification-bound ADR practice for the F1-cube | F1-Cube | PDR | Accepted | `none` | `none` | `check_adr_log.py` |
 | [0002](ADR-0002-adopt-claim-discipline-and-phase-gates.md) | Adopt claim discipline and phase gates for the F1-cube | F1-Cube | PDR | Accepted | `none` | `none` | `check_adr_log.py`, claim register |
 | [0003](ADR-0003-adopt-blueprint-driven-f1-cube-scaffolding.md) | Adopt blueprint-driven F1-cube scaffolding with pinned dependencies | F1-Cube | P0 | Accepted | `none` | `none` | `check_adr_log.py`, smoke build |
-| [0004](ADR-0004-adopt-dual-arithmetic-toric-formulation.md) | Adopt a dual arithmetic-toric formulation with an attested F1-cube equivalence gate | F1-Cube | P1 | Proposed | `F1Cube/Equivalence/Cube.lean` | `none` | `test_equivalence.py`, `test_face_lattice.py` |
-| [0005](ADR-0005-adopt-staged-integration-from-f1-cube-to-f1-square.md) | Adopt staged integration from the F1-cube to the F1-square with axiom-hygienic cycle foundations | F1-Cube | P2 | Proposed | `F1Cube/Integration/Faces.lean` | `none` | `test_boundary_decomposition.py`, `test_metamorphic_axes.py` |
+| [0004](ADR-0004-adopt-dual-arithmetic-toric-formulation.md) | Adopt a dual arithmetic-toric formulation with an attested F1-cube equivalence gate | F1-Cube | P1 | Accepted | `F1Cube/Equivalence/Cube.lean` | `reports/f1_cube/0004-Cube-verify.json` | `test_equivalence.py`, `test_face_lattice.py` |
+| [0005](ADR-0005-adopt-staged-integration-from-f1-cube-to-f1-square.md) | Adopt staged integration from the F1-cube to the F1-square with axiom-hygienic cycle foundations | F1-Cube | P2 | Accepted | `F1Cube/Integration/Faces.lean` | `reports/f1_cube/0005-Faces-verify.json` | `test_boundary_decomposition.py`, `test_metamorphic_axes.py` |
 | [0006](ADR-0006-adopt-sorry-free-dual-layer-ci.md) | Adopt sorry-free dual-layer CI and comprehensive testing for production hardening | F1-Cube | P3 | Accepted | `none` | `none` | `honesty_audit.sh`, `run_tests.py` |
 | [0007](ADR-0007-adopt-versioned-release-and-maintenance.md) | Adopt versioned releases, documentation-as-code, and long-term maintenance controls | F1-Cube | P4 | Accepted | `none` | `none` | Release evidence bundle |
 | [0008](ADR-0008-amend-adr-0006-governance-wiring-scope.md) | Amend ADR-0006 to name governance and trust wiring in scope | F1-Cube | P3 | Accepted | `none` | `none` | `tests/governance/` |
@@ -48,6 +48,7 @@ This directory is the authoritative, append-only decision record for the product
 - [`reports/f1_cube/PHASE_GATES_LATEST.md`](../../reports/f1_cube/PHASE_GATES_LATEST.md) — generated current gate state.
 - [`docs/blueprint/blueprint.tex`](../blueprint/blueprint.tex) — Phase 0 mathematical blueprint.
 - [`scripts/check_blueprint.py`](../../scripts/check_blueprint.py) — blueprint `lean`/`uses` gate.
+- [`../../reviews/VOTE-ADR-0004-0005.md`](../../reviews/VOTE-ADR-0004-0005.md) — joint registered-reviewer vote record for the P1/P2 acceptance.
 - [`reviews/P1-adequacy.md`](../../reviews/P1-adequacy.md) — Phase 1 adequacy review (`NOT_EVALUATED`).
 - [`reviews/P2-adequacy.md`](../../reviews/P2-adequacy.md) — Phase 2 adequacy review (`NOT_EVALUATED`).
 - [`reports/f1_cube/0005-Faces-verify.md`](../../reports/f1_cube/0005-Faces-verify.md) — generated Phase 2 attestation.
@@ -58,8 +59,8 @@ This directory is the authoritative, append-only decision record for the product
 | :--- | :--- | :--- |
 | Governance | 0001, 0002, 0008 | Accepted |
 | Phase 0 — Blueprint & Scoping | 0003 | Accepted policy; implementation evidence pending |
-| Phase 1 — Core Formulation | 0004 | Proposed; equivalence `NOT_EVALUATED` |
-| Phase 2 — Integration & Theorems | 0005 | Proposed; structural theorems `NOT_EVALUATED` |
+| Phase 1 — Core Formulation | 0004 | Accepted re-scoped scaffold; equivalence `NOT_EVALUATED` |
+| Phase 2 — Integration & Theorems | 0005 | Accepted scaffold; structural theorems `NOT_EVALUATED` |
 | Phase 3 — Production Hardening | 0006 | Accepted policy; gates pending implementation |
 | Phase 4 — Release & Maintenance | 0007 | Accepted policy; release pending P0–P3 |
 

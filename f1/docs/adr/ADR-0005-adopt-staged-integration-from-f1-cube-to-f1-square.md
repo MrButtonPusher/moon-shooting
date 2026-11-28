@@ -1,14 +1,14 @@
 ---
 adr: "0005"
 title: "Adopt staged integration from the F1-cube to the F1-square with axiom-hygienic cycle foundations"
-status: Proposed
+status: Accepted
 date: 2026-11-28
 deciders: [Mathematical Board, Formal Verification, Geometry Group]
 consulted: [Empirical Testing, Lean Toolchain Group]
 workstream: F1-Cube
 gate: P2
 lexlean_module: "F1Cube/Integration/Faces.lean"
-attestation: none
+attestation: reports/f1_cube/0005-Faces-verify.json
 supersedes: []
 superseded_by: []
 source_plan: "docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md"
@@ -19,12 +19,12 @@ tags: [f1-cube, phase-2, integration, cycles, axiom-hygiene]
 
 ## Status
 
-`Proposed` (2026-11-28). Phase 2 theorem-shaped decision. Basis summary: `MEASURED: 9`, `MODEL: 9`, `FRONTIER: 4`.
+`Accepted` (2026-11-28). Phase 2 theorem-shaped decision, accepted for the integration/cycle scaffold only; geometric adequacy and P3 entry remain outside this acceptance. Basis summary: `MEASURED: 9`, `MODEL: 9`, `FRONTIER: 4`.
 
 ## Provenance
 
 - LexLean module: `F1Cube/Integration/Faces.lean`.
-- Attestation: `none`; required file `reports/f1_cube/0005-Faces-verify.json`.
+- Attestation: `reports/f1_cube/0005-Faces-verify.json` (`AXIOM_CLEAN`, 11 scoped theorems).
 - Test suite: `tests/f1_cube/test_boundary_decomposition.py`, `tests/f1_cube/test_metamorphic_axes.py`.
 - Basis summary: `MEASURED: 9`, `MODEL: 9`, `FRONTIER: 4`.
 

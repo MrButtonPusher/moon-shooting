@@ -33,6 +33,10 @@
 | `lake-manifest.json` | `MATCH` |
 | `lean-toolchain` | `MATCH` |
 | `reviews/README.md` | `MATCH` |
+| `reviews/VOTE-ADR-0004-0005.md` | `MATCH` |
+| `reviews/VOTE-ADR-0004-0005.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0004-0005.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0004-0005.md.sha256` | `MATCH` |
 | `reviews/VOTE-ADR-0008-bootstrap-addendum.md` | `MATCH` |
 | `reviews/VOTE-ADR-0008-bootstrap-addendum.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
 | `reviews/VOTE-ADR-0008-bootstrap-addendum.md.72F87038689194E2.asc` | `MATCH` |

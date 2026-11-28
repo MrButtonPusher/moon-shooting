@@ -1,14 +1,14 @@
 ---
 adr: "0004"
 title: "Adopt a dual arithmetic-toric formulation with an attested F1-cube equivalence gate"
-status: Proposed
+status: Accepted
 date: 2026-11-28
 deciders: [Mathematical Board, Formal Verification, Geometry Group]
 consulted: [Lean Toolchain Group, Empirical Testing]
 workstream: F1-Cube
 gate: P1
 lexlean_module: "F1Cube/Equivalence/Cube.lean"
-attestation: none
+attestation: reports/f1_cube/0004-Cube-verify.json
 supersedes: []
 superseded_by: []
 source_plan: "docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md"
@@ -19,12 +19,12 @@ tags: [f1-cube, phase-1, arithmetic-model, toric-model, equivalence]
 
 ## Status
 
-`Proposed` (2026-11-28). Phase 1 theorem-shaped decision. Basis summary: `MEASURED: 9`, `MODEL: 9`, `FRONTIER: 5`.
+`Accepted` (2026-11-28). Phase 1 theorem-shaped decision, accepted at re-scoped P1 with incidence geometry deferred beyond P1. Basis summary: `MEASURED: 9`, `MODEL: 9`, `FRONTIER: 5`.
 
 ## Provenance
 
 - LexLean module: `F1Cube/Equivalence/Cube.lean`.
-- Attestation: `none`; required file `reports/f1_cube/0004-Cube-verify.json`.
+- Attestation: `reports/f1_cube/0004-Cube-verify.json` (`AXIOM_CLEAN`, 4 scoped theorems).
 - Test suite: `tests/f1_cube/test_equivalence.py`, `tests/f1_cube/test_face_lattice.py`.
 - Basis summary: `MEASURED: 9`, `MODEL: 9`, `FRONTIER: 5`.
 

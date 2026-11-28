@@ -10,6 +10,7 @@ ADR-0002 requires an adequacy review before any blueprint intention is promoted 
 | P2 | [`P2-adequacy.md`](P2-adequacy.md) | Face/edge/vertex lattice and foundational cycle operations. |
 | Governance | [`VOTE-ADR-0008.md`](VOTE-ADR-0008.md) | Joint registered-reviewer acceptance record for the ADR-0006 scope amendment. |
 | Governance | [`VOTE-ADR-0008-bootstrap-addendum.md`](VOTE-ADR-0008-bootstrap-addendum.md) | Joint signed addendum recording the `voting.md` v0-to-v1 bootstrap and hash-locking scope. |
+| P1/P2 | [`VOTE-ADR-0004-0005.md`](VOTE-ADR-0004-0005.md) | Joint registered-reviewer acceptance of re-scoped P1 and the P2 scaffold. |
 
 Use [`ADEQUACY_REVIEW_TEMPLATE.md`](ADEQUACY_REVIEW_TEMPLATE.md) for new reviews. A review must name the claim ID, the Lean declarations inspected, the intended object, the hypothesis mapping, any known gap, and an explicit verdict. A missing review keeps its gate open even if the Lean code builds.
 

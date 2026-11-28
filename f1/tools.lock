@@ -24,11 +24,11 @@
     "sha256:F1Cube/Toric/NormalFan.lean": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d",
     "sha256:FORBIDDEN_AXIOMS.md": "9070c0c4069e2d3916a02cae0af575681de77cda85c0d5b52f5bf38c35b5021b",
     "sha256:NON_GOALS.md": "130bd53ad3a80d584516a0a3c0c6d68efc81f5b16184157e3797016593e1c90f",
-    "sha256:docs/adr/README.md": "c91b84498107aefbeb13c392501542d2935864cfe312d334e2e77b43c2b0c2ee",
+    "sha256:docs/adr/README.md": "85f6d70110379103ee794b9292f52ed9329bdb426d3618951a8168ac7237ea05",
     "sha256:docs/adr/_governance/branch-protection.md": "ca0f575087b6d9e1ba7e82be6ce91d65f99834c5e830084352735d449d7b49f2",
     "sha256:docs/adr/_governance/check_adr_log.py": "38246697dede5fa86d664c2ddeb17b958d8d11c430061c5c9b2875cd4c24f7d9",
     "sha256:docs/adr/_governance/check_phase_gates.py": "de769b875118c3decaba0ea632fb602fc73dfd02657e089bee99f685e6a2aff9",
-    "sha256:docs/adr/_governance/check_tools_lock.py": "315d8896c7bcb46aed3a9ebae08d7164daf34060051b2f9e4ec6882d6bba38ab",
+    "sha256:docs/adr/_governance/check_tools_lock.py": "5106fc9c1c8777deb4c30cf051eadaa19e2fb96bebae9af36f29f74629245ab8",
     "sha256:docs/adr/_governance/claim-register-schema.md": "a01a0f7a52d1e67bd0b1e77956f47f6af2b54f414b0596b34008fc01b80c4a28",
     "sha256:lake-manifest.json": "f8f4eee70ee12dff42a323818078091136a1c3020aad62a4856684e578622f84",
     "sha256:lean-toolchain": "38e1db7f371dcb49f3c83ddd2a7b9298c71455dc8f86e5605bb4c1e269863e45",
@@ -53,7 +53,7 @@
     "sha256:tests/governance/test_strict_gate_semantics.py": "420d232934d75e731dd2eb4b6cc40792be41a180f1ad865d4c5a123daf903e9e",
     "sha256:tests/governance/test_tag_chain_ancestry.py": "146903f948ba077b914ecc9708c8d51d392abe49ecf9dd153eec04c7ded28816",
     "sha256:tests/governance/test_bootstrap_timestamp.py": "e7e68ca52cf33efb82d8e618a99c2e95c35626dfad7cca1711a1ebabfdcdfe8f",
-    "sha256:reviews/README.md": "5c44b42f3eef32cdf351d779f60ea52255f46da8a98f8fd6cb06132c584279a9",
+    "sha256:reviews/README.md": "02514f62f082d24dd13939b25a0663295ff1d3f6b968b9e8dd45142b7239357a",
     "sha256:reviews/VOTE-ADR-0008.md": "76504bbfa91959ab3cf431c8a01c6d366814cbed4270865004da0ab8dd07958f",
     "sha256:reviews/VOTE-ADR-0008.md.0DF0F0CBBCA15DF6.asc": "26a2817f40a358e8dbb4cb9998d93a4991ad18469ed1d4c8de87e247cfd75c14",
     "sha256:reviews/VOTE-ADR-0008.md.72F87038689194E2.asc": "59792b2f49890f5d41115a843081e5142f21a16007b666916c25568ad972408d",
@@ -62,6 +62,10 @@
     "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md": "930abba0841191e6e154a87ec01ed5e9e23369cdf92d330ece5b2731c896f38f",
     "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.0DF0F0CBBCA15DF6.asc": "527bffd7f8e8b51e4ea3990c4e205364c1ff44257fc95d20c9d7b2530da7c496",
     "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.72F87038689194E2.asc": "610b17bcec816fc3e7646f19c08cd2dc6962ed7e143c84291d097aee5100df9e",
-    "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.sha256": "fccaeb1bff8962177d6a266676d05d8d9985610bd44e4ae743c0559ee7609cab"
+    "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.sha256": "fccaeb1bff8962177d6a266676d05d8d9985610bd44e4ae743c0559ee7609cab",
+    "sha256:reviews/VOTE-ADR-0004-0005.md": "f041984e08dc43aa6c5e1ef22107e3777938e7a454cce7326b3bba96c293ca55",
+    "sha256:reviews/VOTE-ADR-0004-0005.md.0DF0F0CBBCA15DF6.asc": "900848088f852024466a8ce805091719ea985fbf16297b4f2c615bb714348108",
+    "sha256:reviews/VOTE-ADR-0004-0005.md.72F87038689194E2.asc": "2d1556c63376f71aeaa267889f660d57ec5cb1500f6f289d3890b03845c5519d",
+    "sha256:reviews/VOTE-ADR-0004-0005.md.sha256": "7fc5e6ee3df8f118ab569384a36427a082ed9063233be2f1fd8083e61135f10f"
   }
 }
