@@ -100,7 +100,7 @@ python3 scripts/check_gate_tag_chain.py \
 
 The tag must point to the acceptance commit, which must be a descendant of `p2-scaffold-closure` and of the bootstrap alias `adr-0008-scope-acceptance`. A force-push that drops or rewrites any tag in the chain breaks the chain and fails the gate.
 
-**Tag convention:** gate closures use phase-scoped names (`<phase>-closure`), so `p2-scaffold-closure` and `p1-p2-closure` are canonical. The existing `adr-0008-scope-acceptance` is the documented ADR-scoped bootstrap alias for the scope amendment, not the pattern for later phases.
+**Tag convention:** gate closures use phase-scoped names (`<phase>-closure`), so `p2-scaffold-closure` and `p1-p2-closure` are canonical. The existing `adr-0008-scope-acceptance` is the documented ADR-scoped bootstrap alias for the scope amendment, not the pattern for later phases. **Grandfather clause:** those three tags are accepted as-is; no existing tag may be renamed, moved, or re-signed. Every new gate-closure tag must use `<phase>-closure`.
 
 ## Post-vote re-evaluation
 

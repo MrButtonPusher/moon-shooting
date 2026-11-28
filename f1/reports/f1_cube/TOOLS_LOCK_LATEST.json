@@ -21,8 +21,8 @@
     {
       "key": "sha256:CONTRIBUTING.md",
       "path": "CONTRIBUTING.md",
-      "expected": "705b15b6d0fd1a5da2b8d78b7a3109598634cff467b707524b3eb61298cf886f",
-      "actual": "705b15b6d0fd1a5da2b8d78b7a3109598634cff467b707524b3eb61298cf886f",
+      "expected": "afdfdeca3fb1011f8e1f9990de3d917336b5d3713b00ecd814cfba371f8488a9",
+      "actual": "afdfdeca3fb1011f8e1f9990de3d917336b5d3713b00ecd814cfba371f8488a9",
       "status": "MATCH"
     },
     {
@@ -147,8 +147,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "5106fc9c1c8777deb4c30cf051eadaa19e2fb96bebae9af36f29f74629245ab8",
-      "actual": "5106fc9c1c8777deb4c30cf051eadaa19e2fb96bebae9af36f29f74629245ab8",
+      "expected": "869c1ef01ebd4b7f64b41a54ecd225b1e7c6fd2e9ab02b329ed437abc4d7f001",
+      "actual": "869c1ef01ebd4b7f64b41a54ecd225b1e7c6fd2e9ab02b329ed437abc4d7f001",
       "status": "MATCH"
     },
     {
@@ -161,8 +161,8 @@
     {
       "key": "sha256:docs/adr/_governance/voting.md",
       "path": "docs/adr/_governance/voting.md",
-      "expected": "27a107f2af528a8244fdbb4222c9529ce27469a7184c860d8fa4502ae08bda36",
-      "actual": "27a107f2af528a8244fdbb4222c9529ce27469a7184c860d8fa4502ae08bda36",
+      "expected": "f0a3ce2250c056e6b7824fea144a5bf19a1de202adc2a570981e7966756e1251",
+      "actual": "f0a3ce2250c056e6b7824fea144a5bf19a1de202adc2a570981e7966756e1251",
       "status": "MATCH"
     },
     {
@@ -187,10 +187,17 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:reviews/PUSH-ADR-0004-0005.md",
+      "path": "reviews/PUSH-ADR-0004-0005.md",
+      "expected": "775cc3f9600251713654174ed3985e94746795634e477eec6bae475885c90429",
+      "actual": "775cc3f9600251713654174ed3985e94746795634e477eec6bae475885c90429",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "02514f62f082d24dd13939b25a0663295ff1d3f6b968b9e8dd45142b7239357a",
-      "actual": "02514f62f082d24dd13939b25a0663295ff1d3f6b968b9e8dd45142b7239357a",
+      "expected": "7eb036cfdd488ac7f3e69f787a3801c3987ff7e847d717f5c92c564949d282f0",
+      "actual": "7eb036cfdd488ac7f3e69f787a3801c3987ff7e847d717f5c92c564949d282f0",
       "status": "MATCH"
     },
     {

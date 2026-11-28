@@ -32,6 +32,7 @@
 | `governance/reviewer-keys.asc` | `MATCH` |
 | `lake-manifest.json` | `MATCH` |
 | `lean-toolchain` | `MATCH` |
+| `reviews/PUSH-ADR-0004-0005.md` | `MATCH` |
 | `reviews/README.md` | `MATCH` |
 | `reviews/VOTE-ADR-0004-0005.md` | `MATCH` |
 | `reviews/VOTE-ADR-0004-0005.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
