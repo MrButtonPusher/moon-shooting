@@ -3,6 +3,7 @@
 **Applies to:** default branch `main` of `MrButtonPusher/moon-shooting`  
 **Status:** `CLOSED` (verified by authenticated GitHub API on 2026-11-28)  
 **CI check name:** `CI`  
+**Workflow location:** GitHub only discovers workflows at the repository root, so [`../../../../.github/workflows/ci.yml`](../../../../.github/workflows/ci.yml) mirrors the authoritative [`f1/.github/workflows/ci.yml`](../../../.github/workflows/ci.yml) with `working-directory: f1` and `lake-package-directory: f1`. The mirror reports the required `CI` context without moving F₁ production out of `f1/`.  
 **Visibility decision:** public, chosen by the repository owner on 2026-11-28. The earlier `403 — Upgrade to GitHub Pro or make this repository public` is resolved; `gh api repos/MrButtonPusher/moon-shooting --jq '.private'` returns `false`. The tradeoff (publication of the formulation document, claim register, and governance record) was accepted explicitly.
 
 ## Verified server-side settings
@@ -21,7 +22,7 @@
 
 The approving-review count is zero because GitHub does not allow self-approval and this repository currently has one authenticated maintainer identity; a pull request is still mandatory, and stale-review dismissal is active. If a second GitHub identity is added, raise this count to at least one in the same change that records the reviewer.
 
-The `CI` context covers ADR conformance, tools-lock verification, the governance negative tests, gap-closure verification, vote-record and tag-chain verification, blueprint links, both Lean builds, the honesty audit, both P2 attestations, the P2 tests, generated-artifact byte-identity, and the forbidden-marker gate. The pre-commit hook remains a courtesy fast loop, not the merge guarantee.
+The `CI` context covers ADR conformance, tools-lock verification, the governance negative tests, gap-closure verification, vote-record and tag-chain verification, blueprint links, both Lean builds from the vendored `uor` dependency, the honesty audit, the P1/P2/GAP-1 attestations, the P2 tests, generated-artifact byte-identity, and the forbidden-marker gate. The pre-commit hook remains a courtesy fast loop, not the merge guarantee.
 
 ## Residual: server-side required signatures
 

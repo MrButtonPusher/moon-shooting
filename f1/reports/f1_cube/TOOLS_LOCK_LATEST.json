@@ -5,6 +5,13 @@
   "change_rule": "Pinned-file changes require a new ADR and a same-change tools.lock digest update.",
   "entries": [
     {
+      "key": "sha256:../.github/workflows/ci.yml",
+      "path": "../.github/workflows/ci.yml",
+      "expected": "bedcb16ecdb914f2501ecf093127d29a709b38e94783acb387ba58adb5b32a35",
+      "actual": "bedcb16ecdb914f2501ecf093127d29a709b38e94783acb387ba58adb5b32a35",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:.githooks/pre-commit",
       "path": ".githooks/pre-commit",
       "expected": "91f1ab7573d18389df58bb340fcb0076a47aa9188a77c89c5a44cb04185f6dcf",
@@ -14,15 +21,15 @@
     {
       "key": "sha256:.github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "expected": "60193bb0bedd036f9e5505ff1cc5ab388345f68c3058d0658015b1dd36e3aed5",
-      "actual": "60193bb0bedd036f9e5505ff1cc5ab388345f68c3058d0658015b1dd36e3aed5",
+      "expected": "bb60b538af043e5ffb7c143d36ccee0a71e00bfb10030ffbf1eabf8196008934",
+      "actual": "bb60b538af043e5ffb7c143d36ccee0a71e00bfb10030ffbf1eabf8196008934",
       "status": "MATCH"
     },
     {
       "key": "sha256:CONTRIBUTING.md",
       "path": "CONTRIBUTING.md",
-      "expected": "afdfdeca3fb1011f8e1f9990de3d917336b5d3713b00ecd814cfba371f8488a9",
-      "actual": "afdfdeca3fb1011f8e1f9990de3d917336b5d3713b00ecd814cfba371f8488a9",
+      "expected": "ce252464fcb756b1c403b42bdb2f6cb19294e1e885874879e9c31dd5d482b980",
+      "actual": "ce252464fcb756b1c403b42bdb2f6cb19294e1e885874879e9c31dd5d482b980",
       "status": "MATCH"
     },
     {
@@ -131,17 +138,24 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:docs/adr/ADR-0010-vendor-pinned-uor-dependency.md",
+      "path": "docs/adr/ADR-0010-vendor-pinned-uor-dependency.md",
+      "expected": "b57fc6774802f2023c0b5aae86cf5217cada15e74d9a7db221d6d091cca27961",
+      "actual": "b57fc6774802f2023c0b5aae86cf5217cada15e74d9a7db221d6d091cca27961",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "expected": "aba869c71334f6ae93538b9ca4c6dff1dc7a4e65edbcaed690ab6a89369641f5",
-      "actual": "aba869c71334f6ae93538b9ca4c6dff1dc7a4e65edbcaed690ab6a89369641f5",
+      "expected": "deeeba3f36d6c507aea6b2c6fd9f0e54055e8060e6f5e431abdc5b4b4565965f",
+      "actual": "deeeba3f36d6c507aea6b2c6fd9f0e54055e8060e6f5e431abdc5b4b4565965f",
       "status": "MATCH"
     },
     {
       "key": "sha256:docs/adr/_governance/branch-protection.md",
       "path": "docs/adr/_governance/branch-protection.md",
-      "expected": "95518ebfbf01b5d1ca4833d8cd51e97d0057e4ba4d0cf9eaf3655c024417b685",
-      "actual": "95518ebfbf01b5d1ca4833d8cd51e97d0057e4ba4d0cf9eaf3655c024417b685",
+      "expected": "2cb4ed7bb414563bc1f27cf9692be2e59050adbfc54b8cb5fa39571f97be47d7",
+      "actual": "2cb4ed7bb414563bc1f27cf9692be2e59050adbfc54b8cb5fa39571f97be47d7",
       "status": "MATCH"
     },
     {
@@ -161,8 +175,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "558839df36a2e15168cf239c64f8cc92fe3620b988a9c860cfff5864bb6f9d9f",
-      "actual": "558839df36a2e15168cf239c64f8cc92fe3620b988a9c860cfff5864bb6f9d9f",
+      "expected": "1080cf71f215b6d6593c4aa7937157dd61da3fcc87d34f298b45ecaec5366160",
+      "actual": "1080cf71f215b6d6593c4aa7937157dd61da3fcc87d34f298b45ecaec5366160",
       "status": "MATCH"
     },
     {
@@ -203,8 +217,15 @@
     {
       "key": "sha256:lake-manifest.json",
       "path": "lake-manifest.json",
-      "expected": "f8f4eee70ee12dff42a323818078091136a1c3020aad62a4856684e578622f84",
-      "actual": "f8f4eee70ee12dff42a323818078091136a1c3020aad62a4856684e578622f84",
+      "expected": "97d21c1e19619911c884460f1e4fd8778d5ff175728faa998f30fd867870ee24",
+      "actual": "97d21c1e19619911c884460f1e4fd8778d5ff175728faa998f30fd867870ee24",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:lakefile.lean",
+      "path": "lakefile.lean",
+      "expected": "f1296aed40539cecc077ec8c2d8ab8bf56fd4cc280c36d4cbfdaeecd3c0eb574",
+      "actual": "f1296aed40539cecc077ec8c2d8ab8bf56fd4cc280c36d4cbfdaeecd3c0eb574",
       "status": "MATCH"
     },
     {
@@ -252,8 +273,8 @@
     {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "26df55a118d43796c5c699c7d9f03330f3cc2cc7ea3ec7ac812f80be29b0f60c",
-      "actual": "26df55a118d43796c5c699c7d9f03330f3cc2cc7ea3ec7ac812f80be29b0f60c",
+      "expected": "3fc2494686f85b68c1cc965f388e25418bc5db92cd110d4d83a8ce78caa752e7",
+      "actual": "3fc2494686f85b68c1cc965f388e25418bc5db92cd110d4d83a8ce78caa752e7",
       "status": "MATCH"
     },
     {
@@ -366,6 +387,34 @@
       "path": "reviews/VOTE-ADR-0009.md.sha256",
       "expected": "3b2a5a0cdc230357445c4944e87d3abf3ecc49419a0fd844dddfd5c3cfeeba5a",
       "actual": "3b2a5a0cdc230357445c4944e87d3abf3ecc49419a0fd844dddfd5c3cfeeba5a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0010.md",
+      "path": "reviews/VOTE-ADR-0010.md",
+      "expected": "225dc5bfa4c0ca9fd9fd69343b7a91495f19f3732f31d82002206029965a8079",
+      "actual": "225dc5bfa4c0ca9fd9fd69343b7a91495f19f3732f31d82002206029965a8079",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0010.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/VOTE-ADR-0010.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "282633439ffda62f67b908aa17438c1fc2524f6910898213666925c57d77de44",
+      "actual": "282633439ffda62f67b908aa17438c1fc2524f6910898213666925c57d77de44",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0010.md.72F87038689194E2.asc",
+      "path": "reviews/VOTE-ADR-0010.md.72F87038689194E2.asc",
+      "expected": "ba1470ce85de360dceb421db9d25b66a57567ab604e89d5513837d8099d3602e",
+      "actual": "ba1470ce85de360dceb421db9d25b66a57567ab604e89d5513837d8099d3602e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0010.md.sha256",
+      "path": "reviews/VOTE-ADR-0010.md.sha256",
+      "expected": "661b26645d9621a85e618965097a91a346bb1e410abcd85b76c58a717ae70281",
+      "actual": "661b26645d9621a85e618965097a91a346bb1e410abcd85b76c58a717ae70281",
       "status": "MATCH"
     },
     {
@@ -513,6 +562,244 @@
       "path": "tests/governance/test_tag_chain_ancestry.py",
       "expected": "bf5826c4b3a3a9871f216e1422fe7604120d5ccc198486e0baab2ec9a68afbea",
       "actual": "bf5826c4b3a3a9871f216e1422fe7604120d5ccc198486e0baab2ec9a68afbea",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/PROVENANCE.md",
+      "path": "vendor/uor/PROVENANCE.md",
+      "expected": "c08a3265066ba8fa9e8b8262eed29638b147d64669d176fe5f7557ecd1d34e7c",
+      "actual": "c08a3265066ba8fa9e8b8262eed29638b147d64669d176fe5f7557ecd1d34e7c",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lake-manifest.json",
+      "path": "vendor/uor/lake-manifest.json",
+      "expected": "92b12c85a5e83bf661fd1a995642c8be182bfbf7ae7dfdd8e8889da2a951b055",
+      "actual": "92b12c85a5e83bf661fd1a995642c8be182bfbf7ae7dfdd8e8889da2a951b055",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lakefile.lean",
+      "path": "vendor/uor/lakefile.lean",
+      "expected": "af32af2d47bb98240ac69f3ca5af8cf1bd15e911909f8d3b5fbd5b6d965719ac",
+      "actual": "af32af2d47bb98240ac69f3ca5af8cf1bd15e911909f8d3b5fbd5b6d965719ac",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean-toolchain",
+      "path": "vendor/uor/lean-toolchain",
+      "expected": "b3f7d43e005c36e7980721171c8809899ec3c0bc338f35568f54606beb7149a8",
+      "actual": "b3f7d43e005c36e7980721171c8809899ec3c0bc338f35568f54606beb7149a8",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/.uor-unproven.json",
+      "path": "vendor/uor/lean4/.uor-unproven.json",
+      "expected": "9abbf8dfb9f199ccaa66e7e49020491855f37ba29fd0ab35094061b38a611f69",
+      "actual": "9abbf8dfb9f199ccaa66e7e49020491855f37ba29fd0ab35094061b38a611f69",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/LICENSE",
+      "path": "vendor/uor/lean4/LICENSE",
+      "expected": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "actual": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/README.md",
+      "path": "vendor/uor/lean4/README.md",
+      "expected": "a3877df1709434a0a340b90c15640069dce1de799446f21c9fcc0ff370e6a5d3",
+      "actual": "a3877df1709434a0a340b90c15640069dce1de799446f21c9fcc0ff370e6a5d3",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR.lean",
+      "path": "vendor/uor/lean4/UOR.lean",
+      "expected": "f577e9835a2e9a302ab20c4711c53e8eff1e611ebd3a5f6d7d18ca6d68a1f356",
+      "actual": "f577e9835a2e9a302ab20c4711c53e8eff1e611ebd3a5f6d7d18ca6d68a1f356",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Enforcement.lean",
+      "path": "vendor/uor/lean4/UOR/Enforcement.lean",
+      "expected": "05ac9d8fc3eeb7b6f9526af1f5eca315c829f36122bcaaea7ca98f72a0fb5734",
+      "actual": "05ac9d8fc3eeb7b6f9526af1f5eca315c829f36122bcaaea7ca98f72a0fb5734",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Enums.lean",
+      "path": "vendor/uor/lean4/UOR/Enums.lean",
+      "expected": "75e9a71149db0903cd40ddced5a84f0e4f76f1a6206091880eeabf4304d8e764",
+      "actual": "75e9a71149db0903cd40ddced5a84f0e4f76f1a6206091880eeabf4304d8e764",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Examples.lean",
+      "path": "vendor/uor/lean4/UOR/Examples.lean",
+      "expected": "e52969a9c75208474c0e6942a4680a33ce9dcea084d38d392023f004cf22722c",
+      "actual": "e52969a9c75208474c0e6942a4680a33ce9dcea084d38d392023f004cf22722c",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals.lean",
+      "expected": "9f449d50cf0f5e50fc018320600f70eec95fadd0e4d0dc0606703fa9b4092cf8",
+      "actual": "9f449d50cf0f5e50fc018320600f70eec95fadd0e4d0dc0606703fa9b4092cf8",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Cohomology.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Cohomology.lean",
+      "expected": "0315e27577f37dab5aef971e29f864b666780c19e3aa95dfe93c619a27a1871c",
+      "actual": "0315e27577f37dab5aef971e29f864b666780c19e3aa95dfe93c619a27a1871c",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Conformance_.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Conformance_.lean",
+      "expected": "68225db19e9c5211a2c7c2aa0d31c51087d9db5570e00dc1bde2b75594534de4",
+      "actual": "68225db19e9c5211a2c7c2aa0d31c51087d9db5570e00dc1bde2b75594534de4",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Convergence.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Convergence.lean",
+      "expected": "cb463823baf356dfeeba42c411b79b73e37a71b7b2bea36ea2f829f8e7b23768",
+      "actual": "cb463823baf356dfeeba42c411b79b73e37a71b7b2bea36ea2f829f8e7b23768",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Division.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Division.lean",
+      "expected": "85f2741345f228d9084ac6d049431b62c87c137598434539a37281e8fc033bf1",
+      "actual": "85f2741345f228d9084ac6d049431b62c87c137598434539a37281e8fc033bf1",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Foundation.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Foundation.lean",
+      "expected": "7b1b91256087f1daf70c36f18cf463fa7f439a492ba3a1a3f1c4c2761f77207a",
+      "actual": "7b1b91256087f1daf70c36f18cf463fa7f439a492ba3a1a3f1c4c2761f77207a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Homology.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Homology.lean",
+      "expected": "dc5869f02c1fe9ed59c84bfe00432a8c1efe55df4d6d64671de55f8a8ced8a2d",
+      "actual": "dc5869f02c1fe9ed59c84bfe00432a8c1efe55df4d6d64671de55f8a8ced8a2d",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Morphism.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Morphism.lean",
+      "expected": "0865e12d09a3a74eef97bc7c0f4193099db99664db4138ec88378274125c651a",
+      "actual": "0865e12d09a3a74eef97bc7c0f4193099db99664db4138ec88378274125c651a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Observable.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Observable.lean",
+      "expected": "e0f02f79391378548d91ca847c579aa8b3b8e1c2a42f3b3056b17fb3bfbf0f0e",
+      "actual": "e0f02f79391378548d91ca847c579aa8b3b8e1c2a42f3b3056b17fb3bfbf0f0e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Op.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Op.lean",
+      "expected": "4cc55e18d325b5fdb620906b681e1023c6947f36d86b7a25a428449ce57cc628",
+      "actual": "4cc55e18d325b5fdb620906b681e1023c6947f36d86b7a25a428449ce57cc628",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Predicate.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Predicate.lean",
+      "expected": "9980743d4f383108ea6ecfa3f1856023c36b77d8a62889980052f2c491329a76",
+      "actual": "9980743d4f383108ea6ecfa3f1856023c36b77d8a62889980052f2c491329a76",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Proof.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Proof.lean",
+      "expected": "37a9837a9fa325c86e33529ef75c3faf2b78bfd5492b41c2e85e3ad74aaaa96e",
+      "actual": "37a9837a9fa325c86e33529ef75c3faf2b78bfd5492b41c2e85e3ad74aaaa96e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Reduction.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Reduction.lean",
+      "expected": "572494cfe28f7490053b37fb82b39200a3140a14ffda691bdc033734c23b2a11",
+      "actual": "572494cfe28f7490053b37fb82b39200a3140a14ffda691bdc033734c23b2a11",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Resolver.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Resolver.lean",
+      "expected": "9339b530dea92c1f18e6cb144b5510456d4e793fa85f8293ab29d3f4c3ce8c46",
+      "actual": "9339b530dea92c1f18e6cb144b5510456d4e793fa85f8293ab29d3f4c3ce8c46",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Schema.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Schema.lean",
+      "expected": "73ed05e40851ce30670ee9c31a0ae0cb4a0db927eaf0ee03201a196f79f31856",
+      "actual": "73ed05e40851ce30670ee9c31a0ae0cb4a0db927eaf0ee03201a196f79f31856",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/State.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/State.lean",
+      "expected": "19fa5d0225fbce8293e6790fa3932afecc04bfed49027951345d555a8deef855",
+      "actual": "19fa5d0225fbce8293e6790fa3932afecc04bfed49027951345d555a8deef855",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Trace.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Trace.lean",
+      "expected": "663fd00a296b294e6633e4537f528c7b548cba6c2ecb9a13e293a093b7d182c5",
+      "actual": "663fd00a296b294e6633e4537f528c7b548cba6c2ecb9a13e293a093b7d182c5",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Individuals/Type_.lean",
+      "path": "vendor/uor/lean4/UOR/Individuals/Type_.lean",
+      "expected": "4f3b3e3d8c2152ef54762811f72eb6c5c4c5d27702b1a3176dd81fd81443dd0b",
+      "actual": "4f3b3e3d8c2152ef54762811f72eb6c5c4c5d27702b1a3176dd81fd81443dd0b",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Pipeline.lean",
+      "path": "vendor/uor/lean4/UOR/Pipeline.lean",
+      "expected": "2be0e7b98739640ebfbf1b368904da4990239d7c949f652c7f055e687decc6be",
+      "actual": "2be0e7b98739640ebfbf1b368904da4990239d7c949f652c7f055e687decc6be",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Prelude.lean",
+      "path": "vendor/uor/lean4/UOR/Prelude.lean",
+      "expected": "42e367925a56ccfb562aee7229978796dc208053d250cd346d32ec6439069549",
+      "actual": "42e367925a56ccfb562aee7229978796dc208053d250cd346d32ec6439069549",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Primitives.lean",
+      "path": "vendor/uor/lean4/UOR/Primitives.lean",
+      "expected": "9cccf7e691b6703cd449d4cc4ec71cc410f68a9bd9f9cf8365b5c687e748d2dc",
+      "actual": "9cccf7e691b6703cd449d4cc4ec71cc410f68a9bd9f9cf8365b5c687e748d2dc",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Structures.lean",
+      "path": "vendor/uor/lean4/UOR/Structures.lean",
+      "expected": "13d3bdc6f84607d6699de1c9080b3282f0fa3604948b1a6ada968021c8cda87b",
+      "actual": "13d3bdc6f84607d6699de1c9080b3282f0fa3604948b1a6ada968021c8cda87b",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:vendor/uor/lean4/UOR/Test.lean",
+      "path": "vendor/uor/lean4/UOR/Test.lean",
+      "expected": "75047766c547700877a337cdbbdf032c983fb37074a7ecdd5d27f324ad95ae57",
+      "actual": "75047766c547700877a337cdbbdf032c983fb37074a7ecdd5d27f324ad95ae57",
       "status": "MATCH"
     }
   ],

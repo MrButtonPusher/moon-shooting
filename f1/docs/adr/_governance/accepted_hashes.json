@@ -7,5 +7,6 @@
   "ADR-0006-adopt-sorry-free-dual-layer-ci.md": "ec786eac62778deaf0a640bfa9f29dbb67456a23e9a8816ec0dffb57da006c8b",
   "ADR-0007-adopt-versioned-release-and-maintenance.md": "7d9601755b9785390f6493175e30fce44a26d7314422d37426fdae42eac60d73",
   "ADR-0008-amend-adr-0006-governance-wiring-scope.md": "9780429a0c0ceb5eb607284449ba42879944051e56dfd8c11e8085e5f68e9cea",
-  "ADR-0009-enumerate-gap1-propext-scope.md": "51e21cd91a2ecb335fa69e4bd849bd049500f56c6ca4b830da0fb295aeb3e30b"
+  "ADR-0009-enumerate-gap1-propext-scope.md": "51e21cd91a2ecb335fa69e4bd849bd049500f56c6ca4b830da0fb295aeb3e30b",
+  "ADR-0010-vendor-pinned-uor-dependency.md": "b57fc6774802f2023c0b5aae86cf5217cada15e74d9a7db221d6d091cca27961"
 }

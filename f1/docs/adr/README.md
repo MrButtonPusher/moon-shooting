@@ -8,7 +8,7 @@ This directory is the authoritative, append-only decision record for the product
 
 | Status | Count |
 | :--- | ---: |
-| Accepted | 9 |
+| Accepted | 10 |
 | Proposed | 0 |
 | Superseded | 0 |
 
@@ -25,6 +25,7 @@ This directory is the authoritative, append-only decision record for the product
 | [0007](ADR-0007-adopt-versioned-release-and-maintenance.md) | Adopt versioned releases, documentation-as-code, and long-term maintenance controls | F1-Cube | P4 | Accepted | `none` | `none` | Release evidence bundle |
 | [0008](ADR-0008-amend-adr-0006-governance-wiring-scope.md) | Amend ADR-0006 to name governance and trust wiring in scope | F1-Cube | P3 | Accepted | `none` | `none` | `tests/governance/` |
 | [0009](ADR-0009-enumerate-gap1-propext-scope.md) | Enumerate the GAP-1 propext-only theorems in the axiom policy | F1-Cube | P3 | Accepted | `none` | `none` | `check_propext_scope.py` |
+| [0010](ADR-0010-vendor-pinned-uor-dependency.md) | Vendor the pinned UOR Lean dependency for reproducible offline builds | F1-Cube | P3 | Accepted | `none` | `none` | `lake build`, `honesty_audit.sh` |
 
 ## Governance
 
@@ -45,6 +46,7 @@ This directory is the authoritative, append-only decision record for the product
 - [`../../scripts/check_gap_closures.py`](../../scripts/check_gap_closures.py) — signed gap-closure verifier with theorem, attestation, and dependency checks.
 - [`_governance/gap-closure.md`](_governance/gap-closure.md) — gap-closure record format.
 - [`_governance/gap-1-design.md`](_governance/gap-1-design.md) — GAP-1 statement fixed before Lean work.
+- [`../../vendor/uor/PROVENANCE.md`](../../vendor/uor/PROVENANCE.md) — per-file digests for the vendored pinned `uor` sources.
 - [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, deterministic bootstrap, and no cached attestation without lake.
 - [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.
 - [`REVIEWERS.md`](../../REVIEWERS.md) — reviewer key registry for signed evaluation records and gate-closure tags.
@@ -54,6 +56,7 @@ This directory is the authoritative, append-only decision record for the product
 - [`scripts/check_blueprint.py`](../../scripts/check_blueprint.py) — blueprint `lean`/`uses` gate.
 - [`../../reviews/VOTE-ADR-0004-0005.md`](../../reviews/VOTE-ADR-0004-0005.md) — joint registered-reviewer vote record for the P1/P2 acceptance.
 - [`../../reviews/VOTE-ADR-0009.md`](../../reviews/VOTE-ADR-0009.md) — joint registered-reviewer vote record for the GAP-1 axiom-scope amendment.
+- [`../../reviews/VOTE-ADR-0010.md`](../../reviews/VOTE-ADR-0010.md) — joint registered-reviewer vote record for vendoring the pinned UOR dependency.
 - [`reviews/P1-adequacy.md`](../../reviews/P1-adequacy.md) — Phase 1 adequacy review (`NOT_EVALUATED`).
 - [`reviews/P2-adequacy.md`](../../reviews/P2-adequacy.md) — Phase 2 adequacy review (`NOT_EVALUATED`).
 - [`reports/f1_cube/0005-Faces-verify.md`](../../reports/f1_cube/0005-Faces-verify.md) — generated Phase 2 attestation.
@@ -62,7 +65,7 @@ This directory is the authoritative, append-only decision record for the product
 
 | Phase | Primary ADR | State |
 | :--- | :--- | :--- |
-| Governance | 0001, 0002, 0008, 0009 | Accepted |
+| Governance | 0001, 0002, 0008, 0009, 0010 | Accepted |
 | Phase 0 — Blueprint & Scoping | 0003 | Accepted policy; implementation evidence pending |
 | Phase 1 — Core Formulation | 0004 | Accepted re-scoped scaffold; equivalence `NOT_EVALUATED` |
 | Phase 2 — Integration & Theorems | 0005 | Accepted scaffold; structural theorems `NOT_EVALUATED` |

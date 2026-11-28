@@ -6,6 +6,7 @@
 
 | Pinned file | Status |
 | :--- | :--- |
+| `../.github/workflows/ci.yml` | `MATCH` |
 | `.githooks/pre-commit` | `MATCH` |
 | `.github/workflows/ci.yml` | `MATCH` |
 | `CONTRIBUTING.md` | `MATCH` |
@@ -24,6 +25,7 @@
 | `REVIEWERS.md` | `MATCH` |
 | `docs/adr/ADR-0008-amend-adr-0006-governance-wiring-scope.md` | `MATCH` |
 | `docs/adr/ADR-0009-enumerate-gap1-propext-scope.md` | `MATCH` |
+| `docs/adr/ADR-0010-vendor-pinned-uor-dependency.md` | `MATCH` |
 | `docs/adr/README.md` | `MATCH` |
 | `docs/adr/_governance/branch-protection.md` | `MATCH` |
 | `docs/adr/_governance/check_adr_log.py` | `MATCH` |
@@ -35,6 +37,7 @@
 | `docs/adr/_governance/voting.md` | `MATCH` |
 | `governance/reviewer-keys.asc` | `MATCH` |
 | `lake-manifest.json` | `MATCH` |
+| `lakefile.lean` | `MATCH` |
 | `lean-toolchain` | `MATCH` |
 | `reviews/GAP-1-closure.md` | `MATCH` |
 | `reviews/GAP-1-closure.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
@@ -58,6 +61,10 @@
 | `reviews/VOTE-ADR-0009.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
 | `reviews/VOTE-ADR-0009.md.72F87038689194E2.asc` | `MATCH` |
 | `reviews/VOTE-ADR-0009.md.sha256` | `MATCH` |
+| `reviews/VOTE-ADR-0010.md` | `MATCH` |
+| `reviews/VOTE-ADR-0010.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0010.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0010.md.sha256` | `MATCH` |
 | `scripts/audit_axioms.lean` | `MATCH` |
 | `scripts/audit_f1cube.lean` | `MATCH` |
 | `scripts/audit_f1cube_integration.lean` | `MATCH` |
@@ -79,6 +86,40 @@
 | `tests/governance/test_no_cached_attestation_without_lake.py` | `MATCH` |
 | `tests/governance/test_strict_gate_semantics.py` | `MATCH` |
 | `tests/governance/test_tag_chain_ancestry.py` | `MATCH` |
+| `vendor/uor/PROVENANCE.md` | `MATCH` |
+| `vendor/uor/lake-manifest.json` | `MATCH` |
+| `vendor/uor/lakefile.lean` | `MATCH` |
+| `vendor/uor/lean-toolchain` | `MATCH` |
+| `vendor/uor/lean4/.uor-unproven.json` | `MATCH` |
+| `vendor/uor/lean4/LICENSE` | `MATCH` |
+| `vendor/uor/lean4/README.md` | `MATCH` |
+| `vendor/uor/lean4/UOR.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Enforcement.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Enums.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Examples.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Cohomology.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Conformance_.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Convergence.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Division.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Foundation.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Homology.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Morphism.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Observable.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Op.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Predicate.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Proof.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Reduction.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Resolver.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Schema.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/State.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Trace.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Individuals/Type_.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Pipeline.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Prelude.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Primitives.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Structures.lean` | `MATCH` |
+| `vendor/uor/lean4/UOR/Test.lean` | `MATCH` |
 
 ## Errors
 

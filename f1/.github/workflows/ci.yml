@@ -81,6 +81,7 @@ jobs:
         uses: leanprover/lean-action@v1
         with:
           build-args: "F1Square F1Cube"
+          lake-package-directory: f1
 
       # Mechanized-honesty gate: the genuine-proof layer must be axiom-clean —
       # no `sorry` (sorryAx), no `native_decide` (Lean.ofReduceBool), no stray axioms.
