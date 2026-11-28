@@ -1,7 +1,7 @@
 {
   "schema": "uor/f1-cube-blueprint-links/v1",
   "blueprint": "docs/blueprint/blueprint.tex",
-  "checked_at": "2026-11-28T15:52:57+00:00",
+  "checked_at": "2026-11-28T00:00:00+00:00",
   "labels": [
     "def:affine-cube",
     "def:cycle-foundations",

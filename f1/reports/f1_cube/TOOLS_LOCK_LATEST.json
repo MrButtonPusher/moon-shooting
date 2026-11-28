@@ -1,0 +1,249 @@
+{
+  "schema": "uor/f1-cube-tools-lock-report/v1",
+  "checked_at": "2026-11-28T00:00:00+00:00",
+  "lock_schema": "uor/f1-cube-tools/v1",
+  "change_rule": "Pinned-file changes require a new ADR and a same-change tools.lock digest update.",
+  "entries": [
+    {
+      "key": "sha256:.githooks/pre-commit",
+      "path": ".githooks/pre-commit",
+      "expected": "246e962f738b8854aea97f7ff838319d01077e79b0e00651db616ff13e801d1c",
+      "actual": "246e962f738b8854aea97f7ff838319d01077e79b0e00651db616ff13e801d1c",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:.github/workflows/ci.yml",
+      "path": ".github/workflows/ci.yml",
+      "expected": "4b3a27f1aa26eaf0bca9bb4e067f5f748879cee3693da350cb04ac40f309feff",
+      "actual": "4b3a27f1aa26eaf0bca9bb4e067f5f748879cee3693da350cb04ac40f309feff",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:CONTRIBUTING.md",
+      "path": "CONTRIBUTING.md",
+      "expected": "8c324836b03672fc75bdb90a271df97074b9ca0e1049c8a44bd39e508cc48e04",
+      "actual": "8c324836b03672fc75bdb90a271df97074b9ca0e1049c8a44bd39e508cc48e04",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube.lean",
+      "path": "F1Cube.lean",
+      "expected": "529e4d820e36438fc08da6f94c3b72b07e0ce586d1024b13f0f1ad393db1ebdd",
+      "actual": "529e4d820e36438fc08da6f94c3b72b07e0ce586d1024b13f0f1ad393db1ebdd",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Arithmetic/SpecZProduct.lean",
+      "path": "F1Cube/Arithmetic/SpecZProduct.lean",
+      "expected": "7fcfbaac63b1c5868af97243f54cdbcb8e38b0647f4c84da8732b1c75028e47e",
+      "actual": "7fcfbaac63b1c5868af97243f54cdbcb8e38b0647f4c84da8732b1c75028e47e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Cycles.lean",
+      "path": "F1Cube/Cycles.lean",
+      "expected": "1ec736d9d6f45113d754f66d885dfb52f8dbdfeab2d7afd1c93eb2f1083f6198",
+      "actual": "1ec736d9d6f45113d754f66d885dfb52f8dbdfeab2d7afd1c93eb2f1083f6198",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Cycles/Fundamentals.lean",
+      "path": "F1Cube/Cycles/Fundamentals.lean",
+      "expected": "8e7ef938931593d4aac5c591537dbc7689d17e582ee46224c7d7d5e09e85d5e3",
+      "actual": "8e7ef938931593d4aac5c591537dbc7689d17e582ee46224c7d7d5e09e85d5e3",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Equivalence/Cube.lean",
+      "path": "F1Cube/Equivalence/Cube.lean",
+      "expected": "90042e0acaef5991bc969a753285bbf164c17a29d277b195d5aa751b93020edf",
+      "actual": "90042e0acaef5991bc969a753285bbf164c17a29d277b195d5aa751b93020edf",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Integration.lean",
+      "path": "F1Cube/Integration.lean",
+      "expected": "1eb22c09c9694e2b581b2a642bd8943c38e54e88048d4970e1403e1dff5dc483",
+      "actual": "1eb22c09c9694e2b581b2a642bd8943c38e54e88048d4970e1403e1dff5dc483",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Integration/Faces.lean",
+      "path": "F1Cube/Integration/Faces.lean",
+      "expected": "94680e34778511d958cc9c6c80a87043f2f0307a3381b8d62a3e31811d37533e",
+      "actual": "94680e34778511d958cc9c6c80a87043f2f0307a3381b8d62a3e31811d37533e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Smoke.lean",
+      "path": "F1Cube/Smoke.lean",
+      "expected": "489e943e34abf7eb8e33e50599ba04a18e5afba531d654859d7e96fc11d852cf",
+      "actual": "489e943e34abf7eb8e33e50599ba04a18e5afba531d654859d7e96fc11d852cf",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/Toric/NormalFan.lean",
+      "path": "F1Cube/Toric/NormalFan.lean",
+      "expected": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d",
+      "actual": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:FORBIDDEN_AXIOMS.md",
+      "path": "FORBIDDEN_AXIOMS.md",
+      "expected": "9070c0c4069e2d3916a02cae0af575681de77cda85c0d5b52f5bf38c35b5021b",
+      "actual": "9070c0c4069e2d3916a02cae0af575681de77cda85c0d5b52f5bf38c35b5021b",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:NON_GOALS.md",
+      "path": "NON_GOALS.md",
+      "expected": "130bd53ad3a80d584516a0a3c0c6d68efc81f5b16184157e3797016593e1c90f",
+      "actual": "130bd53ad3a80d584516a0a3c0c6d68efc81f5b16184157e3797016593e1c90f",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:REVIEWERS.md",
+      "path": "REVIEWERS.md",
+      "expected": "64ed5b43f7d5cb77c9f5f697cadbd66554c8ae29d2a8e47a46b9b085ee830a84",
+      "actual": "64ed5b43f7d5cb77c9f5f697cadbd66554c8ae29d2a8e47a46b9b085ee830a84",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/README.md",
+      "path": "docs/adr/README.md",
+      "expected": "8e23894eb892f9a26680f42d7ade9280980db194ab5495df2a2e2a20410e42f8",
+      "actual": "8e23894eb892f9a26680f42d7ade9280980db194ab5495df2a2e2a20410e42f8",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/branch-protection.md",
+      "path": "docs/adr/_governance/branch-protection.md",
+      "expected": "b29773defc2455e99eabb44cad4acf84e044e96cefecaae77912aa2b83adcd0c",
+      "actual": "b29773defc2455e99eabb44cad4acf84e044e96cefecaae77912aa2b83adcd0c",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/check_adr_log.py",
+      "path": "docs/adr/_governance/check_adr_log.py",
+      "expected": "cdca110557f440dd843189e5aba7df50f3ef48611c0afa77b79a0d63e87397f4",
+      "actual": "cdca110557f440dd843189e5aba7df50f3ef48611c0afa77b79a0d63e87397f4",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/check_phase_gates.py",
+      "path": "docs/adr/_governance/check_phase_gates.py",
+      "expected": "00efaa6e6b1ab0b67a87e535bb9f92915ce834f090a220481c3685a5fe3d30b4",
+      "actual": "00efaa6e6b1ab0b67a87e535bb9f92915ce834f090a220481c3685a5fe3d30b4",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/check_tools_lock.py",
+      "path": "docs/adr/_governance/check_tools_lock.py",
+      "expected": "84bb7cc3272a54faa88ffaf70465524a6db7e5e240d948436f88667e3ac41416",
+      "actual": "84bb7cc3272a54faa88ffaf70465524a6db7e5e240d948436f88667e3ac41416",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/claim-register-schema.md",
+      "path": "docs/adr/_governance/claim-register-schema.md",
+      "expected": "74d77fb5e21cfd4c23d9e7bac0612b62f0e350074e67d2bb568b7e0d6605a00a",
+      "actual": "74d77fb5e21cfd4c23d9e7bac0612b62f0e350074e67d2bb568b7e0d6605a00a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:lake-manifest.json",
+      "path": "lake-manifest.json",
+      "expected": "f8f4eee70ee12dff42a323818078091136a1c3020aad62a4856684e578622f84",
+      "actual": "f8f4eee70ee12dff42a323818078091136a1c3020aad62a4856684e578622f84",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:lean-toolchain",
+      "path": "lean-toolchain",
+      "expected": "38e1db7f371dcb49f3c83ddd2a7b9298c71455dc8f86e5605bb4c1e269863e45",
+      "actual": "38e1db7f371dcb49f3c83ddd2a7b9298c71455dc8f86e5605bb4c1e269863e45",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/audit_axioms.lean",
+      "path": "scripts/audit_axioms.lean",
+      "expected": "b3df40f276a7859e4ad992631a27bc6bb6aef73ef9fa453dd93d03ecbf5a5ea1",
+      "actual": "b3df40f276a7859e4ad992631a27bc6bb6aef73ef9fa453dd93d03ecbf5a5ea1",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/audit_f1cube.lean",
+      "path": "scripts/audit_f1cube.lean",
+      "expected": "19a676edc16e808eb5004d5e4ca585daf821376d909235f824b6114efd56cce8",
+      "actual": "19a676edc16e808eb5004d5e4ca585daf821376d909235f824b6114efd56cce8",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/audit_f1cube_integration.lean",
+      "path": "scripts/audit_f1cube_integration.lean",
+      "expected": "a3c05fca4a7938a8bb102b22d8b8a72052a0dedf13a0cd7a0e69d71ac0c81170",
+      "actual": "a3c05fca4a7938a8bb102b22d8b8a72052a0dedf13a0cd7a0e69d71ac0c81170",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/check_blueprint.py",
+      "path": "scripts/check_blueprint.py",
+      "expected": "f35edc1d7ac31e1e4842ba4ed79006c43d30c4cfa8552f9ce3085559e110fd0b",
+      "actual": "f35edc1d7ac31e1e4842ba4ed79006c43d30c4cfa8552f9ce3085559e110fd0b",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/check_forbidden_markers.py",
+      "path": "scripts/check_forbidden_markers.py",
+      "expected": "b0192069edded8b719818be09e2eb71bb6136491a0e4f230ae5df69a519eba10",
+      "actual": "b0192069edded8b719818be09e2eb71bb6136491a0e4f230ae5df69a519eba10",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/check_propext_scope.py",
+      "path": "scripts/check_propext_scope.py",
+      "expected": "449e0c4944a26b42bc4cbd53638047f226c90b5e2614513e3e0abd8f6393c9c6",
+      "actual": "449e0c4944a26b42bc4cbd53638047f226c90b5e2614513e3e0abd8f6393c9c6",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/generate_f1cube_attestation.py",
+      "path": "scripts/generate_f1cube_attestation.py",
+      "expected": "c625b07bef23d3999d41539aff3e620c256962d64f1476ce663e963338bb186a",
+      "actual": "c625b07bef23d3999d41539aff3e620c256962d64f1476ce663e963338bb186a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/generate_f1cube_integration_attestation.py",
+      "path": "scripts/generate_f1cube_integration_attestation.py",
+      "expected": "7857da59e594dfc0a13a563c5b64664ba049629f836a3a97a73d0edf2aea5fef",
+      "actual": "7857da59e594dfc0a13a563c5b64664ba049629f836a3a97a73d0edf2aea5fef",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/honesty_audit.sh",
+      "path": "scripts/honesty_audit.sh",
+      "expected": "6585c9aa9390b83f021fdd64784bc7ce66d6e601586a1853a71570ef1680748f",
+      "actual": "6585c9aa9390b83f021fdd64784bc7ce66d6e601586a1853a71570ef1680748f",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:tests/f1_cube/test_boundary_decomposition.py",
+      "path": "tests/f1_cube/test_boundary_decomposition.py",
+      "expected": "137e2aca42afb93137359775d3a35eecf00de8cd0754264baad9827af875f162",
+      "actual": "137e2aca42afb93137359775d3a35eecf00de8cd0754264baad9827af875f162",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:tests/f1_cube/test_metamorphic_axes.py",
+      "path": "tests/f1_cube/test_metamorphic_axes.py",
+      "expected": "3b3bc52ba43568cef8a1e79623341f14ae590bb590cf01912f7cbfb46a42742f",
+      "actual": "3b3bc52ba43568cef8a1e79623341f14ae590bb590cf01912f7cbfb46a42742f",
+      "status": "MATCH"
+    }
+  ],
+  "errors": [],
+  "status": "OK",
+  "rh_status": "NOT_EVALUATED"
+}

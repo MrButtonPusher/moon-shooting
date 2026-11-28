@@ -1,6 +1,6 @@
 # F1-Cube Blueprint Links — Latest
 
-**Checked:** 2026-11-28T15:52:57+00:00  
+**Checked:** 2026-11-28T00:00:00+00:00  
 **Rule:** resolved targets are real artifacts; planned targets are declared P1/P2 requirements.
 
 | Label | Kind | \lean{} target | State |

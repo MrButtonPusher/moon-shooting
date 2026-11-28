@@ -1,6 +1,6 @@
 # F1-Cube Boundary Tests — Latest
 
-**Checked:** 2026-11-28T15:53:04+00:00  
+**Checked:** 2026-11-28T00:00:00+00:00  
 **Status:** `PASS`  
 **Scope:** Lean scaffolding data and theorem names; not a geometric proof.
 

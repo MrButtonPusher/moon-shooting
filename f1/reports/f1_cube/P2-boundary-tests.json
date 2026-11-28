@@ -1,6 +1,6 @@
 {
   "schema": "uor/f1-cube-boundary-tests/v1",
-  "checked_at": "2026-11-28T15:53:04+00:00",
+  "checked_at": "2026-11-28T00:00:00+00:00",
   "status": "PASS",
   "sources": {
     "sha256:F1Cube/Toric/NormalFan.lean": "88d3a52265fd8610120b036482508a0305d8defb0e466c47846c8f9e81c3f41d",

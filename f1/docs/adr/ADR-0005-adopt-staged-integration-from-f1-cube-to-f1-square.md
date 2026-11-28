@@ -116,6 +116,21 @@ We adopt staged, auditable integration. [MODEL]
 3. No new axiom appears in `#print axioms` output.
 4. All boundary, metamorphic, and parity tests pass.
 
+### Acceptance clause — scaffold, not geometry (effective only upon promotion)
+
+Acceptance of ADR-0005 accepts the scaffold, not the geometry. A phase-gate reading of "P2 math 3/3" means **three scoped scaffold artifacts** (face data, cycle foundations, and their adequacy review), not that the cube is formalized. The following are P2-exit non-claims:
+
+1. No cone/fan incidence, normal-fan universal property, or scheme-theoretic face is formalized; boundary decomposition is not proved as a geometric theorem.
+2. No refinement relation between the cube face lattice and the square structure is stated or proved.
+3. `F1Cycle` records integer support only; higher-cycle and motive semantics are not formalized in P2.
+4. The metamorphic tests validate data-level relabeling and parity only, not geometric invariance; no cycle-to-RH implication is asserted and `F1C-007` remains `NOT_EVALUATED`.
+
+These non-claims are binding on acceptance: passing tests or an axiom-clean attestation never converts them into claims.
+
+### P3 entry conditions (binding)
+
+P3 may not begin until all four gaps above are closed and recorded in a named gap-closure review that lists `GAP-1` through `GAP-4`, names a registered reviewer, and carries a date. `F1C-004` and `F1C-005` remain `NOT_EVALUATED` until those gaps close. The claim-register schema enforces this: evidence links and a review are insufficient for these two claims without a `gap_closure` record. Acceptance of ADR-0005 therefore does not authorize P3 entry by itself.
+
 ## Links
 
 - Source plan: [`docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md`](../PLAN-F1-CUBE-PRODUCTION-GRADE.md)

@@ -1,6 +1,6 @@
 # F1Cube Phase 1 Attestation — ADR-0004
 
-**Checked:** 2026-11-28T15:53:03+00:00  
+**Checked:** 2026-11-28T00:00:00+00:00  
 **Status:** `AXIOM_CLEAN`  
 **Scope:** asserted scaffolding theorems only; the equivalence proposition is not inhabited by this report.
 

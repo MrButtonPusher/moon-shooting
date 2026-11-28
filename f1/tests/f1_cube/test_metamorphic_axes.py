@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -18,6 +19,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 TORIC = ROOT / "F1Cube" / "Toric" / "NormalFan.lean"
 REPORT_DIR = ROOT / "reports" / "f1_cube"
+
+
+def report_timestamp() -> str:
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    lock = ROOT / "tools.lock"
+    if lock.exists():
+        date = json.loads(lock.read_text()).get("generated", "1970-01-01")
+        return f"{date}T00:00:00+00:00"
+    return "1970-01-01T00:00:00+00:00"
 
 RAY_RE = re.compile(
     r"f1c_(face|edge|vertex)Ray\s+\(?(-?\d+)\)?\s+\(?(-?\d+)\)?\s+\(?(-?\d+)\)?"
@@ -120,7 +133,7 @@ def main() -> None:
         )
 
     ok = all(check["passed"] for check in checks)
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = report_timestamp()
     payload = {
         "schema": "uor/f1-cube-metamorphic-tests/v1",
         "checked_at": checked_at,

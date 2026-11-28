@@ -1,0 +1,14 @@
+{
+  "schema": "uor/f1-cube-propext-scope/v1",
+  "checked_at": "2026-11-28T00:00:00+00:00",
+  "policy": "FORBIDDEN_AXIOMS.md",
+  "policy_sha256": "9070c0c4069e2d3916a02cae0af575681de77cda85c0d5b52f5bf38c35b5021b",
+  "scope_rule": "fully-qualified theorem name; path and namespace are irrelevant",
+  "quot_sound_policy": "baseline-allowed in {propext, Quot.sound}",
+  "allowed_count": 109,
+  "observed_count": 109,
+  "unapproved": [],
+  "stale_allowlist_entries": [],
+  "status": "OK",
+  "rh_status": "NOT_EVALUATED"
+}

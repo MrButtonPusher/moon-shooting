@@ -1,14 +1,26 @@
 {
-  "schema": "uor/f1-cube-claim-register/v1",
+  "schema": "uor/f1-cube-claim-register/v2",
   "generated": "2026-11-28",
   "source_plan": "docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md",
   "source_formulation": "docs/F1 Cube Formulation.txt",
   "rh_status": "NOT_EVALUATED",
   "policy": {
-    "universal_claim_requires": ["kernel_attestation", "axiom_audit", "adequacy_review"],
+    "universal_claim_requires": [
+      "kernel_attestation",
+      "axiom_audit",
+      "adequacy_review"
+    ],
     "finite_agreement_is_not_proof": true,
     "accepted_adr_bodies_are_immutable": true,
-    "axiom_subset": ["propext", "Quot.sound"]
+    "axiom_subset": [
+      "propext",
+      "Quot.sound"
+    ],
+    "evidence_links_are_non_promoting": true,
+    "non_not_evaluated_requires": [
+      "named_reviewer",
+      "dated_evaluation_record"
+    ]
   },
   "claims": [
     {
@@ -20,7 +32,34 @@
       "formal_module": "F1Cube/Arithmetic/SpecZProduct.lean",
       "tests": [],
       "attestation": null,
-      "falsifiers": ["definition collapses dimension", "universal property fails"]
+      "falsifiers": [
+        "definition collapses dimension",
+        "universal property fails"
+      ],
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [
+        {
+          "kind": "formal_module",
+          "path": "F1Cube/Arithmetic/SpecZProduct.lean",
+          "promotes_claim": false
+        },
+        {
+          "kind": "attestation",
+          "path": "reports/f1_cube/0004-Cube-verify.json",
+          "promotes_claim": false
+        },
+        {
+          "kind": "review",
+          "path": "reviews/P1-adequacy.md",
+          "promotes_claim": false
+        }
+      ],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     },
     {
       "id": "F1C-002",
@@ -31,7 +70,34 @@
       "formal_module": "F1Cube/Toric/NormalFan.lean",
       "tests": [],
       "attestation": null,
-      "falsifiers": ["fan is not the normal fan of the cube", "central-origin rays are not reproduced"]
+      "falsifiers": [
+        "fan is not the normal fan of the cube",
+        "central-origin rays are not reproduced"
+      ],
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [
+        {
+          "kind": "formal_module",
+          "path": "F1Cube/Toric/NormalFan.lean",
+          "promotes_claim": false
+        },
+        {
+          "kind": "attestation",
+          "path": "reports/f1_cube/0004-Cube-verify.json",
+          "promotes_claim": false
+        },
+        {
+          "kind": "review",
+          "path": "reviews/P1-adequacy.md",
+          "promotes_claim": false
+        }
+      ],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     },
     {
       "id": "F1C-003",
@@ -42,7 +108,34 @@
       "formal_module": "F1Cube/Equivalence/Cube.lean",
       "tests": [],
       "attestation": null,
-      "falsifiers": ["no structure-preserving bijection", "face lattice mismatch"]
+      "falsifiers": [
+        "no structure-preserving bijection",
+        "face lattice mismatch"
+      ],
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [
+        {
+          "kind": "formal_module",
+          "path": "F1Cube/Equivalence/Cube.lean",
+          "promotes_claim": false
+        },
+        {
+          "kind": "attestation",
+          "path": "reports/f1_cube/0004-Cube-verify.json",
+          "promotes_claim": false
+        },
+        {
+          "kind": "review",
+          "path": "reviews/P1-adequacy.md",
+          "promotes_claim": false
+        }
+      ],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     },
     {
       "id": "F1C-004",
@@ -56,7 +149,44 @@
         "tests/f1_cube/test_metamorphic_axes.py"
       ],
       "attestation": null,
-      "falsifiers": ["boundary face count mismatch", "incidence lattice fails refinement"]
+      "falsifiers": [
+        "boundary face count mismatch",
+        "incidence lattice fails refinement"
+      ],
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [
+        {
+          "kind": "formal_module",
+          "path": "F1Cube/Integration/Faces.lean",
+          "promotes_claim": false
+        },
+        {
+          "kind": "test",
+          "path": "tests/f1_cube/test_boundary_decomposition.py",
+          "promotes_claim": false
+        },
+        {
+          "kind": "test",
+          "path": "tests/f1_cube/test_metamorphic_axes.py",
+          "promotes_claim": false
+        },
+        {
+          "kind": "attestation",
+          "path": "reports/f1_cube/0005-Faces-verify.json",
+          "promotes_claim": false
+        },
+        {
+          "kind": "review",
+          "path": "reviews/P2-adequacy.md",
+          "promotes_claim": false
+        }
+      ],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     },
     {
       "id": "F1C-005",
@@ -67,7 +197,34 @@
       "formal_module": "F1Cube/Cycles/Fundamentals.lean",
       "tests": [],
       "attestation": null,
-      "falsifiers": ["operations depend on the target conclusion", "axiom gate fails"]
+      "falsifiers": [
+        "operations depend on the target conclusion",
+        "axiom gate fails"
+      ],
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [
+        {
+          "kind": "formal_module",
+          "path": "F1Cube/Cycles/Fundamentals.lean",
+          "promotes_claim": false
+        },
+        {
+          "kind": "attestation",
+          "path": "reports/f1_cube/0005-Faces-verify.json",
+          "promotes_claim": false
+        },
+        {
+          "kind": "review",
+          "path": "reviews/P2-adequacy.md",
+          "promotes_claim": false
+        }
+      ],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     },
     {
       "id": "F1C-006",
@@ -76,10 +233,39 @@
       "status": "NOT_EVALUATED",
       "adr": "ADR-0006",
       "formal_module": "F1Cube/",
-      "tests": ["scripts/honesty_audit.sh"],
+      "tests": [
+        "scripts/honesty_audit.sh"
+      ],
       "attestation": null,
-      "falsifiers": ["axiom audit fails", "F1Cube theorem is absent from audit coverage"],
-      "note": "MEASURED for the existing F1Square/ layer only; not yet evaluated for F1Cube/."
+      "falsifiers": [
+        "axiom audit fails",
+        "F1Cube theorem is absent from audit coverage"
+      ],
+      "note": "MEASURED for the existing F1Square/ layer only; not yet evaluated for F1Cube/.",
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [
+        {
+          "kind": "formal_module",
+          "path": "F1Cube/",
+          "promotes_claim": false
+        },
+        {
+          "kind": "test",
+          "path": "scripts/honesty_audit.sh",
+          "promotes_claim": false
+        },
+        {
+          "kind": "attestation",
+          "path": "scripts/audit_axioms.lean",
+          "promotes_claim": false
+        }
+      ],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     },
     {
       "id": "F1C-007",
@@ -90,7 +276,18 @@
       "formal_module": null,
       "tests": [],
       "attestation": null,
-      "falsifiers": ["no precise bridge theorem", "critical-line conclusion unproved"]
+      "falsifiers": [
+        "no precise bridge theorem",
+        "critical-line conclusion unproved"
+      ],
+      "evaluation_status": "NOT_EVALUATED",
+      "evidence_links": [],
+      "evaluation_reviewer": null,
+      "evaluation_record": null,
+      "reviewer_key_id": null,
+      "evaluation_record_sha256": null,
+      "evaluation_record_signature": null,
+      "gap_closure": null
     }
   ]
 }

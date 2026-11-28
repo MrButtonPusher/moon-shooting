@@ -70,6 +70,17 @@ if [ -n "$nonminimal" ]; then
   exit 1
 fi
 
+# 4a. Propext scope is by explicitly enumerated theorem name, never by path or namespace.
+#     Quot.sound is baseline-allowed; [propext]-only results must appear in §6 of the
+#     versioned, hash-pinned FORBIDDEN_AXIOMS.md policy.
+printf '%s\n' "$out" | python3 scripts/check_propext_scope.py
+
+# 4b. Versioned, comment-aware source-marker check. FORBIDDEN_AXIOMS.md is the reviewed
+#     list; its digest is pinned in tools.lock. This catches `unsafe`, `@[implemented_by]`,
+#     and source-level `axiom`/`Classical.choice` that `#print axioms` cannot always expose.
+echo "== versioned forbidden-marker policy =="
+python3 scripts/check_forbidden_markers.py
+
 # 5. NO-SMUGGLING (v0.21.0 stage G, Gate A). The missing-object pairing must be defined from the
 #    atlas rule ALONE — never from the spectral diagonal λ. Baking λ into the pairing
 #    (`atlasPair := −2λ`) would make Gate A trivial while relocating the crux into Gate B (the

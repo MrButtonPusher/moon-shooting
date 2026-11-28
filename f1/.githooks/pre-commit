@@ -25,6 +25,14 @@ python3 docs/adr/_governance/check_phase_gates.py
 echo " [PRE-COMMIT] Blueprint link gate"
 python3 scripts/check_blueprint.py
 
+# Digest-pinned tools and policies must match the working tree.
+echo " [PRE-COMMIT] Tools lock verification"
+python3 docs/adr/_governance/check_tools_lock.py
+
+# Versioned, comment-aware forbidden-marker policy (fast local mirror of the audit).
+echo " [PRE-COMMIT] Forbidden marker check"
+python3 scripts/check_forbidden_markers.py
+
 # ADR-0005 data-level falsifier checks: fast tests over cube/face/cycle scaffolding.
 # These are advisory evidence checks, not proof of geometry or claim promotion.
 echo " [PRE-COMMIT] F1Cube boundary and metamorphic data tests"

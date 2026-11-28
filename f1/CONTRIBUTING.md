@@ -9,7 +9,13 @@ This repository uses an **append-only, verification-bound decision log** at [`do
 3. **Tag every substantive claim** as `[MEASURED]`, `[MODEL]`, or `[FRONTIER]`, and make the frontmatter `Basis summary` match the inline counts exactly.
 4. **Theorem-shaped ADRs stay `Proposed`** until `lexlean_module` is attested by an existing report named in `attestation`. Non-theorem ADRs are `Accepted`.
 5. **Keep RH open.** No ADR, test, or documentation change may assert a Riemann Hypothesis proof or promote a finite numerical check into a universal claim.
-6. **Keep the axiom gate strict.** Do not reintroduce `Classical.choice` or weaken the `{propext, Quot.sound}` subset enforced by [`scripts/honesty_audit.sh`](scripts/honesty_audit.sh).
+6. **Keep the axiom gate strict.** Do not reintroduce `Classical.choice` or weaken the `{propext, Quot.sound}` subset enforced by [`scripts/honesty_audit.sh`](scripts/honesty_audit.sh). `Quot.sound` is baseline-allowed; `[propext]`-only theorems must be enumerated by fully-qualified name in [`FORBIDDEN_AXIOMS.md`](FORBIDDEN_AXIOMS.md) §6, never inherited from a directory. The policy, checker, and audit scripts are pinned in [`tools.lock`](tools.lock).
+7. **Stay inside scope.** Read [`NON_GOALS.md`](NON_GOALS.md) before proposing a new theorem or claim. Passing a gate never expands the scope.
+8. **Respect branch protection.** The pre-commit hook is a courtesy fast loop; the merge guarantee is hosting-platform protection, currently `OPEN — mitigated by signed gate-closure tags` as documented in [`branch-protection.md`](docs/adr/_governance/branch-protection.md).
+
+## Governance authorization
+
+The CI/honesty/test wiring in this repository is implementation of the already-`Accepted` non-theorem decisions **ADR-0006** (dual-layer CI, axiom hygiene, comprehensive testing) and **ADR-0007** (versioned release and maintenance controls). It is not a new decision and is not implementation-before-acceptance. No accepted ADR body has been edited to record it; this section is the contributor-facing map.
 
 ## Adding or correcting an ADR
 
@@ -30,7 +36,7 @@ This repository uses an **append-only, verification-bound decision log** at [`do
 
 ## Claim promotion and phase gates (ADR-0002)
 
-The machine-readable register is [`reports/f1_cube_claim_register.json`](reports/f1_cube_claim_register.json). It is the only place where claim status changes.
+The machine-readable register is [`reports/f1_cube_claim_register.json`](reports/f1_cube_claim_register.json). It is the only place where claim status changes. Its typed schema is [`claim-register-schema.md`](docs/adr/_governance/claim-register-schema.md): every claim carries `evaluation_status` and non-promoting `evidence_links`. Any status other than `NOT_EVALUATED` requires a reviewer listed in [`REVIEWERS.md`](REVIEWERS.md), a matching key ID, a dated evaluation record, its SHA-256, and a detached signature. `F1C-004` and `F1C-005` additionally require a named gap-closure record.
 
 | Status | Meaning | Required evidence |
 | :--- | :--- | :--- |
@@ -45,7 +51,9 @@ Rules:
 1. Never promote `[FRONTIER]` to `[MEASURED]` without a kernel attestation.
 2. `F1C-007` (RH bridge) is permanently `NOT_EVALUATED` unless a separate audited proof is supplied; the checker rejects any attestation on it.
 3. Every claim keeps an ADR link, a basis, named falsifiers, and `tests`/`attestation` fields even when empty or `null`.
-4. Adequacy reviews live in [`reviews/`](reviews/README.md) and use the [review template](reviews/ADEQUACY_REVIEW_TEMPLATE.md).
+4. Every `evidence_links` entry must set `promotes_claim: false`. A passing test, attestation, or finite computation is evidence that a check ran; it is not a review and never promotes a claim.
+5. Adequacy reviews live in [`reviews/`](reviews/README.md) and use the [review template](reviews/ADEQUACY_REVIEW_TEMPLATE.md). A review must name a registered reviewer, carry a `YYYY-MM-DD` date, and be signed; its SHA-256 is pinned in the register. A bare JSON reviewer name is self-assertable and is rejected.
+6. `F1C-004` and `F1C-005` are gap-locked: passing tests or a review are not enough. Promotion requires a named gap-closure record covering all four P2 gaps, as required by ADR-0005's P3 entry conditions.
 
 Phase gates are defined in [`phase_gates.json`](docs/adr/_governance/phase_gates.json) and evaluated by:
 
@@ -59,7 +67,9 @@ A gate closes only when its governing ADR is `Accepted` **and** every mathematic
 ## Automated enforcement
 
 - **Pre-commit:** ADR conformance runs first, then the phase-gate report is regenerated, then the existing test and honesty gates run.
-- **CI:** `.github/workflows/ci.yml` runs both governance checks on every push and pull request.
+- **CI:** `.github/workflows/ci.yml` runs the governance checks, the Lean builds, the honesty audit, both attestations, and the P2 data tests on every push and pull request.
+- **Tools lock:** `check_tools_lock.py` verifies every pinned file digest. Changing a pinned policy, checker, or audit script requires a new ADR and a same-change `tools.lock` update.
+- **Deterministic artifacts:** generators use `SOURCE_DATE_EPOCH` when set and otherwise the `tools.lock` generated date; every generator therefore behaves identically in pre-commit and CI without extra env setup. CI regenerates reports and fails on `git diff --exit-code -- reports/ tools.lock`, plus a `git status --porcelain` check scoped only to `reports/` and `tools.lock`, so committed reports must be byte-identical to regenerated output without failing on unrelated scratch files.
 - **ADR checker scope:** numbering, source-plan links, required sections, basis counts, attestation bindings, accepted-body hashes, manifest freshness, claim IDs/statuses/bases, test and attestation paths, RH bridge lock, and README links.
 - **Gate checker scope:** ADR acceptance state plus every mathematical and evidence requirement listed in `phase_gates.json`; outputs paired `PHASE_GATES_LATEST.md` / `.json` reports.
 - **Blueprint checker scope:** every `\lean{}` target resolves or is a declared P1/P2 requirement, every `\uses{}` label exists, and the dependency graph is acyclic; outputs `P0-blueprint-links.md` / `.json`.

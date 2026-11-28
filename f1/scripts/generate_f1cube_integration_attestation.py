@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from datetime import datetime, timezone
@@ -23,6 +24,18 @@ AUDIT = ROOT / "scripts" / "audit_f1cube_integration.lean"
 REPORT_DIR = ROOT / "reports" / "f1_cube"
 ALLOWED_AXIOMS = {"propext", "Quot.sound"}
 FORBIDDEN_MARKERS = ("sorryAx", "ofReduceBool", "trustCompiler")
+
+
+def report_timestamp() -> str:
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    lock = ROOT / "tools.lock"
+    if lock.exists():
+        date = json.loads(lock.read_text()).get("generated", "1970-01-01")
+        return f"{date}T00:00:00+00:00"
+    return "1970-01-01T00:00:00+00:00"
 
 EXPECTED_THEOREMS = [
     "UOR.Bridge.F1Cube.smoke_identity",
@@ -92,7 +105,7 @@ def main() -> None:
         and not forbidden_output
         and not nonminimal
     )
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = report_timestamp()
 
     payload = {
         "schema": "uor/f1-cube-attestation/v1",

@@ -1,7 +1,7 @@
 {
   "schema": "uor/f1-cube-phase-gate-report/v1",
   "source_config": "docs/adr/_governance/phase_gates.json",
-  "checked_at": "2026-11-28T15:52:58+00:00",
+  "checked_at": "2026-11-28T00:00:00+00:00",
   "close_rule": "A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.",
   "rh_status": "NOT_EVALUATED",
   "gates": [

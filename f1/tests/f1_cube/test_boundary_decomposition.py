@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -20,6 +21,18 @@ INTEGRATION = ROOT / "F1Cube" / "Integration" / "Faces.lean"
 CYCLES = ROOT / "F1Cube" / "Cycles" / "Fundamentals.lean"
 REPORT_DIR = ROOT / "reports" / "f1_cube"
 ATTESTATION = REPORT_DIR / "0005-Faces-verify.json"
+
+
+def report_timestamp() -> str:
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    lock = ROOT / "tools.lock"
+    if lock.exists():
+        date = json.loads(lock.read_text()).get("generated", "1970-01-01")
+        return f"{date}T00:00:00+00:00"
+    return "1970-01-01T00:00:00+00:00"
 
 RAY_RE = re.compile(
     r"f1c_(face|edge|vertex)Ray\s+\(?(-?\d+)\)?\s+\(?(-?\d+)\)?\s+\(?(-?\d+)\)?"
@@ -128,7 +141,7 @@ def main() -> None:
         )
 
     ok = all(check["passed"] for check in checks)
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = report_timestamp()
     payload = {
         "schema": "uor/f1-cube-boundary-tests/v1",
         "checked_at": checked_at,

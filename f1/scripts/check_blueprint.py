@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +22,17 @@ ROOT = Path(__file__).resolve().parents[1]
 BLUEPRINT = ROOT / "docs" / "blueprint" / "blueprint.tex"
 GATE_CONFIG = ROOT / "docs" / "adr" / "_governance" / "phase_gates.json"
 REPORT_DIR = ROOT / "reports" / "f1_cube"
+
+
+def report_timestamp() -> str:
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    if ROOT.joinpath("tools.lock").exists():
+        date = json.loads(ROOT.joinpath("tools.lock").read_text()).get("generated", "1970-01-01")
+        return f"{date}T00:00:00+00:00"
+    return "1970-01-01T00:00:00+00:00"
 
 BLOCK = re.compile(
     r"\\begin\{(definition|theorem|lemma)\}\\label\{([^}]+)\}(.*?)\\end\{\1\}",
@@ -111,7 +123,7 @@ def main() -> None:
     for cycle in cycles:
         errors.append("dependency cycle: " + " -> ".join(cycle))
 
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = report_timestamp()
     payload = {
         "schema": "uor/f1-cube-blueprint-links/v1",
         "blueprint": str(BLUEPRINT.relative_to(ROOT)),

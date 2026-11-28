@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+r"""Verify the audited tool/policy lock against the current tree.
+
+Every `sha256:<path>` entry in tools.lock must match the file on disk. A set of
+governance-critical files is mandatory: removing their entries is also a failure.
+Changing any pinned file requires a new ADR and a synchronized tools.lock update
+in the same change; CI fails on drift, so the lock cannot be edited silently.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+LOCK = ROOT / "tools.lock"
+REPORT_DIR = ROOT / "reports" / "f1_cube"
+
+REQUIRED_KEYS = [
+    "sha256:lean-toolchain",
+    "sha256:lake-manifest.json",
+    "sha256:.github/workflows/ci.yml",
+    "sha256:.githooks/pre-commit",
+    "sha256:CONTRIBUTING.md",
+    "sha256:FORBIDDEN_AXIOMS.md",
+    "sha256:REVIEWERS.md",
+    "sha256:NON_GOALS.md",
+    "sha256:scripts/honesty_audit.sh",
+    "sha256:scripts/audit_axioms.lean",
+    "sha256:scripts/check_forbidden_markers.py",
+    "sha256:scripts/check_propext_scope.py",
+    "sha256:scripts/check_blueprint.py",
+    "sha256:scripts/generate_f1cube_attestation.py",
+    "sha256:scripts/audit_f1cube.lean",
+    "sha256:scripts/generate_f1cube_integration_attestation.py",
+    "sha256:scripts/audit_f1cube_integration.lean",
+    "sha256:docs/adr/README.md",
+    "sha256:docs/adr/_governance/check_adr_log.py",
+    "sha256:docs/adr/_governance/check_phase_gates.py",
+    "sha256:docs/adr/_governance/check_tools_lock.py",
+    "sha256:docs/adr/_governance/claim-register-schema.md",
+    "sha256:docs/adr/_governance/branch-protection.md",
+    "sha256:F1Cube.lean",
+    "sha256:F1Cube/Smoke.lean",
+    "sha256:F1Cube/Arithmetic/SpecZProduct.lean",
+    "sha256:F1Cube/Toric/NormalFan.lean",
+    "sha256:F1Cube/Equivalence/Cube.lean",
+    "sha256:F1Cube/Integration/Faces.lean",
+    "sha256:F1Cube/Cycles/Fundamentals.lean",
+    "sha256:tests/f1_cube/test_boundary_decomposition.py",
+    "sha256:tests/f1_cube/test_metamorphic_axes.py",
+]
+
+
+def report_timestamp() -> str:
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    if LOCK.exists():
+        date = json.loads(LOCK.read_text()).get("generated", "1970-01-01")
+        return f"{date}T00:00:00+00:00"
+    return "1970-01-01T00:00:00+00:00"
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> None:
+    errors: list[str] = []
+    entries: list[dict] = []
+    if not LOCK.exists():
+        raise SystemExit("FAIL: missing tools.lock")
+    lock = json.loads(LOCK.read_text())
+    if lock.get("schema") != "uor/f1-cube-tools/v1":
+        errors.append(f"unexpected schema {lock.get('schema')!r}")
+    digests = lock.get("digests", {})
+    if not isinstance(digests, dict):
+        errors.append("tools.lock digests is not an object")
+        digests = {}
+
+    for key in REQUIRED_KEYS:
+        if key not in digests:
+            errors.append(f"missing required lock entry {key}")
+
+    for key, expected in sorted(digests.items()):
+        if not isinstance(key, str) or not key.startswith("sha256:"):
+            errors.append(f"malformed lock entry {key!r}")
+            continue
+        rel = key.split(":", 1)[1]
+        path = ROOT / rel
+        if not path.exists():
+            errors.append(f"locked file is missing: {rel}")
+            continue
+        actual = sha256(path)
+        matches = actual == expected
+        if not matches:
+            errors.append(f"digest drift: {rel} (expected {expected}, got {actual})")
+        entries.append(
+            {
+                "key": key,
+                "path": rel,
+                "expected": expected,
+                "actual": actual,
+                "status": "MATCH" if matches else "DRIFT",
+            }
+        )
+
+    policy = ROOT / "FORBIDDEN_AXIOMS.md"
+    if policy.exists() and not re.search(r"^\*\*Policy version:\*\*\s+\S", policy.read_text(), re.M):
+        errors.append("FORBIDDEN_AXIOMS.md has no version line")
+
+    ok = not errors
+    checked_at = report_timestamp()
+    payload = {
+        "schema": "uor/f1-cube-tools-lock-report/v1",
+        "checked_at": checked_at,
+        "lock_schema": lock.get("schema"),
+        "change_rule": "Pinned-file changes require a new ADR and a same-change tools.lock digest update.",
+        "entries": entries,
+        "errors": errors,
+        "status": "OK" if ok else "FAIL",
+        "rh_status": "NOT_EVALUATED",
+    }
+    REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    (REPORT_DIR / "TOOLS_LOCK_LATEST.json").write_text(json.dumps(payload, indent=2) + "\n")
+
+    lines = [
+        "# Tools Lock Report — Latest",
+        "",
+        f"**Checked:** {checked_at}  ",
+        f"**Status:** `{payload['status']}`  ",
+        f"**Rule:** {payload['change_rule']}",
+        "",
+        "| Pinned file | Status |",
+        "| :--- | :--- |",
+    ]
+    for entry in entries:
+        lines.append(f"| `{entry['path']}` | `{entry['status']}` |")
+    lines.extend(["", "## Errors", ""])
+    lines.extend([f"- {error}" for error in errors] if errors else ["None."])
+    lines.extend(["", "This report is generated; do not hand-edit it.", ""])
+    (REPORT_DIR / "TOOLS_LOCK_LATEST.md").write_text("\n".join(lines))
+
+    print(f"tools-lock: {payload['status']} ({len(entries)} pinned files)")
+    for error in errors:
+        print(f"FAIL: {error}")
+    if not ok:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

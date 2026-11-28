@@ -33,6 +33,12 @@ This directory is the authoritative, append-only decision record for the product
 - [`_governance/check_adr_log.py`](_governance/check_adr_log.py) — required ADR and claim conformance checker.
 - [`_governance/phase_gates.json`](_governance/phase_gates.json) — machine-readable P0–P4 exit requirements.
 - [`_governance/check_phase_gates.py`](_governance/check_phase_gates.py) — phase-gate evaluator and report generator.
+- [`_governance/check_tools_lock.py`](_governance/check_tools_lock.py) — mandatory digest verifier for audited tools and policies.
+- [`_governance/claim-register-schema.md`](_governance/claim-register-schema.md) — typed claim schema; evidence links never promote claims.
+- [`_governance/branch-protection.md`](_governance/branch-protection.md) — external merge-gate requirement (not verifiable from the working tree).
+- [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.
+- [`REVIEWERS.md`](../../REVIEWERS.md) — reviewer key registry for signed evaluation records and gate-closure tags.
+- [`NON_GOALS.md`](../../NON_GOALS.md) — binding boundaries that gates cannot expand.
 - [`reports/f1_cube/PHASE_GATES_LATEST.md`](../../reports/f1_cube/PHASE_GATES_LATEST.md) — generated current gate state.
 - [`docs/blueprint/blueprint.tex`](../blueprint/blueprint.tex) — Phase 0 mathematical blueprint.
 - [`scripts/check_blueprint.py`](../../scripts/check_blueprint.py) — blueprint `lean`/`uses` gate.

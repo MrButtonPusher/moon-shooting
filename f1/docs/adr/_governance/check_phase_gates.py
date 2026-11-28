@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,6 +23,18 @@ GOV = Path(__file__).resolve().parent
 CONFIG = GOV / "phase_gates.json"
 ADR_DIR = GOV.parent
 REPORT_DIR = ROOT / "reports" / "f1_cube"
+
+
+def report_timestamp() -> str:
+    """Reproducible timestamp: SOURCE_DATE_EPOCH, else the tools.lock date."""
+    epoch = os.environ.get("SOURCE_DATE_EPOCH")
+    if epoch:
+        return datetime.fromtimestamp(int(epoch), timezone.utc).isoformat(timespec="seconds")
+    lock = ROOT / "tools.lock"
+    if lock.exists():
+        date = json.loads(lock.read_text()).get("generated", "1970-01-01")
+        return f"{date}T00:00:00+00:00"
+    return "1970-01-01T00:00:00+00:00"
 
 
 def adr_statuses() -> dict[str, str]:
@@ -121,7 +134,7 @@ def main() -> None:
     args = parser.parse_args()
 
     config = json.loads(CONFIG.read_text())
-    checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    checked_at = report_timestamp()
     results = evaluate(config, adr_statuses())
 
     payload = {

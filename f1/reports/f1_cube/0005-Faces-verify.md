@@ -1,6 +1,6 @@
 # F1Cube Phase 2 Attestation — ADR-0005
 
-**Checked:** 2026-11-28T15:53:04+00:00  
+**Checked:** 2026-11-28T00:00:00+00:00  
 **Status:** `AXIOM_CLEAN`  
 **Scope:** all public F1Cube theorems through Phase 2; asserted theorems only.
 

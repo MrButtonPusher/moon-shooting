@@ -115,6 +115,12 @@ We adopt the dual-model formulation and a fail-closed equivalence gate. [MODEL]
 3. All public declarations satisfy the axiom subset `{propext, Quot.sound}`.
 4. A superseding ADR is opened if the accepted statement later needs correction.
 
+### Acceptance clarification (effective only upon promotion)
+
+The single proved incidence datum in the Phase 2 scaffold (`f1c_vertex_on_face_example`) is a falsifier-visible smoke datum, **not** a satisfaction of ADR-0004's incidence requirement. It proves one Boolean incidence fact over hard-coded ray data; it does not establish fan/cone incidence, a normal-fan universal property, or scheme-theoretic faces. Full incidence geometry is explicitly deferred beyond P1: P2 supplies data-level checks only, and geometric adequacy remains `NOT_EVALUATED`. Acceptance of ADR-0004 does not assert that an equivalence witness exists; `CubeEquivalenceStatement` remains uninhabited until separately attested and reviewed.
+
+This paragraph is a **re-scope of P1**, not a side clarification. An acceptance vote is explicitly a vote on the re-scoped P1, with “incidence geometry deferred beyond P1” as a stated acceptance condition. A vote for the original unreduced obligation is not a vote for this ADR.
+
 ## Links
 
 - Source plan: [`docs/PLAN-F1-CUBE-PRODUCTION-GRADE.md`](../PLAN-F1-CUBE-PRODUCTION-GRADE.md)

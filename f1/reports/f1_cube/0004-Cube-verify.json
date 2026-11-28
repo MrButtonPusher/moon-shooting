@@ -1,7 +1,7 @@
 {
   "schema": "uor/f1-cube-attestation/v1",
   "adr": "ADR-0004",
-  "checked_at": "2026-11-28T15:53:03+00:00",
+  "checked_at": "2026-11-28T00:00:00+00:00",
   "audit_script": "scripts/audit_f1cube.lean",
   "audit_script_sha256": "19a676edc16e808eb5004d5e4ca585daf821376d909235f824b6114efd56cce8",
   "command": "lake env lean --tstack=16000000 scripts/audit_f1cube.lean",

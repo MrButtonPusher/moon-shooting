@@ -1,6 +1,6 @@
 # F1-Cube Phase Gates — Latest
 
-**Checked:** 2026-11-28T15:52:58+00:00  
+**Checked:** 2026-11-28T00:00:00+00:00  
 **Schema:** `uor/f1-cube-phase-gates/v1`  
 **Rule:** A gate closes only when its governing ADR is Accepted and every mathematical and evidence requirement exists.
 

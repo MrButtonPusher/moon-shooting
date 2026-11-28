@@ -21,6 +21,11 @@ jobs:
       - name: ADR conformance gate
         run: python3 docs/adr/_governance/check_adr_log.py
 
+      # The honesty audit, policy document, and governing scripts are digest-pinned.
+      # A change to any of them requires a new ADR and a same-change tools.lock update.
+      - name: Tools lock verification
+        run: python3 docs/adr/_governance/check_tools_lock.py
+
       # ADR-0002 phase-gate report: claims and gate evidence are published with
       # every verification run. Open gates are visible; claim promotion is
       # enforced by the ADR conformance gate above.
@@ -59,3 +64,17 @@ jobs:
         run: |
           python3 tests/f1_cube/test_boundary_decomposition.py
           python3 tests/f1_cube/test_metamorphic_axes.py
+
+      # Every generator uses SOURCE_DATE_EPOCH, falling back to the tools.lock date.
+      # Regeneration must therefore be byte-identical to the committed artifacts.
+      # The status check is deliberately scoped to generated paths only, so unrelated
+      # untracked files (editor temps, scratch notes) do not create false failures.
+      - name: Generated artifacts drift check
+        run: |
+          git diff --exit-code -- reports/ tools.lock
+          status="$(git status --porcelain -- reports/ tools.lock)"
+          if [ -n "$status" ]; then
+            echo "FAIL: generated artifacts changed on regeneration:" >&2
+            printf '%s\n' "$status" >&2
+            exit 1
+          fi
