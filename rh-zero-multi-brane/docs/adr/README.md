@@ -7,7 +7,7 @@ All decisions are grounded in the architectural roadmap in [`../ADR Plan Product
 
 | Status | Count |
 |---|---|
-| Accepted | 8 |
+| Accepted | 9 |
 | Proposed | 0 |
 | Deprecated / Superseded | 0 |
 
@@ -23,6 +23,7 @@ All decisions are grounded in the architectural roadmap in [`../ADR Plan Product
 | [0006](ADR-0006-coupled-dual-channel-regularizers.md) | Couple spectral error-term and sieve regularizers into a unified reliability loss | B | CDR | Accepted | `spec/adr/0006/DualChannel.lex.tex` | `316f8ca7…` | `test_regularizers.py` |
 | [0007](ADR-0007-production-test-harness-benchmarks-ci-cd.md) | Adopt production-grade test and benchmark harness with automated reporting and CI/CD integration | A | CDR | Accepted | `none` | `none` | `benchmark_rh_scaling.py` |
 | [0008](ADR-0008-trr-milestones-production-implementation.md) | Implement TRR milestones: numerical stress benchmarks, pre-commit CI/CD gating, and downstream platform integration | A | TRR | Accepted | `none` | `none` | `benchmark_rh_scaling.py` |
+| [0009](ADR-0009-adopt-industry-best-practices-production-grade.md) | Adopt evidence-gated production-grade engineering and mathematical adequacy controls | A | PDR | Accepted | `none` | `none` | `check_adr_log.py`, `run_tests.py` |
 
 ## Workstream critical path
 

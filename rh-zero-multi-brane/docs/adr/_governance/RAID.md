@@ -7,6 +7,10 @@
 | **RAID-003** | Assumption | The spectral and combinatorial channels share a common multiplicity structure | `MODEL` | Open | Coupled dual-channel loss $R_{\text{err}} + R_{\text{bin}}$ in $Z\text{-MOD}$. | CDR |
 | **RAID-004** | Issue | Original notes `Riemann-zero-as-multi-brane.txt` contain unformatted discussion blocks | `MEASURED` | Closed | Formalized into structured ADRs and executable mathematical tests. | PDR |
 | **RAID-005** | Dependency | Requires Python 3 standard library with reproducible numerical routines | `MEASURED` | Closed | Test harness implemented using pure Python with exact fractions and float fallback. | PDR |
+| **RAID-006** | Issue | The three-class matrix Q is singular (rank 2, null vector `(1,1,-1)`), contradicting the claimed signature `(1,2)` | `MEASURED` | Open | Resolve `Δ ∼ F_h + F_v`; define the independent basis; recompute the form; supersede ADR-0004; do not cite Hodge verification until settled. | CDR / TRR |
+| **RAID-007** | Issue | `spec/adr/0004/F1Square.lex.tex` proves reflexive definitions and does not encode the intersection form, Hodge hypotheses, or RH implication | `MEASURED` | Open | Encode the real matrix/bilinear form and full hypotheses; require an adequacy review for each theorem. | TRR |
+| **RAID-008** | Risk | README and test messages state constructive equivalence to RH or Hodge verification beyond current evidence | `MEASURED` | Open | Add claim register; mark RH bridge `NOT_EVALUATED`; narrow Hodge test messages; update README current-state table. | PDR / TRR |
+| **RAID-009** | Dependency | CI workflow paths and receipt comparison assume a layout that is not guaranteed by a clean checkout | `MEASURED` | Open | Use repository-relative paths, pinned action SHAs, and artifact drift checks in required PR workflows. | PDR / SOW |
 
 ## Conventions
 - `Basis` uses the taxonomy in [`provenance.md`](provenance.md).
