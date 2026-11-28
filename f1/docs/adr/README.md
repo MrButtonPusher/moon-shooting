@@ -40,6 +40,7 @@ This directory is the authoritative, append-only decision record for the product
 - [`_governance/voting.md`](_governance/voting.md) — signed, tagged ADR acceptance procedure and quorum.
 - [`../../governance/reviewer-keys.asc`](../../governance/reviewer-keys.asc) — pinned public keys for the reviewer trust registry.
 - [`../../scripts/check_gate_tag_chain.py`](../../scripts/check_gate_tag_chain.py) — signed gate-tag existence, signature, and ancestry verifier.
+- [`../../scripts/check_vote_records.py`](../../scripts/check_vote_records.py) — vote-record SHA-256 sidecar and detached-signature verifier.
 - [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, and deterministic bootstrap.
 - [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.
 - [`REVIEWERS.md`](../../REVIEWERS.md) — reviewer key registry for signed evaluation records and gate-closure tags.

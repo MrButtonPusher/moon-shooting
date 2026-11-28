@@ -33,9 +33,14 @@
 | `lake-manifest.json` | `MATCH` |
 | `lean-toolchain` | `MATCH` |
 | `reviews/README.md` | `MATCH` |
+| `reviews/VOTE-ADR-0008-bootstrap-addendum.md` | `MATCH` |
+| `reviews/VOTE-ADR-0008-bootstrap-addendum.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0008-bootstrap-addendum.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0008-bootstrap-addendum.md.sha256` | `MATCH` |
 | `reviews/VOTE-ADR-0008.md` | `MATCH` |
 | `reviews/VOTE-ADR-0008.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
 | `reviews/VOTE-ADR-0008.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/VOTE-ADR-0008.md.sha256` | `MATCH` |
 | `scripts/audit_axioms.lean` | `MATCH` |
 | `scripts/audit_f1cube.lean` | `MATCH` |
 | `scripts/audit_f1cube_integration.lean` | `MATCH` |
@@ -43,6 +48,7 @@
 | `scripts/check_forbidden_markers.py` | `MATCH` |
 | `scripts/check_gate_tag_chain.py` | `MATCH` |
 | `scripts/check_propext_scope.py` | `MATCH` |
+| `scripts/check_vote_records.py` | `MATCH` |
 | `scripts/generate_f1cube_attestation.py` | `MATCH` |
 | `scripts/generate_f1cube_integration_attestation.py` | `MATCH` |
 | `scripts/honesty_audit.sh` | `MATCH` |

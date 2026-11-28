@@ -129,7 +129,14 @@ These non-claims are binding on acceptance: passing tests or an axiom-clean atte
 
 ### P3 entry conditions (binding)
 
-P3 may not begin until all four gaps above are closed and recorded in a named gap-closure review that lists `GAP-1` through `GAP-4`, names a registered reviewer, and carries a date. `F1C-004` and `F1C-005` remain `NOT_EVALUATED` until those gaps close. The claim-register schema enforces this: evidence links and a review are insufficient for these two claims without a `gap_closure` record. Acceptance of ADR-0005 therefore does not authorize P3 entry by itself.
+P3 begins when the four P2-exit gaps are **closed as completion criteria**, not merely described. A named gap-closure review must record each numbered condition below, name a registered reviewer, carry a date, and be signed:
+
+1. **GAP-1 — lattice refinement:** a refinement theorem between the cube face lattice and the square structure is proven and attested.
+2. **GAP-2 — geometric boundary decomposition:** boundary decomposition is proven as a geometric theorem, not only checked over finite scaffolding data.
+3. **GAP-3 — fan/cone interface:** the fan/cone incidence and normal-fan universal property, including the scheme-theoretic face scope, are **stated**; their proof may land in P3.
+4. **GAP-4 — motive scope:** motive semantics are explicitly recorded as out of scope, with `F1Cycle` retained as integer support only and metamorphic tests explicitly not counted as geometric invariance.
+
+`F1C-004` and `F1C-005` remain `NOT_EVALUATED` until all four conditions are met. The claim-register schema enforces that evidence links, an attestation, or a reviewer alone cannot promote them without a `gap_closure` record naming `GAP-1` through `GAP-4`. Acceptance of ADR-0005 authorizes the P2 scaffold only; it does not authorize P3 entry by itself.
 
 ## Links
 

@@ -36,6 +36,9 @@ python3 scripts/check_forbidden_markers.py
 # Governance rule tests: fail-closed signatures, strict OPEN semantics, tag
 # ancestry, and deterministic bootstrap. The positive signed-tag chain check
 # runs in CI, where reviewer keys and all tags are fetched explicitly.
+echo " [PRE-COMMIT] Vote-record hash and signature check"
+python3 scripts/check_vote_records.py
+
 echo " [PRE-COMMIT] Governance rule tests"
 python3 tests/governance/test_gpg_fail_closed.py
 python3 tests/governance/test_strict_gate_semantics.py

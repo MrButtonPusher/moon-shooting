@@ -47,10 +47,16 @@ jobs:
           python3 tests/governance/test_tag_chain_ancestry.py
           python3 tests/governance/test_bootstrap_timestamp.py
 
-      # Signed-tag ancestry is checked on every run. Missing GPG or a missing
-      # required tag is a failure; only the post-vote tag is optional.
+      # Vote records bind SHA-256 sidecars to detached signatures from every
+      # active reviewer key. Missing GPG or a missing sidecar is a failure.
+      - name: Vote-record hash and signature check
+        run: python3 scripts/check_vote_records.py
+
+      # Signed gate tags are checked on every run. Missing GPG or a missing
+      # required tag is a failure; only the post-vote tag is optional. The
+      # bootstrap alias is required so the tag chain matches voting.md.
       - name: Signed gate-tag chain check
-        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --optional p1-p2-closure
+        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --optional p1-p2-closure
 
       # ADR-0002 phase-gate report: claims and gate evidence are published with
       # every verification run. Open gates are visible; claim promotion is

@@ -7,15 +7,15 @@
     {
       "key": "sha256:.githooks/pre-commit",
       "path": ".githooks/pre-commit",
-      "expected": "fc78ba116127c05ada488fa80c089a7a0c5329d86d998f6413b8ff62b20b6eb0",
-      "actual": "fc78ba116127c05ada488fa80c089a7a0c5329d86d998f6413b8ff62b20b6eb0",
+      "expected": "c42789f407fd06e41d9a5ede7016f3154cab259d3695568eb473ac37d4cd384c",
+      "actual": "c42789f407fd06e41d9a5ede7016f3154cab259d3695568eb473ac37d4cd384c",
       "status": "MATCH"
     },
     {
       "key": "sha256:.github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "expected": "54187d54d07ed9419af5af5cded9a420cc663c835fff039f3fa5b64dde473aa4",
-      "actual": "54187d54d07ed9419af5af5cded9a420cc663c835fff039f3fa5b64dde473aa4",
+      "expected": "48ff9393ec5bf67071f8ddf55f84a0d0d8723b6ad327bed842e9c63ed20f37a6",
+      "actual": "48ff9393ec5bf67071f8ddf55f84a0d0d8723b6ad327bed842e9c63ed20f37a6",
       "status": "MATCH"
     },
     {
@@ -105,8 +105,8 @@
     {
       "key": "sha256:REVIEWERS.md",
       "path": "REVIEWERS.md",
-      "expected": "eaaab4afb82ad4562cf4ac2ac26c15f7c385f4227a2166bfb33a94b71cf7a2fa",
-      "actual": "eaaab4afb82ad4562cf4ac2ac26c15f7c385f4227a2166bfb33a94b71cf7a2fa",
+      "expected": "eea3f2d148c2503ce346301ccf712ee1451cd0f189798b51bb19f584c1cecf41",
+      "actual": "eea3f2d148c2503ce346301ccf712ee1451cd0f189798b51bb19f584c1cecf41",
       "status": "MATCH"
     },
     {
@@ -119,8 +119,8 @@
     {
       "key": "sha256:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "expected": "bf9e086f08a0b941ad1da517fa69e4dc00a9574859ef04e57d13feb85e7ac42a",
-      "actual": "bf9e086f08a0b941ad1da517fa69e4dc00a9574859ef04e57d13feb85e7ac42a",
+      "expected": "c91b84498107aefbeb13c392501542d2935864cfe312d334e2e77b43c2b0c2ee",
+      "actual": "c91b84498107aefbeb13c392501542d2935864cfe312d334e2e77b43c2b0c2ee",
       "status": "MATCH"
     },
     {
@@ -133,8 +133,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_adr_log.py",
       "path": "docs/adr/_governance/check_adr_log.py",
-      "expected": "d4a8f3e3e21ac597b362e8178c46229e69f11975c89da3a516152057ae89f8fd",
-      "actual": "d4a8f3e3e21ac597b362e8178c46229e69f11975c89da3a516152057ae89f8fd",
+      "expected": "38246697dede5fa86d664c2ddeb17b958d8d11c430061c5c9b2875cd4c24f7d9",
+      "actual": "38246697dede5fa86d664c2ddeb17b958d8d11c430061c5c9b2875cd4c24f7d9",
       "status": "MATCH"
     },
     {
@@ -147,8 +147,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "4bb39cde6e42f856a736813e0a6b47d726d9c79156c1e0bd81e3ea7719bab7ec",
-      "actual": "4bb39cde6e42f856a736813e0a6b47d726d9c79156c1e0bd81e3ea7719bab7ec",
+      "expected": "315d8896c7bcb46aed3a9ebae08d7164daf34060051b2f9e4ec6882d6bba38ab",
+      "actual": "315d8896c7bcb46aed3a9ebae08d7164daf34060051b2f9e4ec6882d6bba38ab",
       "status": "MATCH"
     },
     {
@@ -161,8 +161,8 @@
     {
       "key": "sha256:docs/adr/_governance/voting.md",
       "path": "docs/adr/_governance/voting.md",
-      "expected": "ad6e05fd5d059215016927a2fe9942f0d8e166f6438628f9520ba7371c701f5d",
-      "actual": "ad6e05fd5d059215016927a2fe9942f0d8e166f6438628f9520ba7371c701f5d",
+      "expected": "27a107f2af528a8244fdbb4222c9529ce27469a7184c860d8fa4502ae08bda36",
+      "actual": "27a107f2af528a8244fdbb4222c9529ce27469a7184c860d8fa4502ae08bda36",
       "status": "MATCH"
     },
     {
@@ -189,8 +189,36 @@
     {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "cbed3f2a1fff259646f490b938b47ccc2cb863d19345c94dd2db2cec1785c8a1",
-      "actual": "cbed3f2a1fff259646f490b938b47ccc2cb863d19345c94dd2db2cec1785c8a1",
+      "expected": "5c44b42f3eef32cdf351d779f60ea52255f46da8a98f8fd6cb06132c584279a9",
+      "actual": "5c44b42f3eef32cdf351d779f60ea52255f46da8a98f8fd6cb06132c584279a9",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md",
+      "path": "reviews/VOTE-ADR-0008-bootstrap-addendum.md",
+      "expected": "930abba0841191e6e154a87ec01ed5e9e23369cdf92d330ece5b2731c896f38f",
+      "actual": "930abba0841191e6e154a87ec01ed5e9e23369cdf92d330ece5b2731c896f38f",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/VOTE-ADR-0008-bootstrap-addendum.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "527bffd7f8e8b51e4ea3990c4e205364c1ff44257fc95d20c9d7b2530da7c496",
+      "actual": "527bffd7f8e8b51e4ea3990c4e205364c1ff44257fc95d20c9d7b2530da7c496",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.72F87038689194E2.asc",
+      "path": "reviews/VOTE-ADR-0008-bootstrap-addendum.md.72F87038689194E2.asc",
+      "expected": "610b17bcec816fc3e7646f19c08cd2dc6962ed7e143c84291d097aee5100df9e",
+      "actual": "610b17bcec816fc3e7646f19c08cd2dc6962ed7e143c84291d097aee5100df9e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0008-bootstrap-addendum.md.sha256",
+      "path": "reviews/VOTE-ADR-0008-bootstrap-addendum.md.sha256",
+      "expected": "fccaeb1bff8962177d6a266676d05d8d9985610bd44e4ae743c0559ee7609cab",
+      "actual": "fccaeb1bff8962177d6a266676d05d8d9985610bd44e4ae743c0559ee7609cab",
       "status": "MATCH"
     },
     {
@@ -212,6 +240,13 @@
       "path": "reviews/VOTE-ADR-0008.md.72F87038689194E2.asc",
       "expected": "59792b2f49890f5d41115a843081e5142f21a16007b666916c25568ad972408d",
       "actual": "59792b2f49890f5d41115a843081e5142f21a16007b666916c25568ad972408d",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/VOTE-ADR-0008.md.sha256",
+      "path": "reviews/VOTE-ADR-0008.md.sha256",
+      "expected": "8c9329b8542f8bb16898d53309b0261e611a3fac18f30950f911232d46f8d1de",
+      "actual": "8c9329b8542f8bb16898d53309b0261e611a3fac18f30950f911232d46f8d1de",
       "status": "MATCH"
     },
     {
@@ -252,8 +287,8 @@
     {
       "key": "sha256:scripts/check_gate_tag_chain.py",
       "path": "scripts/check_gate_tag_chain.py",
-      "expected": "dbce02c65242429c39f5aa718cfe205c42ecd74282919a47bc6af886cf7f4841",
-      "actual": "dbce02c65242429c39f5aa718cfe205c42ecd74282919a47bc6af886cf7f4841",
+      "expected": "4b6c7e145e4026309dae115292eba0f8d3c8c27fc40454a9ef54829769af42e9",
+      "actual": "4b6c7e145e4026309dae115292eba0f8d3c8c27fc40454a9ef54829769af42e9",
       "status": "MATCH"
     },
     {
@@ -261,6 +296,13 @@
       "path": "scripts/check_propext_scope.py",
       "expected": "449e0c4944a26b42bc4cbd53638047f226c90b5e2614513e3e0abd8f6393c9c6",
       "actual": "449e0c4944a26b42bc4cbd53638047f226c90b5e2614513e3e0abd8f6393c9c6",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/check_vote_records.py",
+      "path": "scripts/check_vote_records.py",
+      "expected": "df434c9167e619805f4dcc639ca8f817ab2058aaf8082c64c9c33eb007da4fbe",
+      "actual": "df434c9167e619805f4dcc639ca8f817ab2058aaf8082c64c9c33eb007da4fbe",
       "status": "MATCH"
     },
     {

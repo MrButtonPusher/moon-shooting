@@ -116,12 +116,14 @@ def reviewer_registry() -> dict[str, tuple[str, str]]:
         return {}
     registry: dict[str, tuple[str, str]] = {}
     pattern = (
-        r"^\|\s*([^|]+?)\s*\|\s*`([0-9A-Fa-f]+)`\s*\|\s*`([0-9A-Fa-f]+)`\s*\|"
+        r"^\|\s*([^|]+?)\s*\|\s*`([0-9A-Fa-f]+)`\s*\|\s*`([0-9A-Fa-f]+)`\s*"
+        r"\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|"
     )
-    for identity, key_id, fingerprint in re.findall(
+    for identity, key_id, fingerprint, _scope, status in re.findall(
         pattern, REGISTRY.read_text(), re.M
     ):
-        registry[identity.strip()] = (key_id.upper(), fingerprint.upper())
+        if status.strip().lower() == "active":
+            registry[identity.strip()] = (key_id.upper(), fingerprint.upper())
     return registry
 
 
