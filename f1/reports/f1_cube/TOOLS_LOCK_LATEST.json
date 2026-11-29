@@ -154,8 +154,8 @@
     {
       "key": "sha256:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "expected": "01497498fbc021d0b5d6c99b70935361dccd23ada73bb51792e1380f84d36941",
-      "actual": "01497498fbc021d0b5d6c99b70935361dccd23ada73bb51792e1380f84d36941",
+      "expected": "8b40c07b9ee5f1d9fd13f2378667c4b6eacee061a0871faf194a33780cbefac1",
+      "actual": "8b40c07b9ee5f1d9fd13f2378667c4b6eacee061a0871faf194a33780cbefac1",
       "status": "MATCH"
     },
     {
@@ -182,8 +182,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "6798f7a653f53c24e4f62d66b4f79c9abe49979d17d469e08f3c0ce7ef8cd892",
-      "actual": "6798f7a653f53c24e4f62d66b4f79c9abe49979d17d469e08f3c0ce7ef8cd892",
+      "expected": "b60c468359930b9a0d4858ddc16087d2b1f7f3e4b7f3af044998eb11cbdfaa48",
+      "actual": "b60c468359930b9a0d4858ddc16087d2b1f7f3e4b7f3af044998eb11cbdfaa48",
       "status": "MATCH"
     },
     {
@@ -205,6 +205,20 @@
       "path": "docs/adr/_governance/gap-2-design.md",
       "expected": "b37e8e5e05b88e746c7c414045bdea79e683dddc20bbbb1cbf08d2e361884744",
       "actual": "b37e8e5e05b88e746c7c414045bdea79e683dddc20bbbb1cbf08d2e361884744",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/gap-3-design.md",
+      "path": "docs/adr/_governance/gap-3-design.md",
+      "expected": "90bd13ca935b01563962b553ef03e37c4da39cb710f56414fe396df2c853af48",
+      "actual": "90bd13ca935b01563962b553ef03e37c4da39cb710f56414fe396df2c853af48",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/gap-4-design.md",
+      "path": "docs/adr/_governance/gap-4-design.md",
+      "expected": "394e9c868db9356fd9f8eafb989c77251126f410a81866836ad8684a5ddb21f5",
+      "actual": "394e9c868db9356fd9f8eafb989c77251126f410a81866836ad8684a5ddb21f5",
       "status": "MATCH"
     },
     {
@@ -306,6 +320,62 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:reviews/GAP-3-closure.md",
+      "path": "reviews/GAP-3-closure.md",
+      "expected": "f8d0b9ddb6cbca9b8e9c69fbd9cecffbdff383a5415be05cd22e73a7efa325dc",
+      "actual": "f8d0b9ddb6cbca9b8e9c69fbd9cecffbdff383a5415be05cd22e73a7efa325dc",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-3-closure.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/GAP-3-closure.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "7def0b33c82ef6b290f486706c3d19029ad0d9b503da4bb2d9606c82818085c2",
+      "actual": "7def0b33c82ef6b290f486706c3d19029ad0d9b503da4bb2d9606c82818085c2",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-3-closure.md.72F87038689194E2.asc",
+      "path": "reviews/GAP-3-closure.md.72F87038689194E2.asc",
+      "expected": "886ffb26abe36a5ab89c3e26f629e56441a4dbb59c421b450a8b446f0299f563",
+      "actual": "886ffb26abe36a5ab89c3e26f629e56441a4dbb59c421b450a8b446f0299f563",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-3-closure.md.sha256",
+      "path": "reviews/GAP-3-closure.md.sha256",
+      "expected": "2fbb7850bd86e5cc15e9b30c19ab2fc3ce7afc3158662dbd6ebe613455abe6b2",
+      "actual": "2fbb7850bd86e5cc15e9b30c19ab2fc3ce7afc3158662dbd6ebe613455abe6b2",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-4-closure.md",
+      "path": "reviews/GAP-4-closure.md",
+      "expected": "68ce1fadb718c07c181b64be9456718d6c2ec56c4ff0a1fa3a2c6cf8bcf089b1",
+      "actual": "68ce1fadb718c07c181b64be9456718d6c2ec56c4ff0a1fa3a2c6cf8bcf089b1",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-4-closure.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/GAP-4-closure.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "09f51bfe092d22aa8b5b3ad19a70eea50d5ef3c82a10f1e79bbbd352e7b398d7",
+      "actual": "09f51bfe092d22aa8b5b3ad19a70eea50d5ef3c82a10f1e79bbbd352e7b398d7",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-4-closure.md.72F87038689194E2.asc",
+      "path": "reviews/GAP-4-closure.md.72F87038689194E2.asc",
+      "expected": "3259fc0354fd152d1f7cc9966cc074529974a9767fb42f5d3732274c0cd56997",
+      "actual": "3259fc0354fd152d1f7cc9966cc074529974a9767fb42f5d3732274c0cd56997",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-4-closure.md.sha256",
+      "path": "reviews/GAP-4-closure.md.sha256",
+      "expected": "f98dc9f72fca14c427a60b992cb46b87ff441df1afad30e21279ff5803275427",
+      "actual": "f98dc9f72fca14c427a60b992cb46b87ff441df1afad30e21279ff5803275427",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:reviews/PUSH-ADR-0004-0005.md",
       "path": "reviews/PUSH-ADR-0004-0005.md",
       "expected": "775cc3f9600251713654174ed3985e94746795634e477eec6bae475885c90429",
@@ -315,8 +385,8 @@
     {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "5fd6a568ef4a36135f6882eb0e6a7d2eb454067d9d17a5a308be89daf5213ca1",
-      "actual": "5fd6a568ef4a36135f6882eb0e6a7d2eb454067d9d17a5a308be89daf5213ca1",
+      "expected": "b4005149a2f864a81e09a8747511b17944541bb76129c6a1e08e515dba358af9",
+      "actual": "b4005149a2f864a81e09a8747511b17944541bb76129c6a1e08e515dba358af9",
       "status": "MATCH"
     },
     {

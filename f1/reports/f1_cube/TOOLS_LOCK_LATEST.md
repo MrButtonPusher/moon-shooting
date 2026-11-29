@@ -35,6 +35,8 @@
 | `docs/adr/_governance/claim-register-schema.md` | `MATCH` |
 | `docs/adr/_governance/gap-1-design.md` | `MATCH` |
 | `docs/adr/_governance/gap-2-design.md` | `MATCH` |
+| `docs/adr/_governance/gap-3-design.md` | `MATCH` |
+| `docs/adr/_governance/gap-4-design.md` | `MATCH` |
 | `docs/adr/_governance/gap-closure.md` | `MATCH` |
 | `docs/adr/_governance/voting.md` | `MATCH` |
 | `governance/reviewer-keys.asc` | `MATCH` |
@@ -49,6 +51,14 @@
 | `reviews/GAP-2-closure.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
 | `reviews/GAP-2-closure.md.72F87038689194E2.asc` | `MATCH` |
 | `reviews/GAP-2-closure.md.sha256` | `MATCH` |
+| `reviews/GAP-3-closure.md` | `MATCH` |
+| `reviews/GAP-3-closure.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/GAP-3-closure.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/GAP-3-closure.md.sha256` | `MATCH` |
+| `reviews/GAP-4-closure.md` | `MATCH` |
+| `reviews/GAP-4-closure.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/GAP-4-closure.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/GAP-4-closure.md.sha256` | `MATCH` |
 | `reviews/PUSH-ADR-0004-0005.md` | `MATCH` |
 | `reviews/README.md` | `MATCH` |
 | `reviews/VOTE-ADR-0004-0005.md` | `MATCH` |
