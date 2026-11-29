@@ -8,7 +8,10 @@ This checker adds the gap-specific rules from
 attestation linkage, and the GAP-1 prerequisite for GAP-2.
 
 A closure record never promotes a claim. Claim promotion remains the separate,
-signed evaluation enforced by `docs/adr/_governance/check_adr_log.py`.
+signed evaluation enforced by `docs/adr/_governance/check_adr_log.py`. Squash
+merges do not preserve branch-tip commits in ancestry, so this checker also runs
+`check_tree_binding.py`: the governance preservation mechanism is tree equality
+plus record-byte binding, not ancestry.
 
 Usage:
     python3 scripts/check_gap_closures.py
@@ -21,6 +24,7 @@ import json
 import re
 from pathlib import Path
 
+from check_tree_binding import main as verify_tree_binding
 from check_vote_records import SIDECAR, reviewer_registry, verify_signature
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -173,6 +177,12 @@ def main() -> None:
         print(f"gap-closure chain: PASS ({len(GAPS)} records, quorum {len(active)}/{len(active)})")
     else:
         print(f"gap-closure chain: PARTIAL ({len(present)}/{len(GAPS)} closed; P3 not entered)")
+
+    # Squash merges drop reviewer-signed branch tips from main ancestry. The
+    # signed tree-binding record is therefore part of gap-closure verification:
+    # it proves signed-tree/merged-tree equality and that each closure record's
+    # pinned bytes are present in the merged tree. No claim is promoted here.
+    verify_tree_binding()
 
 
 if __name__ == "__main__":

@@ -5,6 +5,8 @@ Every `sha256:<path>` entry in tools.lock must match the file on disk. A set of
 governance-critical files is mandatory: removing their entries is also a failure.
 Changing any pinned file requires a new ADR and a synchronized tools.lock update
 in the same change; CI fails on drift, so the lock cannot be edited silently.
+The vendored `uor` source tree is enumerated from Git and every tracked file must
+be pinned, so a silent edit to vendored source cannot pass this check.
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -27,11 +30,14 @@ REQUIRED_KEYS = [
     "sha256:../.github/workflows/ci.yml",
     "sha256:.github/workflows/ci.yml",
     "sha256:.githooks/pre-commit",
+    "sha256:README.md",
+    "sha256:MAINTAINERS.md",
     "sha256:CONTRIBUTING.md",
     "sha256:FORBIDDEN_AXIOMS.md",
     "sha256:REVIEWERS.md",
     "sha256:governance/reviewer-keys.asc",
     "sha256:NON_GOALS.md",
+    "sha256:reports/f1_cube_claim_register.json",
     "sha256:scripts/honesty_audit.sh",
     "sha256:scripts/audit_axioms.lean",
     "sha256:scripts/check_forbidden_markers.py",
@@ -39,6 +45,8 @@ REQUIRED_KEYS = [
     "sha256:scripts/check_gate_tag_chain.py",
     "sha256:scripts/check_vote_records.py",
     "sha256:scripts/check_gap_closures.py",
+    "sha256:scripts/check_tree_binding.py",
+    "sha256:scripts/check_rh_obstruction.py",
     "sha256:scripts/check_blueprint.py",
     "sha256:scripts/generate_f1cube_attestation.py",
     "sha256:scripts/audit_f1cube.lean",
@@ -63,6 +71,7 @@ REQUIRED_KEYS = [
     "sha256:docs/adr/_governance/gap-2-design.md",
     "sha256:docs/adr/_governance/gap-3-design.md",
     "sha256:docs/adr/_governance/gap-4-design.md",
+    "sha256:docs/adr/_governance/repository-provenance.md",
     "sha256:reviews/README.md",
     "sha256:reviews/VOTE-ADR-0008.md",
     "sha256:reviews/VOTE-ADR-0008.md.0DF0F0CBBCA15DF6.asc",
@@ -101,6 +110,14 @@ REQUIRED_KEYS = [
     "sha256:reviews/GAP-4-closure.md.0DF0F0CBBCA15DF6.asc",
     "sha256:reviews/GAP-4-closure.md.72F87038689194E2.asc",
     "sha256:reviews/GAP-4-closure.md.sha256",
+    "sha256:reviews/P3-tree-binding.md",
+    "sha256:reviews/P3-tree-binding.md.0DF0F0CBBCA15DF6.asc",
+    "sha256:reviews/P3-tree-binding.md.72F87038689194E2.asc",
+    "sha256:reviews/P3-tree-binding.md.sha256",
+    "sha256:reviews/RH-ZMB-obstruction.md",
+    "sha256:reviews/RH-ZMB-obstruction.md.0DF0F0CBBCA15DF6.asc",
+    "sha256:reviews/RH-ZMB-obstruction.md.72F87038689194E2.asc",
+    "sha256:reviews/RH-ZMB-obstruction.md.sha256",
     # Vendored pinned uor sources; every file is also listed in vendor/uor/PROVENANCE.md.
     "sha256:vendor/uor/PROVENANCE.md",
     "sha256:vendor/uor/lake-manifest.json",
@@ -209,6 +226,25 @@ def main() -> None:
                 "status": "MATCH" if matches else "DRIFT",
             }
         )
+
+    # ADR-0010 makes the vendored uor tree the authoritative source because the
+    # upstream tag is unavailable. Pinning only the manifest would allow a silent
+    # source edit, so enumerate every tracked vendor file and require its digest.
+    try:
+        proc = subprocess.run(
+            ["git", "-C", str(ROOT), "ls-files", "--", "vendor/uor"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        vendor_files = [line.strip() for line in proc.stdout.splitlines() if line.strip()]
+    except (OSError, subprocess.CalledProcessError) as exc:
+        errors.append(f"cannot enumerate tracked vendor/uor files: {exc}")
+        vendor_files = []
+    for rel in vendor_files:
+        key = f"sha256:{rel}"
+        if key not in digests:
+            errors.append(f"unpinned vendored uor source: {rel}")
 
     policy = ROOT / "FORBIDDEN_AXIOMS.md"
     if policy.exists() and not re.search(r"^\*\*Policy version:\*\*\s+\S", policy.read_text(), re.M):
