@@ -1,7 +1,0 @@
-name = "mayan"
-version = "0.1.0"
-defaultTargets = ["MayanHost"]
-
-[[lean_exe]]
-name = "MayanHost"
-root = "MayanHost"
