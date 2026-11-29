@@ -7,8 +7,8 @@
     {
       "key": "sha256:../.github/workflows/ci.yml",
       "path": "../.github/workflows/ci.yml",
-      "expected": "cb6b98722cff1082a14c2cb385edacba4b2208dadad41dc46822c74bf9cc66bf",
-      "actual": "cb6b98722cff1082a14c2cb385edacba4b2208dadad41dc46822c74bf9cc66bf",
+      "expected": "261bff1a4c567b622fbc9116104cfc707924ad55138ca0a5e2ff6a2892e4180a",
+      "actual": "261bff1a4c567b622fbc9116104cfc707924ad55138ca0a5e2ff6a2892e4180a",
       "status": "MATCH"
     },
     {
@@ -21,8 +21,8 @@
     {
       "key": "sha256:.github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "expected": "cac6a287d6305e36c1ddc2689542d770bd07a5ef7b0dce86694d88eda580bd2a",
-      "actual": "cac6a287d6305e36c1ddc2689542d770bd07a5ef7b0dce86694d88eda580bd2a",
+      "expected": "a7943b3f2c98b99b09a0e874583e6e83ad71197a520423021062ab8959ee66b4",
+      "actual": "a7943b3f2c98b99b09a0e874583e6e83ad71197a520423021062ab8959ee66b4",
       "status": "MATCH"
     },
     {
@@ -117,10 +117,24 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:MAINTAINERS.md",
+      "path": "MAINTAINERS.md",
+      "expected": "2cc65c8c6ecc479bc64a2fdcbb6cb126ebeb9e86c306cae446db36eac384b314",
+      "actual": "2cc65c8c6ecc479bc64a2fdcbb6cb126ebeb9e86c306cae446db36eac384b314",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:NON_GOALS.md",
       "path": "NON_GOALS.md",
       "expected": "130bd53ad3a80d584516a0a3c0c6d68efc81f5b16184157e3797016593e1c90f",
       "actual": "130bd53ad3a80d584516a0a3c0c6d68efc81f5b16184157e3797016593e1c90f",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:README.md",
+      "path": "README.md",
+      "expected": "f88e2980fb592ae070c1983997d5d68174e733b19d9d77aa650f00d1b74d9d7d",
+      "actual": "f88e2980fb592ae070c1983997d5d68174e733b19d9d77aa650f00d1b74d9d7d",
       "status": "MATCH"
     },
     {
@@ -154,15 +168,15 @@
     {
       "key": "sha256:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "expected": "8b40c07b9ee5f1d9fd13f2378667c4b6eacee061a0871faf194a33780cbefac1",
-      "actual": "8b40c07b9ee5f1d9fd13f2378667c4b6eacee061a0871faf194a33780cbefac1",
+      "expected": "ce16377694949a766ada1c8d21254f111ba9ca0b3e776d1f521146db583a9035",
+      "actual": "ce16377694949a766ada1c8d21254f111ba9ca0b3e776d1f521146db583a9035",
       "status": "MATCH"
     },
     {
       "key": "sha256:docs/adr/_governance/branch-protection.md",
       "path": "docs/adr/_governance/branch-protection.md",
-      "expected": "1dc297f1f4243551040bdb781b137a05322421dae96878913312028a5b05f323",
-      "actual": "1dc297f1f4243551040bdb781b137a05322421dae96878913312028a5b05f323",
+      "expected": "32c1f8fd45f74a972aefec30095a0af20e650daeb97d1a13157164996315cf81",
+      "actual": "32c1f8fd45f74a972aefec30095a0af20e650daeb97d1a13157164996315cf81",
       "status": "MATCH"
     },
     {
@@ -182,8 +196,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "b60c468359930b9a0d4858ddc16087d2b1f7f3e4b7f3af044998eb11cbdfaa48",
-      "actual": "b60c468359930b9a0d4858ddc16087d2b1f7f3e4b7f3af044998eb11cbdfaa48",
+      "expected": "fca96a26e5f86392161affef68f64bb7965b71284b4cac60c12b0906dcd79899",
+      "actual": "fca96a26e5f86392161affef68f64bb7965b71284b4cac60c12b0906dcd79899",
       "status": "MATCH"
     },
     {
@@ -229,10 +243,17 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:docs/adr/_governance/repository-provenance.md",
+      "path": "docs/adr/_governance/repository-provenance.md",
+      "expected": "d5172a857073adc75ff2f10f01ffe7f47c8b4fdc5491a7b74a41d941e2ce8ab9",
+      "actual": "d5172a857073adc75ff2f10f01ffe7f47c8b4fdc5491a7b74a41d941e2ce8ab9",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:docs/adr/_governance/voting.md",
       "path": "docs/adr/_governance/voting.md",
-      "expected": "000b42378c6364c3ddaf43f03f013dd482db5f9a4951cd3dffecf62deb46c994",
-      "actual": "000b42378c6364c3ddaf43f03f013dd482db5f9a4951cd3dffecf62deb46c994",
+      "expected": "9d50b1e407c67029c24c65e853011aaf139b4e66da99e983c8be99b127dfcdf8",
+      "actual": "9d50b1e407c67029c24c65e853011aaf139b4e66da99e983c8be99b127dfcdf8",
       "status": "MATCH"
     },
     {
@@ -376,6 +397,34 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:reviews/P3-tree-binding.md",
+      "path": "reviews/P3-tree-binding.md",
+      "expected": "b2c0d02b97fdf792b3a8b94dff32d608e1b36467fa807a15b8a8548577d8ca7a",
+      "actual": "b2c0d02b97fdf792b3a8b94dff32d608e1b36467fa807a15b8a8548577d8ca7a",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/P3-tree-binding.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/P3-tree-binding.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "2a2b1c01b2607aeae25887fed758258ac15c5cd0001d26417fbd2639f35c02bb",
+      "actual": "2a2b1c01b2607aeae25887fed758258ac15c5cd0001d26417fbd2639f35c02bb",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/P3-tree-binding.md.72F87038689194E2.asc",
+      "path": "reviews/P3-tree-binding.md.72F87038689194E2.asc",
+      "expected": "520a33fec023fd3224be23f0deda2189e4dfceffe31d36d3bf81661693cb9c8f",
+      "actual": "520a33fec023fd3224be23f0deda2189e4dfceffe31d36d3bf81661693cb9c8f",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/P3-tree-binding.md.sha256",
+      "path": "reviews/P3-tree-binding.md.sha256",
+      "expected": "ba20fde8d9e19d90904263fc1ae763092c2a71d26510ae47316a3f5f2a3b44b7",
+      "actual": "ba20fde8d9e19d90904263fc1ae763092c2a71d26510ae47316a3f5f2a3b44b7",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:reviews/PUSH-ADR-0004-0005.md",
       "path": "reviews/PUSH-ADR-0004-0005.md",
       "expected": "775cc3f9600251713654174ed3985e94746795634e477eec6bae475885c90429",
@@ -385,8 +434,8 @@
     {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "b4005149a2f864a81e09a8747511b17944541bb76129c6a1e08e515dba358af9",
-      "actual": "b4005149a2f864a81e09a8747511b17944541bb76129c6a1e08e515dba358af9",
+      "expected": "43564b3f57d1b31be067bc5171be8c549937d48c1f95a4beced9eef7cc742944",
+      "actual": "43564b3f57d1b31be067bc5171be8c549937d48c1f95a4beced9eef7cc742944",
       "status": "MATCH"
     },
     {
@@ -597,6 +646,13 @@
       "path": "scripts/check_propext_scope.py",
       "expected": "449e0c4944a26b42bc4cbd53638047f226c90b5e2614513e3e0abd8f6393c9c6",
       "actual": "449e0c4944a26b42bc4cbd53638047f226c90b5e2614513e3e0abd8f6393c9c6",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/check_tree_binding.py",
+      "path": "scripts/check_tree_binding.py",
+      "expected": "e594fc2edd0f8588deb7473e3072f5a91ecc02d58643d3880e7ae98482785b1b",
+      "actual": "e594fc2edd0f8588deb7473e3072f5a91ecc02d58643d3880e7ae98482785b1b",
       "status": "MATCH"
     },
     {

@@ -111,7 +111,14 @@ From the signed tag, not the working tree:
 2. `check_tools_lock.py` — all governance digests match.
 3. `check_vote_records.py` — vote-record SHA-256 sidecars and all active-key signatures verify.
 4. `check_phase_gates.py --strict` — exits 0 with P0–P2 `CLOSED`, P3/P4 `OPEN`.
-5. `check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --require p1-p2-closure` — all three tags verified and ancestral.
-6. Regeneration drift check — generated reports byte-identical.
+5. `check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --require p1-p2-closure --require p3-gaps-closure` — all four tags verified and ancestral.
+6. `check_tree_binding.py` — every squash-merged signed branch tip has the same tree as its merged commit, and every gap-closure record's pinned bytes are present in the merged tree.
+7. Regeneration drift check — generated reports byte-identical.
 
 If any check fails, the vote has not produced durable evidence and no closure may be claimed.
+
+## P3 entry is distinct from gap closure
+
+The four signed gap-closure reviews (`reviews/GAP-1-closure.md` through `reviews/GAP-4-closure.md`), their SHA-256 sidecars, the active-reviewer signatures, the signed `p3-gaps-closure` tag, and `reviews/P3-tree-binding.md` close the ADR-0005 gaps and establish **P3 entry-ready** status. They are **not** a P3 entry record and do not enter P3.
+
+P3 entry requires a separate signed, hash-bound entry record that cites all four gap-closure records and the signed gap-closure tag, plus its own phase-scoped signed tag. Until that record and tag exist, P3 stays `OPEN` and no P3 work is considered entered. The phase-gate checker enforces this distinction independently of the gap-closure count.

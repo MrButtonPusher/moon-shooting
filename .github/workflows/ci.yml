@@ -66,11 +66,16 @@ jobs:
       - name: Gap-closure record check
         run: python3 scripts/check_gap_closures.py
 
+      # Squash merges drop signed branch tips from ancestry; this check binds the
+      # merged tree to each signed commit and verifies the signed gap-closure tag.
+      - name: Signed tree-binding check
+        run: python3 scripts/check_tree_binding.py
+
       # Signed gate tags are checked on every run. Missing GPG or a missing
-      # required tag is a failure. The bootstrap alias and the post-vote tag are
-      # both required so the chain matches the post-vote rule in voting.md.
+      # required tag is a failure. The bootstrap alias, the post-vote tag, and
+      # the P3 gap-closure tag are all required so the chain covers latest main.
       - name: Signed gate-tag chain check
-        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --require p1-p2-closure
+        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --require p1-p2-closure --require p3-gaps-closure
 
       # ADR-0002 phase-gate report: claims and gate evidence are published with
       # every verification run. Open gates are visible; claim promotion is

@@ -17,6 +17,7 @@ ADR-0002 requires an adequacy review before any blueprint intention is promoted 
 | P3 gaps | [`GAP-2-closure.md`](GAP-2-closure.md) | Signed, hash-bound closure of the geometric boundary-decomposition gap; requires GAP-1 and does not enter P3 by itself. |
 | P3 gaps | [`GAP-3-closure.md`](GAP-3-closure.md) | Signed, hash-bound statement-only closure of the fan/cone and normal-fan gap; no theorem or attestation. |
 | P3 gaps | [`GAP-4-closure.md`](GAP-4-closure.md) | Signed, hash-bound non-goal record for motive semantics; `F1Cycle` stays integer support only. |
+| Provenance | [`P3-tree-binding.md`](P3-tree-binding.md) | Signed, hash-bound tree equality and canonical-repository binding for the squash-merged gap closures. |
 | Dependency policy | [`VOTE-ADR-0010.md`](VOTE-ADR-0010.md) | Joint registered-reviewer acceptance of the vendored pinned UOR sources and root CI shim. |
 
 Use [`ADEQUACY_REVIEW_TEMPLATE.md`](ADEQUACY_REVIEW_TEMPLATE.md) for new reviews. A review must name the claim ID, the Lean declarations inspected, the intended object, the hypothesis mapping, any known gap, and an explicit verdict. A missing review keeps its gate open even if the Lean code builds.
