@@ -11116,3 +11116,16 @@ open UOR.Bridge.F1Square
 #print axioms UOR.Bridge.F1Cube.Refinement.faceToSquare_agrees_with_refinement
 #print axioms UOR.Bridge.F1Cube.Refinement.vertex_projection_agrees
 #print axioms UOR.Bridge.F1Cube.Refinement.f1c_face_lattice_refines_square
+
+-- F1Cube P3 GAP-2: geometric boundary decomposition (proved theorem, not a claim promotion).
+#print axioms UOR.Bridge.F1Cube.Boundary.optLe_fixed_eq
+#print axioms UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xy_fixed
+#print axioms UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xz_fixed
+#print axioms UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_yz_fixed
+#print axioms UOR.Bridge.F1Cube.Boundary.boundary_stratum_lies_on_facet
+#print axioms UOR.Bridge.F1Cube.Boundary.facet_inclusion_lands_on_facet
+#print axioms UOR.Bridge.F1Cube.Boundary.facet_inclusion_preserves_order
+#print axioms UOR.Bridge.F1Cube.Boundary.facet_inclusion_reflects_order
+#print axioms UOR.Bridge.F1Cube.Boundary.facet_inclusion_surjective_on_facet
+#print axioms UOR.Bridge.F1Cube.Boundary.facet_interiors_disjoint
+#print axioms UOR.Bridge.F1Cube.Boundary.f1c_boundary_decomposes_into_squares

@@ -1,0 +1,86 @@
+{
+  "schema": "uor/f1-cube-attestation/v1",
+  "gap": "GAP-2",
+  "checked_at": "2026-11-28T00:00:00+00:00",
+  "audit_script": "scripts/audit_gap2_boundary.lean",
+  "audit_script_sha256": "447848652b270659f47113133716cabab912306a67e666b00c5d96e63f6a5118",
+  "command": "lake env lean --tstack=16000000 scripts/audit_gap2_boundary.lean",
+  "exit_code": 0,
+  "toolchain_digest": "38e1db7f371dcb49f3c83ddd2a7b9298c71455dc8f86e5605bb4c1e269863e45",
+  "expected_theorems": [
+    "UOR.Bridge.F1Cube.Boundary.optLe_fixed_eq",
+    "UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xy_fixed",
+    "UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xz_fixed",
+    "UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_yz_fixed",
+    "UOR.Bridge.F1Cube.Boundary.boundary_stratum_lies_on_facet",
+    "UOR.Bridge.F1Cube.Boundary.facet_inclusion_lands_on_facet",
+    "UOR.Bridge.F1Cube.Boundary.facet_inclusion_preserves_order",
+    "UOR.Bridge.F1Cube.Boundary.facet_inclusion_reflects_order",
+    "UOR.Bridge.F1Cube.Boundary.facet_inclusion_surjective_on_facet",
+    "UOR.Bridge.F1Cube.Boundary.facet_interiors_disjoint",
+    "UOR.Bridge.F1Cube.Boundary.f1c_boundary_decomposes_into_squares"
+  ],
+  "theorems": [
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.optLe_fixed_eq",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xy_fixed",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xz_fixed",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_yz_fixed",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.boundary_stratum_lies_on_facet",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.facet_inclusion_lands_on_facet",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.facet_inclusion_preserves_order",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.facet_inclusion_reflects_order",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.facet_inclusion_surjective_on_facet",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.facet_interiors_disjoint",
+      "axioms": []
+    },
+    {
+      "name": "UOR.Bridge.F1Cube.Boundary.f1c_boundary_decomposes_into_squares",
+      "axioms": []
+    }
+  ],
+  "missing_theorems": [],
+  "unexpected_theorems": [],
+  "duplicate_theorems": [],
+  "allowed_axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_output": [],
+  "nonminimal_theorems": [],
+  "status": "AXIOM_CLEAN",
+  "gap_closed": false,
+  "boundary_decomposition_proved": true,
+  "fan_cone_universal_property_stated": false,
+  "motive_semantics_formalized": false,
+  "rh_status": "NOT_EVALUATED",
+  "note": "Kernel-attested axiom hygiene for the GAP-2 boundary-decomposition theorem and its supporting lemmas. Gap closure requires a separate named, dated, signed review record naming the GAP-1 closure.",
+  "raw_output": "'UOR.Bridge.F1Cube.Boundary.optLe_fixed_eq' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xy_fixed' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_xz_fixed' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.cubeRank_lt_two_of_yz_fixed' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.boundary_stratum_lies_on_facet' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.facet_inclusion_lands_on_facet' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.facet_inclusion_preserves_order' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.facet_inclusion_reflects_order' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.facet_inclusion_surjective_on_facet' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.facet_interiors_disjoint' does not depend on any axioms\n'UOR.Bridge.F1Cube.Boundary.f1c_boundary_decomposes_into_squares' does not depend on any axioms\n"
+}

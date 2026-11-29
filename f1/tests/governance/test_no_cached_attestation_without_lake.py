@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[2]
 GENERATORS = [
     ("generate_f1cube_attestation.py", "reports/f1_cube/0004-Cube-verify.json"),
     ("generate_f1cube_integration_attestation.py", "reports/f1_cube/0005-Faces-verify.json"),
+    ("generate_gap1_attestation.py", "reports/f1_cube/GAP-1-refinement-verify.json"),
+    ("generate_gap2_attestation.py", "reports/f1_cube/GAP-2-boundary-verify.json"),
 ]
 
 
@@ -52,7 +54,7 @@ def main() -> None:
             assert "lake is unavailable" in combined, combined
             assert report.read_bytes() == sentinel, f"{name} emitted or changed cached output"
 
-    print("no-cached-attestation: PASS (both generators fail closed without lake)")
+    print(f"no-cached-attestation: PASS ({len(GENERATORS)} generators fail closed without lake)")
 
 
 if __name__ == "__main__":

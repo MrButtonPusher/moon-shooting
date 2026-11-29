@@ -784,6 +784,7 @@
     "F1Cube/Equivalence.lean",
     "F1Cube/Integration/Faces.lean",
     "F1Cube/Integration.lean",
+    "F1Cube/P3/Boundary.lean",
     "F1Cube/P3/Refinement.lean",
     "F1Cube/Smoke.lean",
     "F1Cube/Toric/NormalFan.lean",
