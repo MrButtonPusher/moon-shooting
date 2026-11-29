@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Prove the gate-tag checker rejects a tag outside HEAD's ancestry.
+"""Prove the gate-tag checker is ancestry-based, not equality-based.
 
-The tag is deliberately unsigned so the test cannot accidentally depend on
-a local secret key. Ancestry is checked before signature verification, so the
-expected failure is specifically the rewritten-history condition.
+Negative case: a tag whose target is not an ancestor of HEAD is rejected before
+signature verification. Positive case: a tag whose target is an ancestor but is
+not equal to HEAD gets past the ancestry check and fails only at signature
+verification. The fixture tags are unsigned, so no secret key is needed; the
+signature failure is the evidence that ancestry was accepted.
 """
 
 from __future__ import annotations
@@ -22,6 +24,23 @@ REVIEWERS = ROOT / "REVIEWERS.md"
 def git(repo: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["git", "-C", str(repo), *args], capture_output=True, text=True
+    )
+
+
+def run_checker(tmp: Path, tag: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            str(tmp / "scripts" / "check_gate_tag_chain.py"),
+            "--repo",
+            str(tmp),
+            "--head",
+            "HEAD",
+            "--require",
+            tag,
+        ],
+        capture_output=True,
+        text=True,
     )
 
 
@@ -53,29 +72,21 @@ def main() -> None:
         assert git(tmp, "add", "two.txt").returncode == 0
         assert git(tmp, "commit", "-qm", "mainline").returncode == 0
         head = git(tmp, "rev-parse", "HEAD").stdout.strip()
-        assert divergent != head
+        assert divergent != head and base != head
 
         assert git(tmp, "tag", "-a", "-m", "non-ancestor", "bad-tag", divergent).returncode == 0
+        negative = run_checker(tmp, "bad-tag")
+        assert negative.returncode == 1, negative.stdout
+        assert "not an ancestor" in negative.stdout, negative.stdout
 
-        result = subprocess.run(
-            [
-                sys.executable,
-                str(tmp / "scripts" / "check_gate_tag_chain.py"),
-                "--repo",
-                str(tmp),
-                "--head",
-                "HEAD",
-                "--require",
-                "bad-tag",
-            ],
-            capture_output=True,
-            text=True,
-        )
-        assert result.returncode == 1, result.stdout
-        assert "not an ancestor" in result.stdout, result.stdout
+        assert git(tmp, "tag", "-a", "-m", "ancestor", "ancestor-tag", base).returncode == 0
+        positive = run_checker(tmp, "ancestor-tag")
+        assert positive.returncode == 1, positive.stdout
+        assert "not an ancestor" not in positive.stdout, positive.stdout
+        assert "signature" in positive.stdout, positive.stdout
 
-    print("tag-chain-ancestry: PASS (non-ancestor tag rejected)")
-
+    print("tag-chain-ancestry: PASS (non-ancestor rejected; ancestor != HEAD accepted by ancestry)")
+    
 
 if __name__ == "__main__":
     main()

@@ -5,7 +5,7 @@
 **Quot.sound:** baseline-allowed in {propext, Quot.sound}  
 **Status:** `OK`
 
-Allowed names: 109. Observed `[propext]`-only names: 109.
+Allowed names: 113. Observed `[propext]`-only names: 113.
 
 ## Unapproved propext-only theorems
 

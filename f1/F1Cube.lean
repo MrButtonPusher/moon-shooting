@@ -10,3 +10,4 @@ import F1Cube.Toric
 import F1Cube.Equivalence
 import F1Cube.Integration
 import F1Cube.Cycles
+import F1Cube.P3.Refinement

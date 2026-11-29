@@ -1,0 +1,133 @@
+# GitHub only discovers workflows at the repository root, while all F1
+# production stays under f1/. This shim mirrors f1/.github/workflows/ci.yml
+# so the required `CI` context is reported by branch protection.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: f1
+
+jobs:
+  build:
+    name: CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      # Signed gate tags are a history-rewrite detector alongside active branch
+      # protection. Import the public half of the pinned reviewer registry.
+      - name: Import reviewer public keys
+        run: |
+          command -v gpg >/dev/null
+          git fetch --tags --force --quiet
+          gpg --batch --import governance/reviewer-keys.asc
+
+      # Append-only governance gate: ADR sections, basis tags, theorem attestation
+      # bindings, accepted-body hashes, and Markdown links must all conform.
+      - name: ADR conformance gate
+        run: python3 docs/adr/_governance/check_adr_log.py
+
+      # The honesty audit, policy document, and governing scripts are digest-pinned.
+      # A change to any of them requires a new ADR and a same-change tools.lock update.
+      - name: Tools lock verification
+        run: python3 docs/adr/_governance/check_tools_lock.py
+
+      # Governance negative tests: fail-closed signature verification, strict
+      # OPEN-vs-BLOCKED semantics, ancestry-based tag acceptance/rejection,
+      # deterministic bootstrap timestamp, and no cached attestation without
+      # lake. Each uses a temporary tree and mutates nothing.
+      - name: Governance rule tests
+        run: |
+          python3 tests/governance/test_gpg_fail_closed.py
+          python3 tests/governance/test_strict_gate_semantics.py
+          python3 tests/governance/test_tag_chain_ancestry.py
+          python3 tests/governance/test_bootstrap_timestamp.py
+          python3 tests/governance/test_no_cached_attestation_without_lake.py
+
+      # Vote records bind SHA-256 sidecars to detached signatures from every
+      # active reviewer key. Missing GPG or a missing sidecar is a failure.
+      - name: Vote-record hash and signature check
+        run: python3 scripts/check_vote_records.py
+
+      # Gap closures reuse the vote-record hash/signature machinery and add
+      # gap-specific theorem, attestation, dependency, and verdict checks.
+      - name: Gap-closure record check
+        run: python3 scripts/check_gap_closures.py
+
+      # Signed gate tags are checked on every run. Missing GPG or a missing
+      # required tag is a failure. The bootstrap alias and the post-vote tag are
+      # both required so the chain matches the post-vote rule in voting.md.
+      - name: Signed gate-tag chain check
+        run: python3 scripts/check_gate_tag_chain.py --require p2-scaffold-closure --require adr-0008-scope-acceptance --require p1-p2-closure
+
+      # ADR-0002 phase-gate report: claims and gate evidence are published with
+      # every verification run. Open gates are visible; claim promotion is
+      # enforced by the ADR conformance gate above.
+      - name: Claim and phase-gate report
+        run: python3 docs/adr/_governance/check_phase_gates.py
+
+      # ADR-0003 blueprint gate: verify \lean{} / \uses{} links and emit the P0 report.
+      - name: Blueprint link gate
+        run: python3 scripts/check_blueprint.py
+
+      # Installs the toolchain from `lean-toolchain`, resolves the pinned `uor`
+      # dependency from `lake-manifest.json`, and runs `lake build`.
+      - name: Build Lean library
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "F1Square F1Cube"
+          lake-package-directory: f1
+
+      # Mechanized-honesty gate: the genuine-proof layer must be axiom-clean —
+      # no `sorry` (sorryAx), no `native_decide` (Lean.ofReduceBool), no stray axioms.
+      # `#print axioms` is authoritative; see scripts/honesty_audit.sh.
+      - name: Mechanized-honesty audit
+        run: bash scripts/honesty_audit.sh
+
+      # ADR-0004: regenerate the F1Cube axiom attestation from kernel output.
+      # The report explicitly does not assert that an equivalence witness exists.
+      - name: F1Cube axiom attestation
+        run: python3 scripts/generate_f1cube_attestation.py
+
+      # ADR-0005: regenerate the Phase 2 integration attestation from kernel output.
+      # The report explicitly does not assert boundary decomposition, refinement, or RH.
+      - name: F1Cube integration attestation
+        run: python3 scripts/generate_f1cube_integration_attestation.py
+
+      # GAP-1: regenerate the lattice-refinement axiom attestation from kernel output.
+      # This attests the proved refinement theorem only; it does not close the gap,
+      # prove boundary decomposition, or promote a claim.
+      - name: F1Cube GAP-1 refinement attestation
+        run: python3 scripts/generate_gap1_attestation.py
+
+      # Data-level falsifier checks only; they never promote a claim to PROVED.
+      - name: F1Cube boundary and metamorphic tests
+        run: |
+          python3 tests/f1_cube/test_boundary_decomposition.py
+          python3 tests/f1_cube/test_metamorphic_axes.py
+
+      # Every generator uses SOURCE_DATE_EPOCH, falling back to the tools.lock date.
+      # Regeneration must therefore be byte-identical to the committed artifacts.
+      # The status check is deliberately scoped to generated paths only, so unrelated
+      # untracked files (editor temps, scratch notes) do not create false failures.
+      - name: Generated artifacts drift check
+        run: |
+          git diff --exit-code -- reports/ tools.lock
+          status="$(git status --porcelain -- reports/ tools.lock)"
+          if [ -n "$status" ]; then
+            echo "FAIL: generated artifacts changed on regeneration:" >&2
+            printf '%s\n' "$status" >&2
+            exit 1
+          fi

@@ -1,25 +1,25 @@
 {
-  "timestamp": "20261125T151717",
-  "iso_time": "2026-11-25T15:17:17.091719",
+  "timestamp": "20261128T160309",
+  "iso_time": "2026-11-28T16:03:09.675028",
   "target_directory": "/run/media/multiplic/AGI/prismagi/mount/MOONSHOT/f1",
   "suites": [
     {
       "id": "TS-01",
       "name": "Toolchain Parity",
       "status": "PASS",
-      "duration": 0.1161201000213623
+      "duration": 0.5295403003692627
     },
     {
       "id": "TS-02",
       "name": "Lean 4 Host Build",
       "status": "PASS",
-      "duration": 0.5507669448852539
+      "duration": 0.5867276191711426
     },
     {
       "id": "TS-03",
       "name": "F1Square.lean Kernel Verification & Status Audit",
       "status": "PASS",
-      "duration": 395.35215425491333
+      "duration": 360.35473799705505
     },
     {
       "id": "TS-04",
@@ -43,7 +43,7 @@
       "id": "TS-07",
       "name": "Multi-Brane Homology Scaling Benchmarks",
       "status": "PASS",
-      "duration": 0.001073396997526288
+      "duration": 0.0007699679699726403
     },
     {
       "id": "TS-08",

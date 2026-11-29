@@ -12,6 +12,9 @@ ADR-0002 requires an adequacy review before any blueprint intention is promoted 
 | Governance | [`VOTE-ADR-0008-bootstrap-addendum.md`](VOTE-ADR-0008-bootstrap-addendum.md) | Joint signed addendum recording the `voting.md` v0-to-v1 bootstrap and hash-locking scope. |
 | P1/P2 | [`VOTE-ADR-0004-0005.md`](VOTE-ADR-0004-0005.md) | Joint registered-reviewer acceptance of re-scoped P1 and the P2 scaffold. |
 | Canonicalization | [`PUSH-ADR-0004-0005.md`](PUSH-ADR-0004-0005.md) | Dated record of the non-force push that made the signed acceptance commit remote history. |
+| Axiom policy | [`VOTE-ADR-0009.md`](VOTE-ADR-0009.md) | Joint registered-reviewer acceptance of the four GAP-1 propext-only theorem names. |
+| P3 gaps | [`GAP-1-closure.md`](GAP-1-closure.md) | Signed, hash-bound closure of the lattice-refinement gap; P3 is not entered until all four gaps close. |
+| Dependency policy | [`VOTE-ADR-0010.md`](VOTE-ADR-0010.md) | Joint registered-reviewer acceptance of the vendored pinned UOR sources and root CI shim. |
 
 Use [`ADEQUACY_REVIEW_TEMPLATE.md`](ADEQUACY_REVIEW_TEMPLATE.md) for new reviews. A review must name the claim ID, the Lean declarations inspected, the intended object, the hypothesis mapping, any known gap, and an explicit verdict. A missing review keeps its gate open even if the Lean code builds.
 
