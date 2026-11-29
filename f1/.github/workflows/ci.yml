@@ -105,6 +105,12 @@ jobs:
       - name: F1Cube GAP-1 refinement attestation
         run: python3 scripts/generate_gap1_attestation.py
 
+      # GAP-2: regenerate the geometric boundary-decomposition attestation from
+      # kernel output. This attests the proved theorem only; closure requires a
+      # signed record naming the GAP-1 closure, and no claim is promoted.
+      - name: F1Cube GAP-2 boundary attestation
+        run: python3 scripts/generate_gap2_attestation.py
+
       # Data-level falsifier checks only; they never promote a claim to PROVED.
       - name: F1Cube boundary and metamorphic tests
         run: |

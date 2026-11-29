@@ -17,6 +17,7 @@
 | `F1Cube/Equivalence/Cube.lean` | `MATCH` |
 | `F1Cube/Integration.lean` | `MATCH` |
 | `F1Cube/Integration/Faces.lean` | `MATCH` |
+| `F1Cube/P3/Boundary.lean` | `MATCH` |
 | `F1Cube/P3/Refinement.lean` | `MATCH` |
 | `F1Cube/Smoke.lean` | `MATCH` |
 | `F1Cube/Toric/NormalFan.lean` | `MATCH` |
@@ -33,6 +34,7 @@
 | `docs/adr/_governance/check_tools_lock.py` | `MATCH` |
 | `docs/adr/_governance/claim-register-schema.md` | `MATCH` |
 | `docs/adr/_governance/gap-1-design.md` | `MATCH` |
+| `docs/adr/_governance/gap-2-design.md` | `MATCH` |
 | `docs/adr/_governance/gap-closure.md` | `MATCH` |
 | `docs/adr/_governance/voting.md` | `MATCH` |
 | `governance/reviewer-keys.asc` | `MATCH` |
@@ -43,6 +45,10 @@
 | `reviews/GAP-1-closure.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
 | `reviews/GAP-1-closure.md.72F87038689194E2.asc` | `MATCH` |
 | `reviews/GAP-1-closure.md.sha256` | `MATCH` |
+| `reviews/GAP-2-closure.md` | `MATCH` |
+| `reviews/GAP-2-closure.md.0DF0F0CBBCA15DF6.asc` | `MATCH` |
+| `reviews/GAP-2-closure.md.72F87038689194E2.asc` | `MATCH` |
+| `reviews/GAP-2-closure.md.sha256` | `MATCH` |
 | `reviews/PUSH-ADR-0004-0005.md` | `MATCH` |
 | `reviews/README.md` | `MATCH` |
 | `reviews/VOTE-ADR-0004-0005.md` | `MATCH` |
@@ -69,6 +75,7 @@
 | `scripts/audit_f1cube.lean` | `MATCH` |
 | `scripts/audit_f1cube_integration.lean` | `MATCH` |
 | `scripts/audit_gap1_refinement.lean` | `MATCH` |
+| `scripts/audit_gap2_boundary.lean` | `MATCH` |
 | `scripts/check_blueprint.py` | `MATCH` |
 | `scripts/check_forbidden_markers.py` | `MATCH` |
 | `scripts/check_gap_closures.py` | `MATCH` |
@@ -78,6 +85,7 @@
 | `scripts/generate_f1cube_attestation.py` | `MATCH` |
 | `scripts/generate_f1cube_integration_attestation.py` | `MATCH` |
 | `scripts/generate_gap1_attestation.py` | `MATCH` |
+| `scripts/generate_gap2_attestation.py` | `MATCH` |
 | `scripts/honesty_audit.sh` | `MATCH` |
 | `tests/f1_cube/test_boundary_decomposition.py` | `MATCH` |
 | `tests/f1_cube/test_metamorphic_axes.py` | `MATCH` |

@@ -46,6 +46,7 @@ This directory is the authoritative, append-only decision record for the product
 - [`../../scripts/check_gap_closures.py`](../../scripts/check_gap_closures.py) — signed gap-closure verifier with theorem, attestation, and dependency checks.
 - [`_governance/gap-closure.md`](_governance/gap-closure.md) — gap-closure record format.
 - [`_governance/gap-1-design.md`](_governance/gap-1-design.md) — GAP-1 statement fixed before Lean work.
+- [`_governance/gap-2-design.md`](_governance/gap-2-design.md) — GAP-2 boundary-decomposition statement and non-goals.
 - [`../../vendor/uor/PROVENANCE.md`](../../vendor/uor/PROVENANCE.md) — per-file digests for the vendored pinned `uor` sources.
 - [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, deterministic bootstrap, and no cached attestation without lake.
 - [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.

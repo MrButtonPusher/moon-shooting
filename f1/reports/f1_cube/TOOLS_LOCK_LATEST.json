@@ -7,8 +7,8 @@
     {
       "key": "sha256:../.github/workflows/ci.yml",
       "path": "../.github/workflows/ci.yml",
-      "expected": "bedcb16ecdb914f2501ecf093127d29a709b38e94783acb387ba58adb5b32a35",
-      "actual": "bedcb16ecdb914f2501ecf093127d29a709b38e94783acb387ba58adb5b32a35",
+      "expected": "cb6b98722cff1082a14c2cb385edacba4b2208dadad41dc46822c74bf9cc66bf",
+      "actual": "cb6b98722cff1082a14c2cb385edacba4b2208dadad41dc46822c74bf9cc66bf",
       "status": "MATCH"
     },
     {
@@ -21,8 +21,8 @@
     {
       "key": "sha256:.github/workflows/ci.yml",
       "path": ".github/workflows/ci.yml",
-      "expected": "bb60b538af043e5ffb7c143d36ccee0a71e00bfb10030ffbf1eabf8196008934",
-      "actual": "bb60b538af043e5ffb7c143d36ccee0a71e00bfb10030ffbf1eabf8196008934",
+      "expected": "cac6a287d6305e36c1ddc2689542d770bd07a5ef7b0dce86694d88eda580bd2a",
+      "actual": "cac6a287d6305e36c1ddc2689542d770bd07a5ef7b0dce86694d88eda580bd2a",
       "status": "MATCH"
     },
     {
@@ -35,8 +35,8 @@
     {
       "key": "sha256:F1Cube.lean",
       "path": "F1Cube.lean",
-      "expected": "1e2b242c6c99b3abed5796283bc382a891f34ef6ee9ca78bd3daa09422f41389",
-      "actual": "1e2b242c6c99b3abed5796283bc382a891f34ef6ee9ca78bd3daa09422f41389",
+      "expected": "ac8c8a082f9c7848587ef60092d229e97f309337c982bff9bd268a6f876576f7",
+      "actual": "ac8c8a082f9c7848587ef60092d229e97f309337c982bff9bd268a6f876576f7",
       "status": "MATCH"
     },
     {
@@ -79,6 +79,13 @@
       "path": "F1Cube/Integration/Faces.lean",
       "expected": "94680e34778511d958cc9c6c80a87043f2f0307a3381b8d62a3e31811d37533e",
       "actual": "94680e34778511d958cc9c6c80a87043f2f0307a3381b8d62a3e31811d37533e",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:F1Cube/P3/Boundary.lean",
+      "path": "F1Cube/P3/Boundary.lean",
+      "expected": "31b35509a8360f74a296b96d08af7a936617b7597dae9c8aa2377413538d00f6",
+      "actual": "31b35509a8360f74a296b96d08af7a936617b7597dae9c8aa2377413538d00f6",
       "status": "MATCH"
     },
     {
@@ -147,8 +154,8 @@
     {
       "key": "sha256:docs/adr/README.md",
       "path": "docs/adr/README.md",
-      "expected": "deeeba3f36d6c507aea6b2c6fd9f0e54055e8060e6f5e431abdc5b4b4565965f",
-      "actual": "deeeba3f36d6c507aea6b2c6fd9f0e54055e8060e6f5e431abdc5b4b4565965f",
+      "expected": "01497498fbc021d0b5d6c99b70935361dccd23ada73bb51792e1380f84d36941",
+      "actual": "01497498fbc021d0b5d6c99b70935361dccd23ada73bb51792e1380f84d36941",
       "status": "MATCH"
     },
     {
@@ -175,8 +182,8 @@
     {
       "key": "sha256:docs/adr/_governance/check_tools_lock.py",
       "path": "docs/adr/_governance/check_tools_lock.py",
-      "expected": "1080cf71f215b6d6593c4aa7937157dd61da3fcc87d34f298b45ecaec5366160",
-      "actual": "1080cf71f215b6d6593c4aa7937157dd61da3fcc87d34f298b45ecaec5366160",
+      "expected": "6798f7a653f53c24e4f62d66b4f79c9abe49979d17d469e08f3c0ce7ef8cd892",
+      "actual": "6798f7a653f53c24e4f62d66b4f79c9abe49979d17d469e08f3c0ce7ef8cd892",
       "status": "MATCH"
     },
     {
@@ -191,6 +198,13 @@
       "path": "docs/adr/_governance/gap-1-design.md",
       "expected": "b869e23812673db58a4582453dae0ef9f59159ed0652cf23e3a24249e0142682",
       "actual": "b869e23812673db58a4582453dae0ef9f59159ed0652cf23e3a24249e0142682",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:docs/adr/_governance/gap-2-design.md",
+      "path": "docs/adr/_governance/gap-2-design.md",
+      "expected": "b37e8e5e05b88e746c7c414045bdea79e683dddc20bbbb1cbf08d2e361884744",
+      "actual": "b37e8e5e05b88e746c7c414045bdea79e683dddc20bbbb1cbf08d2e361884744",
       "status": "MATCH"
     },
     {
@@ -264,6 +278,34 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:reviews/GAP-2-closure.md",
+      "path": "reviews/GAP-2-closure.md",
+      "expected": "6f8e6b743ac28315638cbd6fd809a282afd0600b0d24fe56855808e6459b9de3",
+      "actual": "6f8e6b743ac28315638cbd6fd809a282afd0600b0d24fe56855808e6459b9de3",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-2-closure.md.0DF0F0CBBCA15DF6.asc",
+      "path": "reviews/GAP-2-closure.md.0DF0F0CBBCA15DF6.asc",
+      "expected": "df40c81bcf8f432180b9ebbea613af1afcf65fcf5af9717f4228ae3656ea191b",
+      "actual": "df40c81bcf8f432180b9ebbea613af1afcf65fcf5af9717f4228ae3656ea191b",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-2-closure.md.72F87038689194E2.asc",
+      "path": "reviews/GAP-2-closure.md.72F87038689194E2.asc",
+      "expected": "3df7b58404699176d8434ee04a5bc390829049cab9f716e85006db51c9c9c7e5",
+      "actual": "3df7b58404699176d8434ee04a5bc390829049cab9f716e85006db51c9c9c7e5",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:reviews/GAP-2-closure.md.sha256",
+      "path": "reviews/GAP-2-closure.md.sha256",
+      "expected": "aaea4819503819cec4440a83c5bbba23441f1a5366f808d1e9a55ef1a1b25594",
+      "actual": "aaea4819503819cec4440a83c5bbba23441f1a5366f808d1e9a55ef1a1b25594",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:reviews/PUSH-ADR-0004-0005.md",
       "path": "reviews/PUSH-ADR-0004-0005.md",
       "expected": "775cc3f9600251713654174ed3985e94746795634e477eec6bae475885c90429",
@@ -273,8 +315,8 @@
     {
       "key": "sha256:reviews/README.md",
       "path": "reviews/README.md",
-      "expected": "3fc2494686f85b68c1cc965f388e25418bc5db92cd110d4d83a8ce78caa752e7",
-      "actual": "3fc2494686f85b68c1cc965f388e25418bc5db92cd110d4d83a8ce78caa752e7",
+      "expected": "5fd6a568ef4a36135f6882eb0e6a7d2eb454067d9d17a5a308be89daf5213ca1",
+      "actual": "5fd6a568ef4a36135f6882eb0e6a7d2eb454067d9d17a5a308be89daf5213ca1",
       "status": "MATCH"
     },
     {
@@ -420,8 +462,8 @@
     {
       "key": "sha256:scripts/audit_axioms.lean",
       "path": "scripts/audit_axioms.lean",
-      "expected": "311a6e2de323cd0a35f6b836a3f098b5e7e6afa29e61ac1ff858213756f647ca",
-      "actual": "311a6e2de323cd0a35f6b836a3f098b5e7e6afa29e61ac1ff858213756f647ca",
+      "expected": "12b1da7b09566c68cfcd7741f9a01c34bbe3255f16a1d41a9345e607f29006d8",
+      "actual": "12b1da7b09566c68cfcd7741f9a01c34bbe3255f16a1d41a9345e607f29006d8",
       "status": "MATCH"
     },
     {
@@ -443,6 +485,13 @@
       "path": "scripts/audit_gap1_refinement.lean",
       "expected": "51b88816d2183668979394abd547fe990c1e6b3d537215d1aeefe0c6ebf657cc",
       "actual": "51b88816d2183668979394abd547fe990c1e6b3d537215d1aeefe0c6ebf657cc",
+      "status": "MATCH"
+    },
+    {
+      "key": "sha256:scripts/audit_gap2_boundary.lean",
+      "path": "scripts/audit_gap2_boundary.lean",
+      "expected": "447848652b270659f47113133716cabab912306a67e666b00c5d96e63f6a5118",
+      "actual": "447848652b270659f47113133716cabab912306a67e666b00c5d96e63f6a5118",
       "status": "MATCH"
     },
     {
@@ -509,6 +558,13 @@
       "status": "MATCH"
     },
     {
+      "key": "sha256:scripts/generate_gap2_attestation.py",
+      "path": "scripts/generate_gap2_attestation.py",
+      "expected": "4dc8e277d8f15c0edbd6f5b7f6bcbe3cfb19e50ab6525fd67fa5c4c530915f98",
+      "actual": "4dc8e277d8f15c0edbd6f5b7f6bcbe3cfb19e50ab6525fd67fa5c4c530915f98",
+      "status": "MATCH"
+    },
+    {
       "key": "sha256:scripts/honesty_audit.sh",
       "path": "scripts/honesty_audit.sh",
       "expected": "6585c9aa9390b83f021fdd64784bc7ce66d6e601586a1853a71570ef1680748f",
@@ -546,8 +602,8 @@
     {
       "key": "sha256:tests/governance/test_no_cached_attestation_without_lake.py",
       "path": "tests/governance/test_no_cached_attestation_without_lake.py",
-      "expected": "c7ee3db1603873f769f8fa088cb9f237e894a94c9347587c857f74ed520d4e51",
-      "actual": "c7ee3db1603873f769f8fa088cb9f237e894a94c9347587c857f74ed520d4e51",
+      "expected": "363a79fb6ec0d8b44d906cc7d1a57d20283782b232df6cb48ee506d356efe167",
+      "actual": "363a79fb6ec0d8b44d906cc7d1a57d20283782b232df6cb48ee506d356efe167",
       "status": "MATCH"
     },
     {
