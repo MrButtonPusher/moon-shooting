@@ -49,6 +49,9 @@ This directory is the authoritative, append-only decision record for the product
 - [`_governance/gap-2-design.md`](_governance/gap-2-design.md) — GAP-2 boundary-decomposition statement and non-goals.
 - [`_governance/gap-3-design.md`](_governance/gap-3-design.md) — GAP-3 fan/cone and normal-fan statement, proof deferred.
 - [`_governance/gap-4-design.md`](_governance/gap-4-design.md) — GAP-4 motive-semantics non-goal record.
+- [`_governance/repository-provenance.md`](_governance/repository-provenance.md) — canonical repository identity and carry-forward record.
+
+**Authorization for design notes:** the GAP-1 through GAP-4 design notes are evidential records, not ADR bodies. ADR-0005's accepted entry conditions require GAP-3 to be **stated** and GAP-4 to be recorded as a **non-goal**, and ADR-0008 clause 4 covers governance documents under the same `tools.lock` discipline. The design notes are therefore governance-wiring evidence pinned in `tools.lock`; no accepted ADR body was edited.
 - [`../../vendor/uor/PROVENANCE.md`](../../vendor/uor/PROVENANCE.md) — per-file digests for the vendored pinned `uor` sources.
 - [`../../tests/governance/`](../../tests/governance/) — negative tests for fail-closed GPG, strict gate semantics, tag ancestry, deterministic bootstrap, and no cached attestation without lake.
 - [`FORBIDDEN_AXIOMS.md`](../../FORBIDDEN_AXIOMS.md) — versioned forbidden-axiom policy and enumerated `propext`-only theorem allowlist.

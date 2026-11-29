@@ -8,7 +8,7 @@
 
 [Research problem](#the-problem-in-one-paragraph) · [Repository evidence](#what-is-in-this-repository) · [Claim discipline](#the-epistemic-convention) · [Governance](docs/adr/README.md) · [Contributing](CONTRIBUTING.md) · [Build](#building) · [Citation](#citation) · [License](#license)
 
-[![CI](https://github.com/UOR-Foundation/f1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/UOR-Foundation/f1/actions/workflows/ci.yml)
+[![CI](https://github.com/PrimeMateriaCommons/moon-shooting/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PrimeMateriaCommons/moon-shooting/actions/workflows/ci.yml)
 
 
 [![DOI](https://zenodo.org/badge/1261199945.svg)](https://zenodo.org/badge/latestdoi/1261199945)

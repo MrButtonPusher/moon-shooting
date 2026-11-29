@@ -1,6 +1,7 @@
 # Maintainer and contributor evidence
 
-**Repository:** `UOR-Foundation/f1`  
+**Repository:** `PrimeMateriaCommons/moon-shooting` (canonical; formerly `MrButtonPusher/moon-shooting`, inherited from upstream `UOR-Foundation/f1`)  
+**Historical upstream at evidence date:** `UOR-Foundation/f1`  
 **Observed classification:** Tier 4 (experimental)  
 **Evidence date:** 2026-11-24  
 **Authority:** Evidence record only; no access or appointment is granted.
